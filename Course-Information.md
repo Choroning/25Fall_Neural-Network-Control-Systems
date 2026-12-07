@@ -2,7 +2,7 @@
 
 [Repository Guide](README.md) | [English](Course-Information.md) | [한국어](Course-Information.ko.md)
 
-> **Last Updated:** 2026-11-24
+> **Last Updated:** 2026-12-08
 
 ## Table of Contents
 
@@ -105,12 +105,6 @@
 | W13 | 11/25, 11/26 | Basics of Artificial Neural Networks | 13-1. 인공뉴런<br>13-2. 인공신경망 학습 I<br>13-3. 인공신경망 학습 II |
 | W14 | 12/2, 12/3 | Neural Network Control System | 14-1. 인공신경망 제어 개요<br>14-2. 인공신경망 제어기 I<br>14-3. 인공신경망 제어기 II |
 | W15 | 12/9, 12/10 | Final exam | - |
-
-- The planned topics follow the weekly plans of the two syllabi. The `DSC-211031` syllabus gives the topics in Korean, and the `DAMO335-00` syllabus in English. The `DAMO335-00` syllabus sets the textbook of every week except the midterm and final exam weeks as the lecture notes (Lecture note), the core competency of those weeks as expertise, that of week 8 (midterm exam) as problem-solving, and that of week 15 (final exam) as problem-solving and creativity.
-- The class dates are the dates of the Tuesday and Wednesday class times in the `DAMO335-00` syllabus. The lectures were distributed every week as videos, and the Lecture Decks Covered column gives the names of the lecture videos and slides (`week-order. title`).
-- The slides carry a week title for each week: Week 1 Introduction to Neural Network Control Systems, Week 2 Basics of Control Systems, Week 3 Fundamental Engineering Mathematics, Weeks 4-6 Control System Modeling I-III, Weeks 7, 9, and 10 Control System Performance I-III, Week 11 Optimization-Based PID Control, Week 12 Introduction to Artificial Intelligence, Week 13 Introduction to Artificial Neural Networks, and Week 14 Neural-Network-Based Control Systems.
-- The lecture notes form one unit (`Week##`) per week, covering the three lectures of that week in order. Weeks 8 and 15 have no lectures and therefore no unit.
-- Each assignment is listed in the week where the syllabus places it.
 
 ---
 
