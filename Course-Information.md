@@ -20,8 +20,7 @@
 ## 1. Instructor and Research Lab
 
 - **Instructor:** Prof. Unggi Lee
-- **Office:** Room 401, Industry-Academic Cooperation Building
-- **Office Hours:** Thursday 14:00 ~ 15:00
+- **Office Hours:** Thursday 14:00 ~ 15:00, in the instructor's office, Room 401, Industry-Academic Cooperation Building.
 
 ---
 
@@ -29,28 +28,15 @@
 
 ## 2. Schedule and Class Format
 
-- **Department:** Department of Autonomous Mobility
-- **Shared Course:** The course is offered as a shared course, so there are syllabi under two codes, `DAMO335-00` and `DSC-211031`. The `DSC-211031` syllabus lists the course category as major elective (211031), the operating university as Korea University Sejong Campus, the operating department as the Autonomous Driving Systems major, and the English course title as Neural Network Control Systems.
-- **Type:** Major elective
-- **Credits (Hours):** 3 (3) (credits/theory/lab in the `DSC-211031` syllabus: 3/3/0)
+- **Course Description:** The course explores the modeling of engineering systems, including mechanical and electrical systems, and control methods based on artificial neural networks. Students learn why system modeling and control are needed through feedback control system examples, and build the ability to analyze and control a given system by learning general system analysis and control methodologies as well as control methodologies that use artificial neural networks.
+- **Course Type:** Major elective
+- **Department:** Department of Autonomous Mobility (offered as a shared course; the course code in the Autonomous Driving Systems major of the DSC shared university is `DSC-211031`)
 - **Intended For:** Third-year students
-- **Class Time:** Tuesday 14:00 ~ 14:50, Wednesday 10:00 ~ 11:50
+- **Prerequisites:** Basic Calculus and Exercises, General Calculus and Exercises (recommended prior courses)
+- **Credits:** 3 credits (3 hours per week)
+- **Class Times:** Tuesday 14:00 ~ 14:50, Wednesday 10:00 ~ 11:50
 - **Classroom:** Science and Technology Building 1, Room 227A
-- **Class Format:** The course is taught through theory lectures.
-  - The lectures were distributed every week as three videos, each accompanied by lecture slides of the same title.
-  - The activity type is lectures, and the `DSC-211031` syllabus allocates the class methods as 100% lectures.
-  - The instructor-learner interaction plan field of the `DSC-211031` syllabus gives LMS interaction, homepages, blogs, online communities, email, social media (open chat rooms and the like), live special lectures (using CLASS), and learning counseling for students as examples, and the field for using the real-time interaction platform (CLASS) is left unchecked.
-- **Course Description:** This course aims to explore the modeling of engineering systems, including mechanical and electrical systems, and control methods based on artificial neural networks. Students learn why system modeling and control are needed through feedback control system examples, and build the ability to analyze and control a given system by learning general system analysis and control methodologies as well as control methodologies that use artificial neural networks.
-- **Link Between the Course Goals, Core Competencies, and Department Goals:** Students understand the modeling and control methods of engineering systems, develop expertise in system control and neural-network-based control methods, and build the ability to analyze and control engineering systems. The `DSC-211031` syllabus gives the same sentence as the main core competency and its link to other courses.
-- **Learning Goals:**
-  1. Understand feedback control systems.
-  2. Understand artificial intelligence and artificial neural networks.
-  3. Understand neural-network-based control.
-- **Design Goals:** The course consists of lectures and the midterm and final exams. The lectures are given around prepared handouts, and the midterm and final exams check the level of understanding.
-- **Core Competencies:** The course is very closely related to practical application, and closely related to sharing and cooperation and to creative convergence.
-- **Core Competency Weights in the `DSC-211031` Syllabus:** 20% ICT skill application, 30% systems thinking, 30% convergent problem-solving, and 20% creative innovation. The competency-based learning goal field lists only ICT skill application as the core competency.
-- **Prerequisites:** The recommended prerequisites are Basic Calculus and Exercises and General Calculus and Exercises (recommended prior courses).
-- **Required Tool:** The assessment plan field of the `DAMO335-00` syllabus states "MATLAB 필수 (MATLAB is required)".
+- **Class Format:** The course is taught through theory lectures, distributed every week as three videos, each accompanied by lecture slides of the same title. MATLAB is required.
 
 ---
 
@@ -65,13 +51,12 @@
 | Assignments | 20% |
 | Attendance | 10% |
 
-- Assessment scores are disclosed.
-- **Assessment Plan:** The midterm and final exams assess academic achievement, the assignments assess the understanding of the course, and attendance and participation scores reflect engagement and learning attitude.
-- **Assignments:** There were four assignments in total, and their handouts and explanations are in [`Coursework`](Coursework/README.md).
-  - HW#1 covers the conversion between forms of complex numbers and complex arithmetic, and the solution of first-order and second-order differential equations.
-  - HW#2 covers the Laplace transform and its inverse, solving differential equations with the Laplace transform, the equations of motion and transfer functions of mechanical systems, and the transfer function of a block diagram.
-  - HW#3 covers the damping type and gain design of second-order systems, poles and stability, the Routh-Hurwitz criterion, and system type and steady-state error.
-  - HW#4 covers k-nearest neighbor classification, linear regression and the coefficient of determination, RMSE, the gradients of a perceptron, input design for a discrete-time system, and neural network predictive control and NARMA-L2 control.
+- **Grading:** Assessment scores are made public.
+- **Assignments:** There were four assignments in total, and the assignment handouts and explanations are in the [`Coursework` index](Coursework/README.md).
+- **Midterm Exam:** Held in week 8.
+- **Midterm Exam Scope:** from the `1-1. 인공신경망 제어시스템` deck through the `7-3. 2차 시스템의 과도 성능 응답` deck, that is, Weeks 1-7.
+- **Final Exam:** Held in week 15.
+- **Final Exam Scope:** from the `9-1. 응답 속도 변화` deck through the `14-3. 인공신경망 제어기 II` deck, that is, Weeks 9-14.
 
 ---
 
@@ -79,8 +64,7 @@
 
 ## 4. Course Policies
 
-- **Exam Proctoring:** Exams are not held without proctoring.
-- The two syllabi list no other course policies.
+- The syllabi state no separate course policies.
 
 ---
 
@@ -118,5 +102,3 @@
 | Lecture Materials | Weekly lecture videos and slides provided by the instructor (lecture materials of the DSC shared university) |
 | Reference Book | 임동진, *제어 시스템 공학*, 개정판. 파주: 생능출판사, 2019. (source of some figures and examples in the Week 7, 9, and 10 slides) |
 | Reference Documents | The MathWorks Deep Learning Toolbox documentation on designing neural network predictive controllers and model reference controllers (cited in the Week 14 slides) |
-
-- Neither syllabus lists designated books or references.
