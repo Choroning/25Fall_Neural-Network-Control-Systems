@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-17
+> **Last Updated:** 2026-12-16
 
 > **Learning Objectives:**
 > 1. Define the transfer function and derive it from a linear differential equation with all initial conditions set to zero
@@ -883,6 +883,8 @@ flowchart LR
 
 As a check, writing an equation for each signal and solving them simultaneously gives the same result. Let $E_1$ and $E_2$ be the outputs of the first and second summing points and $X_1$ and $X_4$ the outputs of $G_1$ and $G_4$; then $E_1 = R - G_3X_4$, $E_2 = E_1 - G_2X_1$, $X_1 = G_1E_2$, $X_4 = G_4X_1$, and $Y = (G_5 + G_6)X_4$, and solving these five equations yields the transfer function above. Mason's gain formula of Week 6 also gives the same result.
 
+> **Note:** **Block diagram calculation in software.** Control software computes the overall transfer function from the connections between blocks. MATLAB provides `series`, `parallel`, `feedback`, and `connect` [4], and the Python package python-control provides the first three and `interconnect` [5]. `feedback(G1, G2)` returns the negative feedback result $G_1/(1 + G_1G_2)$. These functions work on transfer functions with numeric coefficients, so let $G_1 = 1/(s+1)$, $G_2 = 2$, $G_3 = 1$, $G_4 = G_5 = 1/s$, and $G_6 = 3$ in Figure 17. In python-control 0.10.2, after `from control import *` and `s = tf('s')` define the blocks, `series(feedback(series(feedback(G1, G2), G4), G3), parallel(G5, G6))`, which follows Steps 1-5, returns $(3s+1)/(s^3+3s^2+s)$, the same as the hand result with these values substituted. Software computes only the connections it is given, so reading which blocks are in series, in parallel, or in feedback, and whether a takeoff point lies inside a loop, is learned through hand reduction.
+
 ### 3.7 Example 2: A Block Diagram That Requires Moving a Takeoff Point
 
 Find the transfer function $Y(s)/R(s)$ of the block diagram in Figure 20. The output of $G_1$ splits into $G_2$ and $G_5$, and the output of $G_2$ splits into $G_4$ and $G_3$. The output of $G_3$ returns to the first summing point, and the outputs of $G_4$ and $G_5$ are added at the second summing point to form the output $Y$.
@@ -1091,3 +1093,5 @@ Only the loop gain $G_1G_2G_3$ appears in the denominator of the result, and the
 1. K. H. Lundberg, H. R. Miller, and D. L. Trumper, "Initial conditions, generalized functions, and the Laplace transform: Troubles at the origin," *IEEE Control Systems Magazine*, vol. 27, no. 1, pp. 22-35, Feb. 2007.
 2. K. Ogata, *Modern Control Engineering*, 5th ed. Upper Saddle River, NJ, USA: Prentice Hall, 2010.
 3. N. S. Nise, *Control Systems Engineering*, 7th ed. Hoboken, NJ, USA: Wiley, 2015.
+4. MathWorks, "feedback," *Control System Toolbox Documentation*, R2026b. https://www.mathworks.com/help/releases/R2026b/control/ref/inputoutputmodel.feedback.html
+5. python-control developers, "Function Reference," *Python Control Systems Library Documentation*, version 0.10.2. https://python-control.readthedocs.io/en/0.10.2/functions.html

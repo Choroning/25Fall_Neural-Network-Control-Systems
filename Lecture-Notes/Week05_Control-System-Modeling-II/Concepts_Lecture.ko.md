@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-27
+> **최종 수정일:** 2026-12-16
 
 > **학습 목표:**
 > 1. 전달함수를 정의하고, 선형 미분방정식에서 초기 조건을 0으로 두어 전달함수를 유도할 수 있다
@@ -883,6 +883,8 @@ flowchart LR
 
 검산으로 신호마다 식을 세워 연립해도 같은 결과가 나온다. 첫째, 둘째 가합점의 출력을 $E_1$, $E_2$, $G_1$과 $G_4$의 출력을 $X_1$, $X_4$라 하면 $E_1 = R - G_3X_4$, $E_2 = E_1 - G_2X_1$, $X_1 = G_1E_2$, $X_4 = G_4X_1$, $Y = (G_5 + G_6)X_4$이며, 이 다섯 식을 풀면 위의 전달함수가 된다. 6주차의 Mason의 이득 공식으로도 같은 결과를 얻는다.
 
+> **참고:** **소프트웨어로 하는 블록선도 계산.** 제어 소프트웨어는 블록의 연결에서 전체 전달함수를 계산한다. MATLAB에는 `series`, `parallel`, `feedback`, `connect`가 있고 [4], Python의 python-control 패키지에는 앞의 세 함수와 `interconnect`가 있다 [5]. `feedback(G1, G2)`는 음의 피드백의 결과 $G_1/(1 + G_1G_2)$를 돌려준다. 이 함수들은 계수가 수치인 전달함수를 다루므로, 그림 17에 $G_1 = 1/(s+1)$, $G_2 = 2$, $G_3 = 1$, $G_4 = G_5 = 1/s$, $G_6 = 3$을 넣는다. python-control 0.10.2에서 `from control import *` 뒤 `s = tf('s')`로 블록을 정의하고 단계 1\~5를 그대로 옮긴 `series(feedback(series(feedback(G1, G2), G4), G3), parallel(G5, G6))`를 실행하면 $(3s+1)/(s^3+3s^2+s)$가 나오며, 이는 손으로 구한 식에 같은 값을 넣은 결과와 같다. 소프트웨어는 지정한 연결만 계산하므로, 어느 블록이 직렬, 병렬, 피드백인지와 인출점이 루프 안에 있는지를 읽어 내는 일은 손으로 하는 간소화로 익힌다.
+
 ### 3.7 예제 2: 인출점을 옮겨야 하는 블록선도
 
 그림 20의 블록선도에서 전달함수 $Y(s)/R(s)$를 구한다. $G_1$의 출력은 $G_2$와 $G_5$로 갈라지고, $G_2$의 출력은 $G_4$와 $G_3$으로 갈라진다. $G_3$의 출력은 첫째 가합점으로 되돌아가고, $G_4$와 $G_5$의 출력은 둘째 가합점에서 더해져 출력 $Y$가 된다.
@@ -1091,3 +1093,5 @@ flowchart LR
 1. K. H. Lundberg, H. R. Miller, and D. L. Trumper, "Initial conditions, generalized functions, and the Laplace transform: Troubles at the origin," *IEEE Control Systems Magazine*, vol. 27, no. 1, pp. 22-35, Feb. 2007.
 2. K. Ogata, *Modern Control Engineering*, 5th ed. Upper Saddle River, NJ, USA: Prentice Hall, 2010.
 3. N. S. Nise, *Control Systems Engineering*, 7th ed. Hoboken, NJ, USA: Wiley, 2015.
+4. MathWorks, "feedback," *Control System Toolbox Documentation*, R2026b. https://www.mathworks.com/help/releases/R2026b/control/ref/inputoutputmodel.feedback.html
+5. python-control developers, "Function Reference," *Python Control Systems Library Documentation*, version 0.10.2. https://python-control.readthedocs.io/en/0.10.2/functions.html

@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-17
+> **Last Updated:** 2026-12-16
 
 > **Learning Objectives:**
 > 1. Explain the nodes, branches, and gains of a signal flow graph, and convert a block diagram into a signal flow graph
@@ -255,7 +255,7 @@ Substituting into the formula gives the following.
 M = \frac{M_1\Delta_1 + M_2\Delta_2}{\Delta} = \frac{G_1G_4G_5 + G_1G_4G_6}{1 + G_1G_2 + G_1G_3G_4} = \frac{G_1G_4(G_5 + G_6)}{1 + G_1G_2 + G_1G_3G_4}
 ```
 
-This equals the result of the five-step block diagram reduction in Week 5 Section 3.6. Applying the same method to Figure 5 (Example 2), Section 1.4 found $M_1 = G_1G_2G_4$, $M_2 = G_1G_5$, and $L_1 = -G_1G_2G_3$, and both paths touch the loop, so $\Delta_1 = \Delta_2 = 1$. Hence $M = (G_1G_2G_4 + G_1G_5)/(1 + G_1G_2G_3)$, the result of Week 5 Section 3.7 obtained without moving any takeoff point.
+This equals the result of the five-step block diagram reduction in Week 5 Section 3.6. Applying the same method to Figure 5 (Example 2), Section 1.4 found $M_1 = G_1G_2G_4$, $M_2 = G_1G_5$, and $L_1 = -G_1G_2G_3$, and both paths touch the loop, so $\Delta_1 = \Delta_2 = 1$. Hence $M = (G_1G_2G_4 + G_1G_5)/(1 + G_1G_2G_3)$, the result of Week 5 Section 3.7 obtained without moving any takeoff point. The Note box in Week 5 Section 3.6 shows how to check a hand result by computing the block diagram with numeric values in software.
 
 ### 1.7 Example 4: The Signal at a Summing-Point Node
 
