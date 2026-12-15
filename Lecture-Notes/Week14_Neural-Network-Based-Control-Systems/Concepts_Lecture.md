@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-17
+> **Last Updated:** 2026-12-16
 
 > **Learning Objectives:**
 > 1. Explain why neural networks are used in control, and distinguish the indirect method and the direct method from the viewpoints of system identification and the controller
@@ -1049,6 +1049,8 @@ On the left of Figure 34, the arm angle (blue) follows the reference (orange), w
 
 The comparison of computation and range of application is based on the MATLAB documentation [6], and the last row summarizes the results of the applications in Sections 2.6, 3.3, and 3.5. Predictive control suits cases with ample computing resources where the change of the input should be regulated, NARMA-L2 control suits cases with scarce computing resources and a plant close to companion form, and model reference control suits cases with scarce computing resources and a plant that cannot be approximated in companion form.
 
+> **Note:** **Learned-model predictive control and reinforcement learning.** Beside the three controllers, which Deep Learning Toolbox R2024a provides as Simulink blocks [6], learning-based control has two other approaches, and a 2019 survey [13] treats both. The first, model predictive control (MPC) with a learned model, keeps the structure of Section 2.5. Replanning at every sample corrects much of the model error [13], and a 2018 study used a deep neural network model this way for simulated robot locomotion [14]. The second is the reinforcement learning of Week 12 Section 3.9. Its model-free methods improve the controller, called the policy, from trial data without a plant model. Policy gradient adjusts the policy parameters directly [13]. In the survey's linear test case, policy gradient needed thousands of times as much data as a design that first fits a model [13].
+
 ---
 
 <br>
@@ -1219,3 +1221,5 @@ The comparison of computation and range of application is based on the MATLAB do
 10. MathWorks, "Design NARMA-L2 Neural Controller in Simulink," *Deep Learning Toolbox Documentation*, R2024a. https://www.mathworks.com/help/releases/R2024a/deeplearning/ug/design-narma-l2-neural-controller-in-simulink.html
 11. K. S. Narendra and S. Mukhopadhyay, "Adaptive control using neural networks and approximate models," *IEEE Transactions on Neural Networks*, vol. 8, no. 3, pp. 475-485, 1997.
 12. MathWorks, "Design Model-Reference Neural Controller in Simulink," *Deep Learning Toolbox Documentation*, R2024a. https://www.mathworks.com/help/releases/R2024a/deeplearning/ug/design-model-reference-neural-controller-in-simulink.html
+13. B. Recht, "A tour of reinforcement learning: The view from continuous control," *Annual Review of Control, Robotics, and Autonomous Systems*, vol. 2, pp. 253-279, 2019.
+14. A. Nagabandi, G. Kahn, R. S. Fearing, and S. Levine, "Neural network dynamics for model-based deep reinforcement learning with model-free fine-tuning," in *Proceedings of the 2018 IEEE International Conference on Robotics and Automation (ICRA)*, 2018, pp. 7559-7566.

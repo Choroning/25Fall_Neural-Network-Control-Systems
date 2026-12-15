@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-27
+> **최종 수정일:** 2026-12-16
 
 > **학습 목표:**
 > 1. 인공신경망을 제어에 쓰는 이유를 설명하고, 간접 방식과 직접 방식을 시스템 식별과 제어기의 관점에서 구분할 수 있다
@@ -1049,6 +1049,8 @@ M_p = e^{-\zeta\pi/\sqrt{1 - \zeta^2}} = e^{-\pi/3} \approx 0.351
 
 계산량과 적용 범위의 비교는 MATLAB 문서[6]에 근거하며, 마지막 행은 2.6절, 3.3절, 3.5절의 응용 예의 결과이다. 계산 자원이 넉넉하고 입력의 변화를 조절하고 싶으면 예측 제어, 계산 자원이 적고 플랜트가 동반 형식에 가까우면 NARMA-L2 제어, 계산 자원은 적지만 플랜트가 동반 형식으로 근사되지 않으면 모델 기준 제어가 알맞다.
 
+> **참고:** **학습한 모델을 쓰는 예측 제어와 강화 학습.** Deep Learning Toolbox R2024a가 Simulink 블록으로 제공하는 세 제어기[6] 옆에는 학습 기반 제어의 다른 두 접근이 있으며, 2019년의 해설 논문[13]이 둘을 함께 다룬다. 첫째는 학습한 모델을 쓰는 모델 예측 제어(model predictive control, MPC)로, 2.5절의 구조를 그대로 쓴다. 매 샘플마다 다시 계획하므로 모델 오차의 상당 부분이 보정되며[13], 2018년의 한 연구는 심층 신경망 모델을 이 방식으로 써서 시뮬레이션한 로봇의 이동 동작을 만들었다[14]. 둘째는 12주차 3.9절의 강화 학습이다. 강화 학습의 모델 없는(model-free) 방법은 플랜트 모델 없이 시행 데이터로 제어기, 즉 정책을 개선한다. 정책 경사(policy gradient)는 정책의 매개변수를 직접 조정한다[13]. 해설 논문의 선형 시험 사례에서 정책 경사는 모델을 먼저 맞추는 설계보다 수천 배 많은 데이터가 필요했다[13].
+
 ---
 
 <br>
@@ -1219,3 +1221,5 @@ M_p = e^{-\zeta\pi/\sqrt{1 - \zeta^2}} = e^{-\pi/3} \approx 0.351
 10. MathWorks, "Design NARMA-L2 Neural Controller in Simulink," *Deep Learning Toolbox Documentation*, R2024a. https://www.mathworks.com/help/releases/R2024a/deeplearning/ug/design-narma-l2-neural-controller-in-simulink.html
 11. K. S. Narendra and S. Mukhopadhyay, "Adaptive control using neural networks and approximate models," *IEEE Transactions on Neural Networks*, vol. 8, no. 3, pp. 475-485, 1997.
 12. MathWorks, "Design Model-Reference Neural Controller in Simulink," *Deep Learning Toolbox Documentation*, R2024a. https://www.mathworks.com/help/releases/R2024a/deeplearning/ug/design-model-reference-neural-controller-in-simulink.html
+13. B. Recht, "A tour of reinforcement learning: The view from continuous control," *Annual Review of Control, Robotics, and Autonomous Systems*, vol. 2, pp. 253-279, 2019.
+14. A. Nagabandi, G. Kahn, R. S. Fearing, and S. Levine, "Neural network dynamics for model-based deep reinforcement learning with model-free fine-tuning," in *Proceedings of the 2018 IEEE International Conference on Robotics and Automation (ICRA)*, 2018, pp. 7559-7566.
