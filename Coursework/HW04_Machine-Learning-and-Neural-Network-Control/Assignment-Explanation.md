@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-16
+> **Last Updated:** 2026-12-17
 
 > **Learning Objectives:**
 > 1. Compute the distance from the prediction point to each training sample and estimate its group by k-nearest neighbor classification
@@ -33,8 +33,6 @@
 - [7. Problem 6: NARMA-L2 Control](#7-problem-6-narma-l2-control)
   - [7.1 The NARMA-L2 Model and Control Law](#71-the-narma-l2-model-and-control-law)
   - [7.2 Computing the Control Inputs](#72-computing-the-control-inputs)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 - [References](#references)
 
 ---
@@ -338,75 +336,6 @@ As a check, $\hat{y}(2) = 1 \cdot (1 + 1) + 1 \cdot (2 + 1) = 5$ and $\hat{y}(3)
 | Controlling the input size | Penalty on input changes through $\rho$ | None by itself; the input grows when $g$ is small |
 
 *Table 4. Comparison of neural network predictive control and NARMA-L2 control*
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:-----|
-| k-NN classification | The group is decided by majority vote of the $k$ closest training samples; Problem 1 gives B for 1-NN and A for 3-NN and 5-NN. |
-| Least squares linear regression | The normal equations that minimize the sum of squared residuals give $\hat{y} = 2x + 1/3$, and the prediction at $x = 1/3$ is 1. |
-| Coefficient of determination | $R^2 = 1 - \text{SSE}/\text{SST} = 12/13 \approx 0.923$, which equals the square of the correlation coefficient in simple linear regression. |
-| RMSE | The RMSE on the two samples not used for training is $1/3$, representing the prediction error on unseen data. |
-| ReLU and its derivative | $g(z) = \max(0, z)$, and $g'(z)$ is 1 for $z > 0$ and 0 for $z < 0$; it is not differentiable at $z = 0$, where a value is fixed by convention. |
-| Gradients of the perceptron | The chain rule $`\partial L/\partial w_i = 2(A - y)\,g'(z)\,x_i`$ gives $(-2, -4, -6)$, and negative gradients mean that increasing the weights decreases the loss. |
-| Inputs of a discrete-time system | Setting $x(k+2) = A^2x(k) + ABu(k) + Bu(k+1)$ equal to the target state gives $u(k) = u(k+1) = -7/6$. |
-| Neural network predictive control | The inputs minimize $J$, made of the prediction error and a penalty on input changes; Problem 5 with $\rho = 0$ has four solutions, $u(0) = 1/2$ or $-3/2$ combined with $u(1) = -1/2$ or $-7/2$. |
-| NARMA-L2 control | The model is approximated as $`f + g\,u(k)`$ and the input is found directly as $u(k) = (y_r - f)/g$; Problem 6 gives $u(1) = u(2) = 1$. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Choosing k:** In Problem 1, which group does 7-NN assign to the prediction point?
-
-   <details>
-   <summary>Answer</summary>
-
-   In order of distance in Table 2, the seven samples belong to B, A, A, A, B, B, A. A has 4 votes and B 3, so the point is assigned to group A.
-
-   </details>
-
-2. **Property of residuals:** Explain with the normal equations why the training residuals of Problem 2, $-1/3$, $2/3$, $-1/3$, sum to 0.
-
-   <details>
-   <summary>Answer</summary>
-
-   The normal equation for $b$, $\sum(y_i - ax_i - b) = 0$, is exactly the condition that the residuals sum to 0. In least squares regression with an intercept the residuals always sum to 0, and the regression line passes through the point $(\bar{x}, \bar{y}) = (1, 7/3)$.
-
-   </details>
-
-3. **Inactive neuron:** In Problem 3, if the weights were $w_0 = -10$, $w_1 = 1$, $w_2 = 2$, what would the three gradients be, and would gradient descent make progress?
-
-   <details>
-   <summary>Answer</summary>
-
-   $z = -10 + 2 + 6 = -2 < 0$, so $A = 0$ and $g'(z) = 0$. The factor 0 in the chain rule makes all three gradients 0, so the weights do not change. Training stops even though the loss $(0 - 10)^2 = 100$ is large, and a neuron whose ReLU input stays negative like this is called a dying ReLU.
-
-   </details>
-
-4. **Reaching in one step:** Can the system of Problem 4 be brought to $x(k+1) = [2, 2]^T$ in a single step?
-
-   <details>
-   <summary>Answer</summary>
-
-   $x(k+1) = Ax(k) + Bu(k) = [3, 3]^T + [2, 1]^Tu(k)$. The first component requires $3 + 2u = 2$, so $u = -1/2$, and the second requires $3 + u = 2$, so $u = -1$; the two values differ, so there is no solution. With one input and two states, a single step can move only along the direction of $B$, and two steps are needed to reach an arbitrary target.
-
-   </details>
-
-5. **Limitation of NARMA-L2:** In Problem 6, what problem arises at the moment when $y(k) = -u(k-1)$?
-
-   <details>
-   <summary>Answer</summary>
-
-   $g = y(k) + u(k-1) = 0$, so the denominator of the control law is 0. Then $\hat{y}(k+1) = f$ and the output no longer depends on the input, so no $u(k)$ can change the output, and when $g$ is close to 0 the required input becomes very large.
-
-   </details>
 
 ---
 

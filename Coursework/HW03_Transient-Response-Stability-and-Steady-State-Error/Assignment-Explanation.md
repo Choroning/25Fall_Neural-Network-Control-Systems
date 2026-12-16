@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-16
+> **Last Updated:** 2026-12-17
 
 > **Learning Objectives:**
 > 1. Find the damping ratio and natural frequency by comparing a closed-loop characteristic equation with the standard second-order form, and determine the damping type
@@ -31,8 +31,6 @@
   - [8.2 System Type and Error Constants](#82-system-type-and-error-constants)
 - [9. Problems 6, 7, and 8: Steady-State Error of Unity Feedback Systems](#9-problems-6-7-and-8-steady-state-error-of-unity-feedback-systems)
 - [10. Problem 9: Type of a System with a Feedback Path](#10-problem-9-type-of-a-system-with-a-feedback-path)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -370,72 +368,3 @@ and the final value theorem is applied to each test input.
 The unit ramp input is the first to give a nonzero finite error, $5/4$, so the system is **type 1**. The submitted solution reduced the open-loop transfer function $DGH = \frac{4(s+1)}{s(s+1)}$ to $4/s$ for $s \ne -1$ and obtained type 1 from the number of poles at the origin. The answer is the same in this problem, but as the following caution box shows, when $H \ne 1$ the error constant obtained this way does not give the tracking error.
 
 > **Caution:** Looking only at the open-loop transfer function $DGH = \frac{4(s+1)}{s(s+1)} = \frac{4}{s}$ also shows one pole at the origin, so the type comes out the same in this problem, but $1/K_v = 1/4$ from Table 7 is not the error between the reference input and the output. That value is the steady-state value of the summing-point output $E_a = R - HY = R/(1 + DGH)$, while the actual tracking error $R - Y$ is $5/4$. When $H \ne 1$, the signal compared with the reference input is the output passed through $H$, not the output itself, so the type and the error must be found directly from $E = R - Y$.
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:-----|
-| Closed-loop transfer function | $T = DG/(1 + DGH)$, and the roots of the characteristic equation $1 + DGH = 0$ are the closed-loop poles. |
-| Damping types | Compared with the standard form $s^2 + 2\zeta\omega_ns + \omega_n^2$, $\zeta > 1$ is overdamped, $\zeta = 1$ critically damped, and $0 < \zeta < 1$ underdamped; Problem 1 gives critically damped and underdamped ($`\zeta = 0.7`$). |
-| PD gain design | Matching the coefficients of the characteristic equation $s^2 + \frac{1+K_2}{10}s + \frac{K_1}{10}$ with the standard form gives $K_1 = 250\pi^2$ and $K_2 = 50\sqrt{2}\pi - 1$, and the zero created by the PD controller increases the overshoot. |
-| BIBO stability | A system is stable if all poles have negative real parts and unstable if any pole has a positive real part, and missing coefficients or mixed signs show it is not stable without finding the roots. |
-| Routh-Hurwitz criterion | The number of sign changes in the first column of the Routh array is the number of right-half-plane roots: 2 for 4.1) and 0 for 4.2). |
-| Range of stable gains | From the condition that the first column is all positive, 5.1) gives $K > 0$ and 5.2) gives $-1 < K < 8$, and at $K = 8$ the system oscillates steadily at the roots $\pm j\sqrt{3}$ of the auxiliary equation. |
-| System type | With unity feedback it is the number of poles at the origin of the open-loop transfer function, and in general it is the $k$ for which the error for the input $t^k/k!$ is a nonzero finite value. |
-| Error constants | $e_{ss}$ is $1/(1 + K_p)$ for a step, $1/K_v$ for a ramp, and $1/K_a$ for a parabola; Problem 6 gives $0, 1/2, \infty$, Problem 7 gives $1/3$, and Problem 8 gives $1/4$. |
-| System with a feedback path | When $H \ne 1$, the error is computed directly from $E = R - Y = (1 - T)R$, and Problem 9 is type 1 with ramp error $5/4$. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Boundary of the damping ratio:** In the structure of Problem 1 with $G(s) = 1/[s(s + a)]$ and $K = 1$, find the range of $a$ for which the system is overdamped.
-
-   <details>
-   <summary>Answer</summary>
-
-   The characteristic equation is $s^2 + as + 1 = 0$, so $\omega_n = 1$ and $\zeta = a/2$. Overdamping means $\zeta > 1$, so $a > 2$. $a = 2$ is the critically damped case of Problem 1.1).
-
-   </details>
-
-2. **Changing the design specification:** In Problem 2, if the damping ratio is kept and only the natural frequency is doubled ($`10\pi`$), what happens to $K_1$ and $K_2$?
-
-   <details>
-   <summary>Answer</summary>
-
-   From $K_1/10 = \omega_n^2 = 100\pi^2$, $K_1 = 1000\pi^2$, four times larger, and from $(1 + K_2)/10 = 2\zeta\omega_n = 10\sqrt{2}\pi$, $K_2 = 100\sqrt{2}\pi - 1 \approx 443.3$, about twice as large.
-
-   </details>
-
-3. **Routh array:** Find the number of right-half-plane roots of $s^3 + s^2 + 2s + 8 = 0$.
-
-   <details>
-   <summary>Answer</summary>
-
-   The $s^3$ row is $1, 2$, the $s^2$ row is $1, 8$, the $s^1$ row is $(1 \cdot 2 - 1 \cdot 8)/1 = -6$, and the $s^0$ row is $8$. The first column $1, 1, -6, 8$ changes sign twice, so there are 2 right-half-plane roots. The actual roots are $-2$ and $0.5 \pm j1.936$.
-
-   </details>
-
-4. **Controller that raises the type:** How should the controller of the system in Problem 7 be changed to make the steady-state error for a unit step input 0?
-
-   <details>
-   <summary>Answer</summary>
-
-   Adding one more pole at the origin to the open-loop transfer function makes the system type 1. For example, a PI controller $D(s) = K_P + K_I/s$ with integral action makes $K_p = \infty$, so the step error becomes 0. However, the added pole can make the closed loop unstable, so the gain range must be rechecked with the Routh array.
-
-   </details>
-
-5. **Non-unity feedback:** If $H(s)$ in Problem 9 is changed to $1$, what is the steady-state error for a unit ramp input?
-
-   <details>
-   <summary>Answer</summary>
-
-   It becomes unity feedback, the same system as Problem 8, so $K_v = 4$ and the error is $1/4$. Even with the same plant, the feedback path changes the tracking error, $5/4$ versus $1/4$.
-
-   </details>

@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-16
+> **Last Updated:** 2026-12-17
 
 > **Learning Objectives:**
 > 1. Convert complex numbers between polar form and Cartesian form, and find the argument that matches the quadrant in which a complex number lies
@@ -29,8 +29,6 @@
   - [7.1 Solutions of Linear Differential Equations with Constant Coefficients](#71-solutions-of-linear-differential-equations-with-constant-coefficients)
   - [7.2 First-Order Differential Equation](#72-first-order-differential-equation)
   - [7.3 Second-Order Differential Equation](#73-second-order-differential-equation)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -316,71 +314,3 @@ The last form uses $\cos t + \sin t = \sqrt{2}\sin(t + 45^\circ)$. The coefficie
 ![Figure 3. The two solutions of Problem 5](../../images/HW01_Differential-Equation-Responses.png)
 
 *Figure 3. The two solutions of Problem 5*
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:-----|
-| Converting the two forms | $a + jb$ and $r\angle\theta$ convert into each other through $a = r\cos\theta$, $b = r\sin\theta$, and $r = \sqrt{a^2 + b^2}$. |
-| Argument and quadrant | $\tan^{-1}(b/a)$ gives only first- and fourth-quadrant values, so $180^\circ$ is added or subtracted when the real part is negative, and the argument is $\pm 90^\circ$ by the sign of the imaginary part when the real part is 0. |
-| Addition and subtraction | The real and imaginary parts are computed separately; in the complex plane these are vector sums and differences, and $\vert S_1 - S_2\vert$ is the distance between the two points. |
-| Multiplication and division | In polar form the magnitudes are multiplied or divided and the arguments added or subtracted, and division in Cartesian form multiplies the numerator and denominator by the conjugate of the denominator. |
-| Euler's formula | $e^{j\theta} = \cos\theta + j\sin\theta$, so $r\angle\theta = re^{j\theta}$, and the rules for multiplication and division follow from the exponent law. |
-| Solution of a differential equation | The solution of a linear differential equation with constant coefficients is the sum of the homogeneous and particular solutions; the homogeneous solution comes from the roots of the characteristic equation and the unknown coefficients from the initial conditions. |
-| Complex conjugate roots | Characteristic roots $\sigma \pm j\omega$ produce oscillations of the form $e^{\sigma t}(A\cos\omega t + B\sin\omega t)$, which shrink when $\sigma < 0$. |
-| Solutions of Problem 5 | (1) $y = 3/2 - e^{-2t}/2$ and (2) $y = 1/2 + e^{-t}(\cos t + \sin t)/2$. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Quadrant of the argument:** Convert $-\sqrt{3} + j$ to polar form.
-
-   <details>
-   <summary>Answer</summary>
-
-   The magnitude is $\sqrt{3 + 1} = 2$. $\tan^{-1}\big(1/(-\sqrt{3})\big) = -30^\circ$, but the point lies in the second quadrant ($a < 0$, $`b > 0`$), so $180^\circ$ is added to give $150^\circ$. Therefore $-\sqrt{3} + j = 2\angle 150^\circ$, which is the same number as the product $S_1S_2$ in Problem 4.
-
-   </details>
-
-2. **Meaning of multiplying by $j$:** Compute the product of $2 + j$ and $j$, and explain what change it makes in the complex plane.
-
-   <details>
-   <summary>Answer</summary>
-
-   $j(2 + j) = j2 + j^2 = -1 + j2$. Since $j = 1\angle 90^\circ$, the product keeps the magnitude $\sqrt{5}$ and increases only the argument by $90^\circ$. In other words, it is a $90^\circ$ counterclockwise rotation about the origin in the complex plane.
-
-   </details>
-
-3. **Division:** Compute $(1 + j)/(1 - j)$ in Cartesian form and in polar form.
-
-   <details>
-   <summary>Answer</summary>
-
-   In Cartesian form, multiplying the numerator and denominator by $1 + j$ gives $(1 + j)^2/(1^2 + 1^2) = (1 + j2 + j^2)/2 = j2/2 = j$. In polar form, $\sqrt{2}\angle 45^\circ / \sqrt{2}\angle(-45^\circ) = 1\angle 90^\circ = j$, the same result.
-
-   </details>
-
-4. **Final value:** Find the values that the two solutions of Problem 5 approach as $t \to \infty$ directly from the differential equations, without solving them. Under what condition does this method hold?
-
-   <details>
-   <summary>Answer</summary>
-
-   If the response stays at a constant value, all derivatives are 0, so (1) gives $3/2$ from $2y = 3$ and (2) gives $1/2$ from $2y = 1$. The method holds only when all roots of the characteristic equation have negative real parts so that the homogeneous solution dies out to 0, and the roots $-2$ and $-1 \pm j$ of the two problems satisfy this condition.
-
-   </details>
-
-5. **Repeated roots:** What form does the homogeneous solution of $\ddot{y} + 2\dot{y} + y = 1$ take, and how does its response differ from that of Problem 5 (2)?
-
-   <details>
-   <summary>Answer</summary>
-
-   The characteristic equation $\lambda^2 + 2\lambda + 1 = (\lambda + 1)^2 = 0$ has $-1$ as a real root repeated twice, so the homogeneous solution is $(C_1 + C_2t)e^{-t}$. With no complex roots, the response approaches the final value 1 without oscillating, which is the critically damped case covered in Week 7.
-
-   </details>

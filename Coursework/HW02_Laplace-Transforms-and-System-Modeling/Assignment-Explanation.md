@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-16
+> **Last Updated:** 2026-12-17
 
 > **Learning Objectives:**
 > 1. Find the Laplace transforms of exponential functions, trigonometric functions, and their products with a transform table and the properties of the Laplace transform
@@ -33,8 +33,6 @@
   - [7.2 Equations of Motion](#72-equations-of-motion)
   - [7.3 Transfer Function](#73-transfer-function)
 - [8. Problem 6: Transfer Function of a Block Diagram](#8-problem-6-transfer-function-of-a-block-diagram)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 
 ---
 
@@ -458,71 +456,3 @@ Solving the second equation for $E$ gives $E = \dfrac{R}{1 + G_1G_2G_3G_4}$, and
 ```
 
 From the viewpoint of block diagram reduction, the $G_5$ path starts inside the feedback loop (after $`G_1`$) but ends outside the feedback takeoff point, so the $G_5$ signal is not fed back and is only added to the output. Therefore only the loop gain $G_1G_2G_3G_4$ appears in the denominator, and the numerator is the sum of the products along the two paths from input to output, $G_1G_2G_4$ and $G_1G_5$. Mason's gain formula from Week 6 gives the same result. The forward paths are $P_1 = G_1G_2G_4$ and $P_2 = G_1G_5$, and there is one loop $L_1 = -G_1G_2G_3G_4$, so $\Delta = 1 + G_1G_2G_3G_4$, and since both paths share $G_1$ with the loop, $\Delta_1 = \Delta_2 = 1$. Therefore $Y/R = (P_1 + P_2)/\Delta$, the same as above.
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:-----|
-| Laplace transform | $F(s) = \int_0^\infty f(t)e^{-st}dt$, and most functions are transformed with the pairs of Table 2 and linearity, the frequency shift, and the multiplication-by-$`t`$ property. |
-| Partial fraction expansion | Distinct poles are handled with $(s-p)F(s)\vert_{s=p}$, repeated poles with differentiation, and complex poles by completing the square and splitting into sine and cosine terms before inverting. |
-| Poles and responses | Real poles produce exponentials, repeated poles $te^{pt}$, complex poles damped oscillations, poles on the imaginary axis sustained oscillations, and repeated poles at the origin growing terms. |
-| Solving differential equations | The derivative properties produce an algebraic equation that includes the initial conditions, $Y(s)$ is found, and it is inverted by partial fractions. |
-| Translational model | Newton's second law is written for each mass and the forces on a massless junction are summed to 0; the transfer function of Problem 4 is $(Bs + K)/[s(MBs^2 + MKs + BK)]$. |
-| Gears | $N_1\theta_1 = N_2\theta_2$ and $\tau_2/\tau_1 = N_2/N_1$, and moving an inertia or friction to the other shaft multiplies it by the square of the tooth ratio. |
-| Transfer function of the gear system | $\Theta_2/T = N_1N_2/[(N_1^2J_2 + N_2^2J_1)s^2 + N_1^2Bs + N_1^2K]$. |
-| Block diagram | A parallel path that leaves the feedback loop is added only to the numerator, and the transfer function of Problem 6 is $G_1(G_2G_4 + G_5)/(1 + G_1G_2G_3G_4)$. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Frequency shift:** Find the Laplace transform of $e^{-3t}\cos 4t$.
-
-   <details>
-   <summary>Answer</summary>
-
-   Replacing $s$ with $s + 3$ in $\mathcal{L}\lbrace\cos 4t\rbrace= s/(s^2 + 16)$ gives $(s+3)/[(s+3)^2 + 16] = (s+3)/(s^2 + 6s + 25)$.
-
-   </details>
-
-2. **Partial fractions:** Find the inverse Laplace transform of $\dfrac{s + 3}{(s+1)(s+2)}$.
-
-   <details>
-   <summary>Answer</summary>
-
-   The coefficients are $(s+3)/(s+2)\vert_{s=-1} = 2$ and $(s+3)/(s+1)\vert_{s=-2} = -1$, so $F(s) = 2/(s+1) - 1/(s+2)$ and $f(t) = 2e^{-t} - e^{-2t}$ ($`t \ge 0`$).
-
-   </details>
-
-3. **Condition of the final value theorem:** What value results from applying the final value theorem directly to 3.4) of Problem 3, and why is that value wrong?
-
-   <details>
-   <summary>Answer</summary>
-
-   $\lim_{s\to 0} sY(s) = (0 + 1)/(0 + 4) = 1/4$ results. However, the poles $\pm j2$ of $sY(s) = (s^2+1)/(s^2+4)$ lie on the imaginary axis, which violates the condition of the theorem, and the actual response $1/4 + (3/4)\cos 2t$ keeps oscillating and has no limit. $1/4$ is only the center of the oscillation.
-
-   </details>
-
-4. **Massless junction:** In Problem 4, if the spring and damper swap places so that the order is wall, damper, junction, spring, mass, what is the transfer function?
-
-   <details>
-   <summary>Answer</summary>
-
-   With $y_2$ the junction displacement, $`B\dot{y}_2 = K(y_1 - y_2)`$ and $`M\ddot{y}_1 = f - K(y_1 - y_2)`$. The first equation gives $Y_2 = KY_1/(Bs + K)$, so the spring force on the mass is $K(Y_1 - Y_2) = \frac{BKs}{Bs + K}Y_1$, the same as the damper force in Section 6.3, and the transfer function is also the same, $(Bs + K)/[s(MBs^2 + MKs + BK)]$. Two elements connected in series transmit the same force, so the force on the mass does not depend on their order, and only the expression for the junction displacement changes.
-
-   </details>
-
-5. **Reflected inertia:** In Problem 5, with $N_1 = 10$, $N_2 = 30$, $J_1 = 0.1$, and $J_2 = 0.5$, what is the total inertia seen from the $J_2$ shaft?
-
-   <details>
-   <summary>Answer</summary>
-
-   $J_2 + (N_2/N_1)^2J_1 = 0.5 + 3^2 \times 0.1 = 0.5 + 0.9 = 1.4$. The inertia $J_1$ on the small-gear side appears 9 times larger, the square of the reduction ratio.
-
-   </details>
