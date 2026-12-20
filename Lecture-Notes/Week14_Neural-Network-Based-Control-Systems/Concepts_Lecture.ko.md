@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-12-16
+> **최종 수정일:** 2026-12-20
 
 > **학습 목표:**
 > 1. 인공신경망을 제어에 쓰는 이유를 설명하고, 간접 방식과 직접 방식을 시스템 식별과 제어기의 관점에서 구분할 수 있다
@@ -163,11 +163,13 @@ y = net(x);
 - `biases = net.b;` 이하 세 줄: 층마다의 편향 벡터를 담은 셀 배열에서 은닉층 편향(3×1)과 출력층 편향(1×1)을 꺼낸다.
 - `y = net(x);`: 학습한 신경망에 새 입력을 넣어 온도를 예측한다. `x`는 예측할 표본을 열마다 하나씩 담은 2행 행렬이다.
 
+> **참고:** 위 코드는 R2024a 기준이다. MathWorks는 R2026a 릴리스 노트에서 `network` 객체와 이를 다루는 `feedforwardnet`, `train`, `trainlm` 같은 이전 방식의 기능을 앞으로의 릴리스에서 제거한다고 알렸다 [5], [6]. 현재 판인 R2026b에서도 이 함수들은 그대로 실행되지만 문서에 제거 예정으로 표시되어 있으며, 새 코드에는 `dlnetwork` 객체와 `trainnet` 함수를 쓰도록 권장한다 [5].
+
 ![그림 3. MATLAB이 보여 주는 2-3-1 신경망의 구조](../../images/Week14_14-1_p08.png)
 
 *그림 3. MATLAB이 보여 주는 2-3-1 신경망의 구조*
 
-은닉층의 활성화 함수는 S자 모양의 쌍곡탄젠트 sigmoid(`tansig`, 수학적으로 $\tanh$와 같다)이고 출력층은 선형 함수(`purelin`)이다. 또한 `feedforwardnet`은 기본적으로 입력과 목표를 각각 학습 데이터의 최솟값과 최댓값을 써서 $[-1, 1]$ 구간으로 바꾸는 **최소-최대 스케일링(`mapminmax`)** 을 적용하고, 신경망의 출력을 다시 원래 단위로 되돌린다[5]. 따라서 입력 $\mathbf{x} = [x_1, x_2]^T$에서 예측 온도 $\hat{y}$를 얻는 계산은 다음과 같다.
+은닉층의 활성화 함수는 S자 모양의 쌍곡탄젠트 sigmoid(`tansig`, 수학적으로 $\tanh$와 같다)이고 출력층은 선형 함수(`purelin`)이다. 또한 `feedforwardnet`은 기본적으로 입력과 목표를 각각 학습 데이터의 최솟값과 최댓값을 써서 $[-1, 1]$ 구간으로 바꾸는 **최소-최대 스케일링(`mapminmax`)** 을 적용하고, 신경망의 출력을 다시 원래 단위로 되돌린다[7]. 따라서 입력 $\mathbf{x} = [x_1, x_2]^T$에서 예측 온도 $\hat{y}$를 얻는 계산은 다음과 같다.
 
 ```math
 \tilde{x}_j = 2\,\frac{x_j - x_{j,\min}}{x_{j,\max} - x_{j,\min}} - 1, \qquad \mathbf{n}^1 = \mathbf{W}^1\tilde{\mathbf{x}} + \mathbf{b}^1, \qquad \mathbf{a}^1 = \tanh(\mathbf{n}^1)
@@ -254,6 +256,8 @@ flowchart LR
 *그림 5. 모방 제어의 학습 구조*
 
 여기서 $y$는 플랜트의 출력이 아니라 기존 제어기가 내는 제어 명령이고, $\hat{y}$는 신경망의 출력이며, 오차는 $e = y - \hat{y}$이다. 기존 제어기의 입력을 특성으로, 출력을 목표로 하는 지도 학습(12주차)과 같다. 이 방법은 제어기가 사람이고 그 작업을 자동화하려 할 때 유용하다. 예를 들어 숙련된 운전자가 공정을 조작할 때의 측정값과 조작량을 기록해 두면, 신경망이 그 조작을 흉내 내어 운전자를 대신할 수 있다. 다만 신경망은 기록된 상황 안에서만 운전자의 행동을 배우므로, 기록에 없는 상황에서의 동작은 보장되지 않고 원래 제어기보다 나은 성능도 기대하기 어렵다.
+
+> **보충:** **행동 복제와 분포 이동.** 시연 기록을 지도 학습으로 따라 하는 이 방법을 기계 학습에서는 **행동 복제(behavioral cloning)** 라고 하며, 심층 강화 학습 과목에서도 첫 주제로 다룬다 [8]. 학습한 정책이 조금만 틀려도 시연에 없던 상태로 들어가고 그 상태에서 다시 틀리기 쉬워, 오차가 시간에 따라 쌓인다. 정책의 행동이 다음 입력을 바꾸므로 표본이 독립이고 같은 분포를 따른다는 지도 학습의 가정이 깨지기 때문이며, Ross 등은 학습한 정책을 실행하여 방문한 상태에 전문가의 행동을 붙여 데이터에 계속 더하는 반복 알고리즘 DAgger(dataset aggregation)로 이 문제를 줄였다 [9].
 
 ### 1.6 개루프 역 제어
 
@@ -502,7 +506,7 @@ flowchart LR
 
 ### 2.3 대표적인 세 신경망 제어기와 두 단계
 
-인공신경망은 제어시스템의 식별에 성공적으로 적용되어 왔으며, 잘 알려진 일반적인 인공신경망 제어기에는 다음 세 가지가 있다[6], [7].
+인공신경망은 제어시스템의 식별에 성공적으로 적용되어 왔으며, 잘 알려진 일반적인 인공신경망 제어기에는 다음 세 가지가 있다[10], [11].
 
 1. 신경망 예측 제어(neural network predictive control)
 2. NARMA-L2 제어(NARMA-L2 control)
@@ -510,14 +514,14 @@ flowchart LR
 
 제어에 인공신경망을 쓸 때는 두 단계를 거친다.
 
-- **시스템 식별(system identification):** 제어하려는 플랜트의 인공신경망 모델을 만든다. 이 단계는 세 제어기에서 같다[6].
+- **시스템 식별(system identification):** 제어하려는 플랜트의 인공신경망 모델을 만든다. 이 단계는 세 제어기에서 같다[10].
 - **제어기 설계(control design):** 인공신경망 플랜트 모델을 써서 제어기를 설계하거나 학습한다. 이 단계는 제어기마다 다르다.
 
-세 제어기와 2.6절, 3.3절, 3.5절의 세 응용 예(연속 교반 탱크 반응기, 자기 부상 시스템, 로봇 팔)는 Hagan, Demuth, De Jesús의 해설 논문[7]에서 함께 다룬다. 2절의 나머지는 신경망 예측 제어를, 3절은 NARMA-L2 제어와 모델 기준 제어를 다룬다.
+세 제어기와 2.6절, 3.3절, 3.5절의 세 응용 예(연속 교반 탱크 반응기, 자기 부상 시스템, 로봇 팔)는 Hagan, Demuth, De Jesús의 해설 논문[11]에서 함께 다룬다. 2절의 나머지는 신경망 예측 제어를, 3절은 NARMA-L2 제어와 모델 기준 제어를 다룬다.
 
 ### 2.4 신경망 예측 제어의 시스템 식별
 
-**신경망 예측 제어(neural network predictive control)** 는 비선형 플랜트의 신경망 모델로 미래의 플랜트 성능을 예측하는 제어 방법이며[8], 다음 세 단계로 이루어진다.
+**신경망 예측 제어(neural network predictive control)** 는 비선형 플랜트의 신경망 모델로 미래의 플랜트 성능을 예측하는 제어 방법이며[12], 다음 세 단계로 이루어진다.
 
 1. 신경망 플랜트 모델을 정한다(시스템 식별).
 2. 제어기는 플랜트 모델을 써서 미래 성능을 예측한다.
@@ -549,17 +553,17 @@ flowchart LR
 
 *그림 12. 신경망 예측 제어를 위한 플랜트 식별*
 
-그림 12에서 신경망 모델은 자신의 예측값 $y_m$이 아니라 실제 플랜트 출력 $y_p$의 과거 값을 입력으로 받는다. 이런 식별 구조를 **직렬-병렬(series-parallel) 구조**라 한다[2]. 모델의 입력이 모두 측정값이므로 식별은 정적인 지도 학습 문제가 되고, 미리 기록한 데이터로 오프라인에서 일괄 학습할 수 있다[8].
+그림 12에서 신경망 모델은 자신의 예측값 $y_m$이 아니라 실제 플랜트 출력 $y_p$의 과거 값을 입력으로 받는다. 이런 식별 구조를 **직렬-병렬(series-parallel) 구조**라 한다[2]. 모델의 입력이 모두 측정값이므로 식별은 정적인 지도 학습 문제가 되고, 미리 기록한 데이터로 오프라인에서 일괄 학습할 수 있다[12].
 
 ### 2.5 예측 제어와 성능 지표
 
-예측 제어는 **이동 구간(receding horizon)** 방식에 기반한다[8]. 신경망 모델은 지정한 기간 동안의 플랜트 응답을 예측하고, 수치 최적화 프로그램은 그 예측을 써서 다음 **성능 지표(performance index)** $J$를 최소로 하는 제어 신호를 정한다.
+예측 제어는 **이동 구간(receding horizon)** 방식에 기반한다[12]. 신경망 모델은 지정한 기간 동안의 플랜트 응답을 예측하고, 수치 최적화 프로그램은 그 예측을 써서 다음 **성능 지표(performance index)** $J$를 최소로 하는 제어 신호를 정한다.
 
 ```math
 J = \sum_{j=N_1}^{N_2}\big(y_r(k+j) - y_m(k+j)\big)^2 + \rho\sum_{j=1}^{N_u}\big(u'(k+j-1) - u'(k+j-2)\big)^2
 ```
 
-- $N_1$, $N_2$, $N_u$는 추적 오차와 제어 증분을 평가하는 구간을 정한다. 추적 오차는 $N_1$에서 $N_2$까지의 미래 시각에서 평가하며(MATLAB의 구현에서는 $N_1 = 1$로 고정한다[8]), $N_u$는 입력을 바꿀 수 있는 제어 구간으로, 그 뒤에는 입력의 증분을 0으로 보아 입력을 유지한다.
+- $N_1$, $N_2$, $N_u$는 추적 오차와 제어 증분을 평가하는 구간을 정한다. 추적 오차는 $N_1$에서 $N_2$까지의 미래 시각에서 평가하며(MATLAB의 구현에서는 $N_1 = 1$로 고정한다[12]), $N_u$는 입력을 바꿀 수 있는 제어 구간으로, 그 뒤에는 입력의 증분을 0으로 보아 입력을 유지한다.
 - $u'$은 **잠정 제어 신호(tentative control signal)** 이다. 최적화가 시험하는 후보 입력이며, 최적화가 끝나기 전까지는 플랜트에 가하지 않는다.
 - $y_r$은 원하는 응답이고 $y_m$은 신경망 모델의 응답이다.
 - $\rho$는 제어 증분의 제곱합이 성능 지표에 기여하는 정도를 정한다. $\rho$가 클수록 입력을 급하게 바꾸는 데 큰 벌점이 붙는다.
@@ -655,7 +659,7 @@ h\frac{dC_b}{dt} = w_1(C_{b1} - C_b) + w_2(C_{b2} - C_b) - h\,r(C_b)
 
 이다. 양변에 $(1 + C_b)^2$을 곱하면 삼차방정식이 되므로 수치적으로 풀면 $C_b \approx 12.15$이다(검산: 왼쪽 $2.5 - 2.430 = 0.070$, 오른쪽 $`12.15/13.15^2 = 0.070`$). 정상 상태를 구하는 데에도 비선형 방정식을 풀어야 할 만큼 이 플랜트는 비선형이다.
 
-> **참고:** 이 응용은 $w_1 = 0.1$로 두고 묽은 원료의 유량 $w_2$를 조정하는 문제로 소개되기도 한다. 그러나 $w_2$를 늘리면 탱크가 묽어져, 정상 상태 농도는 위 예제의 $w_2 = 0.1$일 때 약 12.15이고 $w_2$가 커질수록 더 낮아진다. 아래 그림 16과 그림 18의 플랜트 출력은 20\~23 범위에 있으며, 이는 MATLAB 예제처럼 진한 원료의 유량 $w_1$을 조정하고 $w_2 = 0.1$로 고정한 구성에 해당한다[8]. 따라서 이후 그림의 플랜트 입력은 진한 원료의 유량으로 읽는 것이 맞다.
+> **참고:** 이 응용은 $w_1 = 0.1$로 두고 묽은 원료의 유량 $w_2$를 조정하는 문제로 소개되기도 한다. 그러나 $w_2$를 늘리면 탱크가 묽어져, 정상 상태 농도는 위 예제의 $w_2 = 0.1$일 때 약 12.15이고 $w_2$가 커질수록 더 낮아진다. 아래 그림 16과 그림 18의 플랜트 출력은 20\~23 범위에 있으며, 이는 MATLAB 예제처럼 진한 원료의 유량 $w_1$을 조정하고 $w_2 = 0.1$로 고정한 구성에 해당한다[12]. 따라서 이후 그림의 플랜트 입력은 진한 원료의 유량으로 읽는 것이 맞다.
 
 ![그림 15. Simulink로 구성한 연속 교반 탱크 반응기의 신경망 예측 제어](../../images/Week14_14-2_p14.png)
 
@@ -682,15 +686,15 @@ h\frac{dC_b}{dt} = w_1(C_{b1} - C_b) + w_2(C_{b2} - C_b) - h\,r(C_b)
 
 *표 5. 연속 교반 탱크 반응기의 신경망 플랜트 모델 학습 기록*
 
-데이터는 지정한 번호로 학습, 검증, 시험 구간을 나누는 방식(`divideind`)으로 분할했고, 학습 알고리즘은 Levenberg-Marquardt(`trainlm`), 성능 함수는 평균 제곱 오차(`mse`)이다. 표의 목표값 열은 학습을 멈추는 조건이다. `trainlm`은 에포크가 최댓값에 이르거나, 성능이 목표에 이르거나, 기울기가 최솟값보다 작아지거나, $\mu$가 최댓값을 넘거나, 검증 오차가 마지막으로 줄어든 뒤 늘어난 횟수가 정해진 값(`max_fail`, 기본값 6)에 이르면 멈춘다[9]. 여기서는 검증 실패 횟수가 6에 이르러 6 에포크에서 멈추었다.
+데이터는 지정한 번호로 학습, 검증, 시험 구간을 나누는 방식(`divideind`)으로 분할했고, 학습 알고리즘은 Levenberg-Marquardt(`trainlm`), 성능 함수는 평균 제곱 오차(`mse`)이다. 표의 목표값 열은 학습을 멈추는 조건이다. `trainlm`은 에포크가 최댓값에 이르거나, 성능이 목표에 이르거나, 기울기가 최솟값보다 작아지거나, $\mu$가 최댓값을 넘거나, 검증 오차가 마지막으로 줄어든 뒤 늘어난 횟수가 정해진 값(`max_fail`, 기본값 6)에 이르면 멈춘다[13]. 여기서는 검증 실패 횟수가 6에 이르러 6 에포크에서 멈추었다.
 
-Levenberg-Marquardt 알고리즘은 가중치 벡터 $\mathbf{w}$를 다음과 같이 갱신한다[9]. $`\mathbf{J}_e`$는 오차 벡터 $\mathbf{e}$를 가중치로 미분한 Jacobian 행렬이며, 2.5절의 성능 지표 $J$와는 다른 기호이다.
+Levenberg-Marquardt 알고리즘은 가중치 벡터 $\mathbf{w}$를 다음과 같이 갱신한다[13]. $`\mathbf{J}_e`$는 오차 벡터 $\mathbf{e}$를 가중치로 미분한 Jacobian 행렬이며, 2.5절의 성능 지표 $J$와는 다른 기호이다.
 
 ```math
 \Delta\mathbf{w} = -\big(\mathbf{J}_e^T\mathbf{J}_e + \mu\mathbf{I}\big)^{-1}\mathbf{J}_e^T\mathbf{e}
 ```
 
-$\mu$가 작으면 이차 근사를 쓰는 Gauss-Newton 방법에 가까워져 최솟값 근처에서 빠르게 수렴하고, $\mu$가 크면 보폭이 작은 경사 하강법에 가까워져 안정적이다. 갱신으로 성능이 나빠지면 $\mu$를 10배씩 키워 다시 시도하고, 성능이 좋아지면 갱신을 받아들인 뒤 $\mu$를 0.1배로 줄인다[9]. 표 5에서 $\mu$가 0.001에서 $10^{-7}$로 줄어든 것은 갱신이 계속 성공하여 Gauss-Newton 방법에 가까워졌음을 뜻한다.
+$\mu$가 작으면 이차 근사를 쓰는 Gauss-Newton 방법에 가까워져 최솟값 근처에서 빠르게 수렴하고, $\mu$가 크면 보폭이 작은 경사 하강법에 가까워져 안정적이다. 갱신으로 성능이 나빠지면 $\mu$를 10배씩 키워 다시 시도하고, 성능이 좋아지면 갱신을 받아들인 뒤 $\mu$를 0.1배로 줄인다[13]. 표 5에서 $\mu$가 0.001에서 $10^{-7}$로 줄어든 것은 갱신이 계속 성공하여 Gauss-Newton 방법에 가까워졌음을 뜻한다.
 
 > **[기계학습]** 조기 종료(early stopping)는 학습 데이터와 별도로 떼어 둔 검증 데이터의 오차를 에포크마다 확인하다가, 검증 오차가 일정 횟수 연속으로 줄지 않으면 학습을 멈추는 정규화 기법이다. 학습 오차는 계속 줄어도 검증 오차가 늘기 시작하면 과적합이 시작된 것이므로, 그 직전의 가중치를 쓴다.
 
@@ -720,13 +724,13 @@ NARMA-L2 제어도 첫 번째 단계는 제어할 시스템을 식별하는 것�
 
 > **용어 정의:** **피드백 선형화(feedback linearization)** 는 측정한 상태나 출력을 써서 플랜트의 비선형성을 상쇄하는 입력을 계산함으로써, 비선형 시스템의 동역학을 선형 동역학으로 바꾸는 제어 방법이다. 플랜트 모델이 특정 형태(동반 형식, companion form)를 가질 때 이 방법을 쓸 수 있다.
 
-NARMA-L2 근사 모델은 다음과 같다[10], [11].
+NARMA-L2 근사 모델은 다음과 같다[14], [15].
 
 ```math
 \hat{y}(k+d) = f\big[y(k), \ldots, y(k-n+1), u(k-1), \ldots, u(k-m+1)\big] + g\big[y(k), \ldots, y(k-n+1), u(k-1), \ldots, u(k-m+1)\big]\cdot u(k)
 ```
 
-두 함수 $f$와 $g$는 과거 출력과 과거 입력에만 의존하고 다음 제어기 입력 $u(k)$를 포함하지 않는다. 즉 $u(k)$가 비선형 함수 안에 들어 있지 않고 $g$와 곱해질 뿐이므로, 출력은 $u(k)$에 대해 일차식이다. 이것이 NARMA-L2의 동반 형식이며, NARMA-L2는 Narendra와 Mukhopadhyay가 제안한 NARMA 모델의 근사 모델 가운데 하나이다[11]. 이 형태에서는 $\hat{y}(k+d) = y_r(k+d)$로 놓고 $u(k)$를 바로 풀 수 있다.
+두 함수 $f$와 $g$는 과거 출력과 과거 입력에만 의존하고 다음 제어기 입력 $u(k)$를 포함하지 않는다. 즉 $u(k)$가 비선형 함수 안에 들어 있지 않고 $g$와 곱해질 뿐이므로, 출력은 $u(k)$에 대해 일차식이다. 이것이 NARMA-L2의 동반 형식이며, NARMA-L2는 Narendra와 Mukhopadhyay가 제안한 NARMA 모델의 근사 모델 가운데 하나이다[15]. 이 형태에서는 $\hat{y}(k+d) = y_r(k+d)$로 놓고 $u(k)$를 바로 풀 수 있다.
 
 ```math
 u(k) = \frac{y_r(k+d) - f\big[y(k), \ldots, y(k-n+1), u(k-1), \ldots, u(k-m+1)\big]}{g\big[y(k), \ldots, y(k-n+1), u(k-1), \ldots, u(k-m+1)\big]}
@@ -742,7 +746,7 @@ f = 0.5\sin 1 = 0.4207, \qquad g = 1 + 0.5(1)^2 = 1.5, \qquad u(k) = \frac{0.5 -
 
 이고, 검산하면 $y(k+1) = 0.4207 + 1.5 \times 0.0528 = 0.5$이다.
 
-**구현할 수 있는 형태.** 위 제어 법칙은 $u(k)$를 계산하는 데 같은 시각의 출력 $y(k)$가 필요하므로, 측정과 계산이 순간적으로 끝나야 한다는 구현상의 문제가 있다. 그래서 실제 구현에서는 $d \ge 2$인 다음 모델을 쓰고 한 샘플 뒤의 입력 $u(k+1)$을 계산한다[10].
+**구현할 수 있는 형태.** 위 제어 법칙은 $u(k)$를 계산하는 데 같은 시각의 출력 $y(k)$가 필요하므로, 측정과 계산이 순간적으로 끝나야 한다는 구현상의 문제가 있다. 그래서 실제 구현에서는 $d \ge 2$인 다음 모델을 쓰고 한 샘플 뒤의 입력 $u(k+1)$을 계산한다[14].
 
 ```math
 y(k+d) = f\big[y(k), \ldots, y(k-n+1), u(k), \ldots, u(k-n+1)\big] + g\big[y(k), \ldots, y(k-n+1), u(k), \ldots, u(k-n+1)\big]\cdot u(k+1)
@@ -791,7 +795,7 @@ flowchart LR
 
 *그림 20. NARMA-L2 제어기의 구조*
 
-기준 모델은 기준 신호 $r$에서 원하는 응답 $y_r$을 만든다. 제어기 안에서는 TDL이 저장한 과거 입력과 출력으로 $f$와 $g$를 계산하고, $y_r - f$를 $g$로 나누어 입력 $u$를 낸다. 별도의 제어기 신경망을 학습할 필요가 없고, 온라인에서는 두 부분 신경망의 순전파와 나눗셈만 하면 되므로 세 제어기 가운데 계산량이 가장 적다[6]. 다만 플랜트가 동반 형식이거나 그 형식으로 근사할 수 있을 때만 쓸 수 있다[6].
+기준 모델은 기준 신호 $r$에서 원하는 응답 $y_r$을 만든다. 제어기 안에서는 TDL이 저장한 과거 입력과 출력으로 $f$와 $g$를 계산하고, $y_r - f$를 $g$로 나누어 입력 $u$를 낸다. 별도의 제어기 신경망을 학습할 필요가 없고, 온라인에서는 두 부분 신경망의 순전파와 나눗셈만 하면 되므로 세 제어기 가운데 계산량이 가장 적다[10]. 다만 플랜트가 동반 형식이거나 그 형식으로 근사할 수 있을 때만 쓸 수 있다[10].
 
 > **주의:** $g$가 0에 가까우면 나눗셈으로 입력이 매우 커지고, $g$의 추정 오차도 그만큼 크게 증폭된다. 실제 구현에서는 입력에 상한과 하한을 두므로, 계산한 입력이 그 한계에 자주 걸릴 수 있다.
 
@@ -810,7 +814,7 @@ flowchart LR
 - $\alpha$: 전계 강도 상수(15)
 - $\beta$: 점성 마찰 계수(12)
 
-> **참고:** $\alpha$를 점성 마찰 계수, $\beta$를 전계 강도 상수로 반대로 적는 경우가 있다. 운동방정식에서 $\alpha$는 자기력 항에, $\beta$는 속도 항에 곱해지므로 $\alpha$가 전자석의 감은 횟수와 자석의 세기로 정해지는 전계 강도 상수이고, $\beta$가 자석이 움직이는 매질로 정해지는 점성 마찰 계수이다[10]. 수치(15와 12)는 그대로이다.
+> **참고:** $\alpha$를 점성 마찰 계수, $\beta$를 전계 강도 상수로 반대로 적는 경우가 있다. 운동방정식에서 $\alpha$는 자기력 항에, $\beta$는 속도 항에 곱해지므로 $\alpha$가 전자석의 감은 횟수와 자석의 세기로 정해지는 전계 강도 상수이고, $\beta$가 자석이 움직이는 매질로 정해지는 점성 마찰 계수이다[14]. 수치(15와 12)는 그대로이다.
 
 오른쪽의 세 항은 차례로 아래로 당기는 중력, 전류의 제곱에 비례하고 거리에 반비례하여 자석을 위로 미는 자기력, 속도에 비례하여 운동을 막는 마찰력을 단위 질량당 값으로 나타낸다. $\mathrm{sgn}[i(t)]$는 전류의 부호이며, 전류가 0\~4 A의 양수 범위에서만 쓰이므로 여기서는 1이다.
 
@@ -871,7 +875,7 @@ flowchart LR
 
 ### 3.4 모델 기준 제어
 
-**모델 기준 제어(model reference control)** 는 두 개의 인공신경망, 즉 플랜트 모델 네트워크와 제어기 네트워크를 쓴다. 플랜트 모델을 먼저 식별한 다음, 플랜트 출력이 기준 모델의 출력을 따르도록 제어기를 학습시킨다[12]. NARMA-L2 제어와 달리 이 구조에서는 인공신경망 플랜트 모델 외에도 별도의 신경망 제어기를 학습해야 한다.
+**모델 기준 제어(model reference control)** 는 두 개의 인공신경망, 즉 플랜트 모델 네트워크와 제어기 네트워크를 쓴다. 플랜트 모델을 먼저 식별한 다음, 플랜트 출력이 기준 모델의 출력을 따르도록 제어기를 학습시킨다[16]. NARMA-L2 제어와 달리 이 구조에서는 인공신경망 플랜트 모델 외에도 별도의 신경망 제어기를 학습해야 한다.
 
 ```mermaid
 flowchart LR
@@ -890,7 +894,7 @@ flowchart LR
 
 *그림 26. 모델 기준 제어의 구조*
 
-모델 오차(신경망 플랜트 모델의 출력과 플랜트 출력의 차이)는 플랜트 모델을 식별하는 데 쓰고, 제어 오차(플랜트 출력과 기준 모델 출력의 차이)는 제어기를 학습하는 데 쓴다. 제어기는 플랜트 출력을 되먹임받는 피드백 제어기이다. 두 신경망의 입력은 표 7과 같다[12].
+모델 오차(신경망 플랜트 모델의 출력과 플랜트 출력의 차이)는 플랜트 모델을 식별하는 데 쓰고, 제어 오차(플랜트 출력과 기준 모델 출력의 차이)는 제어기를 학습하는 데 쓴다. 제어기는 플랜트 출력을 되먹임받는 피드백 제어기이다. 두 신경망의 입력은 표 7과 같다[16].
 
 | 신경망 | 입력 집합 |
 |:-----|:-----|
@@ -911,7 +915,7 @@ flowchart LR
 \frac{dc(k)}{dw} = \sum_{i}\frac{\partial c(k)}{\partial u(k-i)}\frac{du(k-i)}{dw} + \sum_{i}\frac{\partial c(k)}{\partial c(k-i)}\frac{dc(k-i)}{dw}
 ```
 
-처럼 과거 시각의 미분 $du(k-i)/dw$와 $dc(k-i)/dw$를 포함하며, 이 미분들도 같은 방식으로 더 과거의 미분에 의존한다. 이렇게 시간을 따라 재귀적으로 미분을 계산하는 방법을 **동적 역전파(dynamic backpropagation)** 라 하며, 계산량이 많아 제어기의 학습은 플랜트 모델의 학습보다 훨씬 느리다[6], [12].
+처럼 과거 시각의 미분 $du(k-i)/dw$와 $dc(k-i)/dw$를 포함하며, 이 미분들도 같은 방식으로 더 과거의 미분에 의존한다. 이렇게 시간을 따라 재귀적으로 미분을 계산하는 방법을 **동적 역전파(dynamic backpropagation)** 라 하며, 계산량이 많아 제어기의 학습은 플랜트 모델의 학습보다 훨씬 느리다[10], [16].
 
 > **[딥러닝]** 순환 신경망(RNN)은 과거의 출력이나 은닉 상태를 다시 입력으로 받는 신경망이며, 시간 축으로 펼쳐 역전파하는 시간 펼침 역전파(backpropagation through time, BPTT)로 학습한다. 펼친 단계가 많을수록 미분이 여러 번 곱해져 기울기가 폭발하거나 소실될 수 있다. 모델 기준 제어의 제어기 학습은 제어기와 플랜트 모델로 이루어진 폐루프 전체를 하나의 순환 신경망으로 보고 이런 방식으로 미분을 구하는 것과 같다.
 
@@ -1003,7 +1007,7 @@ M_p = e^{-\zeta\pi/\sqrt{1 - \zeta^2}} = e^{-\pi/3} \approx 0.351
 
 *그림 32. 제어기 학습에 쓰는 기준 모델의 입력과 출력*
 
-제어기 인공신경망은 지연된 기준 입력 2개, 지연된 플랜트 출력 2개, 지연된 제어기 출력 1개를 입력으로 쓰고, 은닉층에는 뉴런 13개를 쓴다. 즉 입력 5개, 은닉 뉴런 13개, 출력 1개인 신경망이다[12]. 샘플링 간격은 0.05초이다. 학습 기록은 표 9와 같다.
+제어기 인공신경망은 지연된 기준 입력 2개, 지연된 플랜트 출력 2개, 지연된 제어기 출력 1개를 입력으로 쓰고, 은닉층에는 뉴런 13개를 쓴다. 즉 입력 5개, 은닉 뉴런 13개, 출력 1개인 신경망이다[16]. 샘플링 간격은 0.05초이다. 학습 기록은 표 9와 같다.
 
 | 항목 | 초깃값 | 멈춘 값 | 목표값 |
 |:-----|:-----|:-----|:-----|
@@ -1024,7 +1028,7 @@ M_p = e^{-\zeta\pi/\sqrt{1 - \zeta^2}} = e^{-\pi/3} \approx 0.351
 
 그림 33에서 신경망 제어기를 쓴 폐루프의 출력(초록색)은 기준 모델의 출력(파란색)과 거의 겹친다.
 
-> **참고:** 표 9에서 기울기가 $4.49\times10^{10}$으로 매우 크고, 갱신이 성공하지 못해 $\mu$가 최댓값 $10^{10}$을 넘으면서 1 에포크 만에 학습이 멈추었으며 성능도 0.00307에서 줄지 않았다. 3.4절에서 본 재귀적인 미분 계산에서는 이처럼 기울기가 매우 커질 수 있다. MATLAB의 예제는 학습 데이터를 여러 구간으로 나누어 구간마다 몇 번씩 학습하며, 성능이 충분하지 않으면 같은 데이터나 새 데이터로 학습을 이어 갈 수 있다[12].
+> **참고:** 표 9에서 기울기가 $4.49\times10^{10}$으로 매우 크고, 갱신이 성공하지 못해 $\mu$가 최댓값 $10^{10}$을 넘으면서 1 에포크 만에 학습이 멈추었으며 성능도 0.00307에서 줄지 않았다. 3.4절에서 본 재귀적인 미분 계산에서는 이처럼 기울기가 매우 커질 수 있다. MATLAB의 예제는 학습 데이터를 여러 구간으로 나누어 구간마다 몇 번씩 학습하며, 성능이 충분하지 않으면 같은 데이터나 새 데이터로 학습을 이어 갈 수 있다[16].
 
 ![그림 34. 모델 기준 제어를 적용한 로봇 팔의 기준과 출력, 제어 동작](../../images/Week14_14-3_p25.png)
 
@@ -1047,9 +1051,9 @@ M_p = e^{-\zeta\pi/\sqrt{1 - \zeta^2}} = e^{-\pi/3} \approx 0.351
 
 *표 10. 세 신경망 제어기의 비교*
 
-계산량과 적용 범위의 비교는 MATLAB 문서[6]에 근거하며, 마지막 행은 2.6절, 3.3절, 3.5절의 응용 예의 결과이다. 계산 자원이 넉넉하고 입력의 변화를 조절하고 싶으면 예측 제어, 계산 자원이 적고 플랜트가 동반 형식에 가까우면 NARMA-L2 제어, 계산 자원은 적지만 플랜트가 동반 형식으로 근사되지 않으면 모델 기준 제어가 알맞다.
+계산량과 적용 범위의 비교는 MATLAB 문서[10]에 근거하며, 마지막 행은 2.6절, 3.3절, 3.5절의 응용 예의 결과이다. 계산 자원이 넉넉하고 입력의 변화를 조절하고 싶으면 예측 제어, 계산 자원이 적고 플랜트가 동반 형식에 가까우면 NARMA-L2 제어, 계산 자원은 적지만 플랜트가 동반 형식으로 근사되지 않으면 모델 기준 제어가 알맞다.
 
-> **참고:** **학습한 모델을 쓰는 예측 제어와 강화 학습.** Deep Learning Toolbox R2024a가 Simulink 블록으로 제공하는 세 제어기[6] 옆에는 학습 기반 제어의 다른 두 접근이 있으며, 2019년의 해설 논문[13]이 둘을 함께 다룬다. 첫째는 학습한 모델을 쓰는 모델 예측 제어(model predictive control, MPC)로, 2.5절의 구조를 그대로 쓴다. 매 샘플마다 다시 계획하므로 모델 오차의 상당 부분이 보정되며[13], 2018년의 한 연구는 심층 신경망 모델을 이 방식으로 써서 시뮬레이션한 로봇의 이동 동작을 만들었다[14]. 둘째는 12주차 3.9절의 강화 학습이다. 강화 학습의 모델 없는(model-free) 방법은 플랜트 모델 없이 시행 데이터로 제어기, 즉 정책을 개선한다. 정책 경사(policy gradient)는 정책의 매개변수를 직접 조정한다[13]. 해설 논문의 선형 시험 사례에서 정책 경사는 모델을 먼저 맞추는 설계보다 수천 배 많은 데이터가 필요했다[13].
+> **참고:** **학습한 모델을 쓰는 예측 제어와 강화 학습.** Deep Learning Toolbox R2024a가 Simulink 블록으로 제공하는 세 제어기[10] 옆에는 학습 기반 제어의 다른 두 접근이 있으며, 2019년의 해설 논문[17]이 둘을 함께 다룬다. 첫째는 학습한 모델을 쓰는 모델 예측 제어(model predictive control, MPC)로, 2.5절의 구조를 그대로 쓴다. 매 샘플마다 다시 계획하므로 모델 오차의 상당 부분이 보정되며[17], 2018년의 한 연구는 심층 신경망 모델을 이 방식으로 써서 시뮬레이션한 로봇의 이동 동작을 만들었다[18]. 둘째는 12주차 3.9절의 강화 학습이다. 강화 학습의 모델 없는(model-free) 방법은 플랜트 모델 없이 시행 데이터로 제어기, 즉 정책을 개선한다. 정책 경사(policy gradient)는 정책의 매개변수를 직접 조정한다[17]. 해설 논문의 선형 시험 사례에서 정책 경사는 모델을 먼저 맞추는 설계보다 수천 배 많은 데이터가 필요했다[17]. 두 접근은 15장과 16장에서 자세히 다룬다.
 
 ---
 
@@ -1213,13 +1217,17 @@ M_p = e^{-\zeta\pi/\sqrt{1 - \zeta^2}} = e^{-\pi/3} \approx 0.351
 2. K. S. Narendra and K. Parthasarathy, "Identification and control of dynamical systems using neural networks," *IEEE Transactions on Neural Networks*, vol. 1, no. 1, pp. 4-27, 1990.
 3. K. Hornik, M. Stinchcombe, and H. White, "Multilayer feedforward networks are universal approximators," *Neural Networks*, vol. 2, no. 5, pp. 359-366, 1989.
 4. MathWorks, "feedforwardnet," *Deep Learning Toolbox Documentation*, R2024a. https://www.mathworks.com/help/releases/R2024a/deeplearning/ref/feedforwardnet.html
-5. MathWorks, "Choose Neural Network Input-Output Processing Functions," *Deep Learning Toolbox Documentation*, R2024a. https://www.mathworks.com/help/releases/R2024a/deeplearning/ug/choose-neural-network-input-output-processing-functions.html
-6. MathWorks, "Introduction to Neural Network Control Systems," *Deep Learning Toolbox Documentation*, R2024a. https://www.mathworks.com/help/releases/R2024a/deeplearning/ug/introduction-to-neural-network-control-systems.html
-7. M. T. Hagan, H. B. Demuth, and O. De Jesús, "An introduction to the use of neural networks in control systems," *International Journal of Robust and Nonlinear Control*, vol. 12, no. 11, pp. 959-985, 2002.
-8. MathWorks, "Design Neural Network Predictive Controller in Simulink," *Deep Learning Toolbox Documentation*, R2024a. https://www.mathworks.com/help/releases/R2024a/deeplearning/ug/design-neural-network-predictive-controller-in-simulink.html
-9. MathWorks, "trainlm," *Deep Learning Toolbox Documentation*, R2024a. https://www.mathworks.com/help/releases/R2024a/deeplearning/ref/trainlm.html
-10. MathWorks, "Design NARMA-L2 Neural Controller in Simulink," *Deep Learning Toolbox Documentation*, R2024a. https://www.mathworks.com/help/releases/R2024a/deeplearning/ug/design-narma-l2-neural-controller-in-simulink.html
-11. K. S. Narendra and S. Mukhopadhyay, "Adaptive control using neural networks and approximate models," *IEEE Transactions on Neural Networks*, vol. 8, no. 3, pp. 475-485, 1997.
-12. MathWorks, "Design Model-Reference Neural Controller in Simulink," *Deep Learning Toolbox Documentation*, R2024a. https://www.mathworks.com/help/releases/R2024a/deeplearning/ug/design-model-reference-neural-controller-in-simulink.html
-13. B. Recht, "A tour of reinforcement learning: The view from continuous control," *Annual Review of Control, Robotics, and Autonomous Systems*, vol. 2, pp. 253-279, 2019.
-14. A. Nagabandi, G. Kahn, R. S. Fearing, and S. Levine, "Neural network dynamics for model-based deep reinforcement learning with model-free fine-tuning," in *Proceedings of the 2018 IEEE International Conference on Robotics and Automation (ICRA)*, 2018, pp. 7559-7566.
+5. MathWorks, "Transition legacy neural network code to dlnetwork workflows," *Deep Learning Toolbox Documentation*. https://www.mathworks.com/help/deeplearning/ug/transition-legacy-neural-network-code-to-dlnetwork-workflows.html
+6. MathWorks, "Deep Learning Toolbox release notes: R2026a," *Deep Learning Toolbox Documentation*. https://www.mathworks.com/help/deeplearning/release-notes-R2026a.html
+7. MathWorks, "Choose Neural Network Input-Output Processing Functions," *Deep Learning Toolbox Documentation*, R2024a. https://www.mathworks.com/help/releases/R2024a/deeplearning/ug/choose-neural-network-input-output-processing-functions.html
+8. S. Levine, "CS 285: Deep reinforcement learning," University of California, Berkeley. https://rail.eecs.berkeley.edu/deeprlcourse/
+9. S. Ross, G. Gordon, and D. Bagnell, "A reduction of imitation learning and structured prediction to no-regret online learning," in *Proceedings of the 14th International Conference on Artificial Intelligence and Statistics (AISTATS)*, PMLR, vol. 15, 2011, pp. 627-635.
+10. MathWorks, "Introduction to Neural Network Control Systems," *Deep Learning Toolbox Documentation*, R2024a. https://www.mathworks.com/help/releases/R2024a/deeplearning/ug/introduction-to-neural-network-control-systems.html
+11. M. T. Hagan, H. B. Demuth, and O. De Jesús, "An introduction to the use of neural networks in control systems," *International Journal of Robust and Nonlinear Control*, vol. 12, no. 11, pp. 959-985, 2002.
+12. MathWorks, "Design Neural Network Predictive Controller in Simulink," *Deep Learning Toolbox Documentation*, R2024a. https://www.mathworks.com/help/releases/R2024a/deeplearning/ug/design-neural-network-predictive-controller-in-simulink.html
+13. MathWorks, "trainlm," *Deep Learning Toolbox Documentation*, R2024a. https://www.mathworks.com/help/releases/R2024a/deeplearning/ref/trainlm.html
+14. MathWorks, "Design NARMA-L2 Neural Controller in Simulink," *Deep Learning Toolbox Documentation*, R2024a. https://www.mathworks.com/help/releases/R2024a/deeplearning/ug/design-narma-l2-neural-controller-in-simulink.html
+15. K. S. Narendra and S. Mukhopadhyay, "Adaptive control using neural networks and approximate models," *IEEE Transactions on Neural Networks*, vol. 8, no. 3, pp. 475-485, 1997.
+16. MathWorks, "Design Model-Reference Neural Controller in Simulink," *Deep Learning Toolbox Documentation*, R2024a. https://www.mathworks.com/help/releases/R2024a/deeplearning/ug/design-model-reference-neural-controller-in-simulink.html
+17. B. Recht, "A tour of reinforcement learning: The view from continuous control," *Annual Review of Control, Robotics, and Autonomous Systems*, vol. 2, pp. 253-279, 2019.
+18. A. Nagabandi, G. Kahn, R. S. Fearing, and S. Levine, "Neural network dynamics for model-based deep reinforcement learning with model-free fine-tuning," in *Proceedings of the 2018 IEEE International Conference on Robotics and Automation (ICRA)*, 2018, pp. 7559-7566.

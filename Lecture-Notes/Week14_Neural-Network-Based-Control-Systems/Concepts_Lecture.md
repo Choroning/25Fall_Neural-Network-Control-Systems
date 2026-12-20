@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-12-16
+> **Last Updated:** 2026-12-20
 
 > **Learning Objectives:**
 > 1. Explain why neural networks are used in control, and distinguish the indirect method and the direct method from the viewpoints of system identification and the controller
@@ -163,11 +163,13 @@ y = net(x);
 - `biases = net.b;` and the next two lines: Take the hidden-layer bias (3×1) and the output-layer bias (1×1) out of the cell array that holds the bias vector of each layer.
 - `y = net(x);`: Feeds a new input to the trained network to predict the temperature. `x` is a two-row matrix that holds one sample to predict per column.
 
+> **Note:** The code above follows R2024a. In the R2026a release notes, MathWorks announced that `network` objects and the legacy functionality that works with them, such as `feedforwardnet`, `train`, and `trainlm`, will be removed in a future release [5], [6]. In the current release, R2026b, these functions still run but are marked as to be removed in the documentation, and MathWorks recommends `dlnetwork` objects and the `trainnet` function for new code [5].
+
 ![Figure 3. Structure of the 2-3-1 network displayed by MATLAB](../../images/Week14_14-1_p08.png)
 
 *Figure 3. Structure of the 2-3-1 network displayed by MATLAB*
 
-The activation function of the hidden layer is the S-shaped hyperbolic tangent sigmoid (`tansig`, mathematically the same as $`\tanh`$), and the output layer is linear (`purelin`). In addition, `feedforwardnet` by default applies **min-max scaling (`mapminmax`)**, which maps the inputs and the targets to the interval $[-1, 1]$ using the minimum and maximum of the training data, and converts the network output back to the original units [5]. The computation that gives the predicted temperature $\hat{y}$ from the input $\mathbf{x} = [x_1, x_2]^T$ is therefore as follows.
+The activation function of the hidden layer is the S-shaped hyperbolic tangent sigmoid (`tansig`, mathematically the same as $`\tanh`$), and the output layer is linear (`purelin`). In addition, `feedforwardnet` by default applies **min-max scaling (`mapminmax`)**, which maps the inputs and the targets to the interval $[-1, 1]$ using the minimum and maximum of the training data, and converts the network output back to the original units [7]. The computation that gives the predicted temperature $\hat{y}$ from the input $\mathbf{x} = [x_1, x_2]^T$ is therefore as follows.
 
 ```math
 \tilde{x}_j = 2\,\frac{x_j - x_{j,\min}}{x_{j,\max} - x_{j,\min}} - 1, \qquad \mathbf{n}^1 = \mathbf{W}^1\tilde{\mathbf{x}} + \mathbf{b}^1, \qquad \mathbf{a}^1 = \tanh(\mathbf{n}^1)
@@ -254,6 +256,8 @@ flowchart LR
 *Figure 5. Training structure of control by emulation*
 
 Here $y$ is not the plant output but the control command produced by the existing controller, $\hat{y}$ is the network output, and the error is $e = y - \hat{y}$. This is the same as supervised learning (Week 12) with the inputs of the existing controller as features and its outputs as targets. The method is useful when the controller is a human and the task is to be automated. For example, if the measurements and the manipulated values are recorded while a skilled operator runs a process, a neural network can imitate those actions and replace the operator. However, the network learns the operator's behavior only in the recorded situations, so its behavior in unrecorded situations is not guaranteed, and performance better than that of the original controller is hard to expect.
+
+> **Supplement:** **Behavioral cloning and distribution shift.** In machine learning, this way of following recorded demonstrations by supervised learning is called **behavioral cloning**, and a deep reinforcement learning course also takes it up as its first topic [8]. If the learned policy errs even slightly, it enters states that were not in the demonstrations and is likely to err again there, so errors accumulate over time. The reason is that the policy's actions change its next inputs, which breaks the supervised learning assumption that samples are independent and identically distributed. Ross et al. reduced this problem with DAgger (dataset aggregation), an iterative algorithm that runs the learned policy, labels the visited states with the expert's actions, and keeps adding them to the data [9].
 
 ### 1.6 Open-Loop Inverse Control
 
@@ -502,7 +506,7 @@ Because estimation and design are repeated continuously during operation, this s
 
 ### 2.3 Three Representative Neural Network Controllers and the Two Stages
 
-Neural networks have been applied successfully to the identification of control systems, and the three well-known, general neural network controllers are the following [6], [7].
+Neural networks have been applied successfully to the identification of control systems, and the three well-known, general neural network controllers are the following [10], [11].
 
 1. Neural network predictive control
 2. NARMA-L2 control
@@ -510,14 +514,14 @@ Neural networks have been applied successfully to the identification of control 
 
 Using neural networks for control involves two stages.
 
-- **System identification:** Build a neural network model of the plant to be controlled. This stage is the same for all three controllers [6].
+- **System identification:** Build a neural network model of the plant to be controlled. This stage is the same for all three controllers [10].
 - **Control design:** Design or train the controller using the neural network plant model. This stage differs for each controller.
 
-The three controllers and the three applications of Sections 2.6, 3.3, and 3.5 (a continuous stirred tank reactor, a magnetic levitation system, and a robot arm) are treated together in the tutorial paper by Hagan, Demuth, and De Jesús [7]. The rest of Section 2 covers neural network predictive control, and Section 3 covers NARMA-L2 control and model reference control.
+The three controllers and the three applications of Sections 2.6, 3.3, and 3.5 (a continuous stirred tank reactor, a magnetic levitation system, and a robot arm) are treated together in the tutorial paper by Hagan, Demuth, and De Jesús [11]. The rest of Section 2 covers neural network predictive control, and Section 3 covers NARMA-L2 control and model reference control.
 
 ### 2.4 System Identification in Neural Network Predictive Control
 
-**Neural network predictive control** is a control method that uses a neural network model of a nonlinear plant to predict future plant performance [8], and it consists of the following three steps.
+**Neural network predictive control** is a control method that uses a neural network model of a nonlinear plant to predict future plant performance [12], and it consists of the following three steps.
 
 1. Determine the neural network plant model (system identification).
 2. The controller uses the plant model to predict future performance.
@@ -549,17 +553,17 @@ flowchart LR
 
 *Figure 12. Plant identification for neural network predictive control*
 
-In Figure 12, the neural network model receives as inputs past values of the actual plant output $y_p$, not its own predictions $y_m$. This identification structure is called the **series-parallel structure** [2]. Because all inputs of the model are measured values, identification becomes a static supervised learning problem, and the model can be trained offline in batch mode on previously recorded data [8].
+In Figure 12, the neural network model receives as inputs past values of the actual plant output $y_p$, not its own predictions $y_m$. This identification structure is called the **series-parallel structure** [2]. Because all inputs of the model are measured values, identification becomes a static supervised learning problem, and the model can be trained offline in batch mode on previously recorded data [12].
 
 ### 2.5 Predictive Control and the Performance Index
 
-Predictive control is based on the **receding horizon** technique [8]. The neural network model predicts the plant response over a specified horizon, and a numerical optimization program uses those predictions to determine the control signal that minimizes the following **performance index** $J$.
+Predictive control is based on the **receding horizon** technique [12]. The neural network model predicts the plant response over a specified horizon, and a numerical optimization program uses those predictions to determine the control signal that minimizes the following **performance index** $J$.
 
 ```math
 J = \sum_{j=N_1}^{N_2}\big(y_r(k+j) - y_m(k+j)\big)^2 + \rho\sum_{j=1}^{N_u}\big(u'(k+j-1) - u'(k+j-2)\big)^2
 ```
 
-- $N_1$, $N_2$, and $N_u$ define the horizons over which the tracking error and the control increments are evaluated. The tracking error is evaluated at the future time steps from $N_1$ to $N_2$ (the MATLAB implementation fixes $N_1 = 1$ [8]), and $N_u$ is the control horizon over which the input may change; after it, the input increments are taken as zero and the input is held.
+- $N_1$, $N_2$, and $N_u$ define the horizons over which the tracking error and the control increments are evaluated. The tracking error is evaluated at the future time steps from $N_1$ to $N_2$ (the MATLAB implementation fixes $N_1 = 1$ [12]), and $N_u$ is the control horizon over which the input may change; after it, the input increments are taken as zero and the input is held.
 - $u'$ is the **tentative control signal**. It is a candidate input tried by the optimization and is not applied to the plant until the optimization ends.
 - $y_r$ is the desired response, and $y_m$ is the response of the network model.
 - $\rho$ determines the contribution of the sum of squared control increments to the performance index. The larger $\rho$ is, the heavier the penalty on changing the input abruptly.
@@ -655,7 +659,7 @@ and dividing both sides by $h$ gives the second equation.
 
 Multiplying both sides by $(1 + C_b)^2$ gives a cubic equation, and solving it numerically gives $C_b \approx 12.15$ (check: left side $2.5 - 2.430 = 0.070$, right side $`12.15/13.15^2 = 0.070`$). The plant is nonlinear enough that even finding its steady state requires solving a nonlinear equation.
 
-> **Note:** This application is sometimes presented as fixing $w_1 = 0.1$ and adjusting the flow $w_2$ of the dilute feed. However, increasing $w_2$ dilutes the tank: the steady-state concentration is about 12.15 at $w_2 = 0.1$ as in the example above and becomes even lower as $w_2$ grows. The plant outputs in Figures 16 and 18 below lie in the range 20-23, which corresponds to the configuration of the MATLAB example, where the flow $w_1$ of the concentrated feed is adjusted and $w_2 = 0.1$ is fixed [8]. The plant input in the following figures should therefore be read as the flow of the concentrated feed.
+> **Note:** This application is sometimes presented as fixing $w_1 = 0.1$ and adjusting the flow $w_2$ of the dilute feed. However, increasing $w_2$ dilutes the tank: the steady-state concentration is about 12.15 at $w_2 = 0.1$ as in the example above and becomes even lower as $w_2$ grows. The plant outputs in Figures 16 and 18 below lie in the range 20-23, which corresponds to the configuration of the MATLAB example, where the flow $w_1$ of the concentrated feed is adjusted and $w_2 = 0.1$ is fixed [12]. The plant input in the following figures should therefore be read as the flow of the concentrated feed.
 
 ![Figure 15. Neural network predictive control of the continuous stirred tank reactor built in Simulink](../../images/Week14_14-2_p14.png)
 
@@ -682,15 +686,15 @@ In Figure 15, the Random Reference block produces a reference concentration shap
 
 *Table 5. Training record of the neural network plant model of the continuous stirred tank reactor*
 
-The data were divided into training, validation, and test segments by specified indices (`divideind`), the training algorithm is Levenberg-Marquardt (`trainlm`), and the performance function is the mean squared error (`mse`). The target value column of the table gives the conditions that stop training. `trainlm` stops when the epoch count reaches its maximum, the performance reaches the goal, the gradient falls below its minimum, $\mu$ exceeds its maximum, or the number of times the validation error has increased since its last decrease reaches a specified value (`max_fail`, 6 by default) [9]. Here training stopped at epoch 6 because the validation checks reached 6.
+The data were divided into training, validation, and test segments by specified indices (`divideind`), the training algorithm is Levenberg-Marquardt (`trainlm`), and the performance function is the mean squared error (`mse`). The target value column of the table gives the conditions that stop training. `trainlm` stops when the epoch count reaches its maximum, the performance reaches the goal, the gradient falls below its minimum, $\mu$ exceeds its maximum, or the number of times the validation error has increased since its last decrease reaches a specified value (`max_fail`, 6 by default) [13]. Here training stopped at epoch 6 because the validation checks reached 6.
 
-The Levenberg-Marquardt algorithm updates the weight vector $\mathbf{w}$ as follows [9]. $`\mathbf{J}_e`$ is the Jacobian matrix of the error vector $\mathbf{e}$ with respect to the weights, a symbol different from the performance index $J$ of Section 2.5.
+The Levenberg-Marquardt algorithm updates the weight vector $\mathbf{w}$ as follows [13]. $`\mathbf{J}_e`$ is the Jacobian matrix of the error vector $\mathbf{e}$ with respect to the weights, a symbol different from the performance index $J$ of Section 2.5.
 
 ```math
 \Delta\mathbf{w} = -\big(\mathbf{J}_e^T\mathbf{J}_e + \mu\mathbf{I}\big)^{-1}\mathbf{J}_e^T\mathbf{e}
 ```
 
-When $\mu$ is small, the update approaches the Gauss-Newton method, which uses a quadratic approximation and converges quickly near the minimum; when $\mu$ is large, it approaches gradient descent with a small step, which is stable. If an update worsens the performance, $\mu$ is multiplied by 10 and the step is retried, and if the performance improves, the update is accepted and $\mu$ is multiplied by 0.1 [9]. The decrease of $\mu$ from 0.001 to $10^{-7}$ in Table 5 means that updates kept succeeding and the algorithm moved toward the Gauss-Newton method.
+When $\mu$ is small, the update approaches the Gauss-Newton method, which uses a quadratic approximation and converges quickly near the minimum; when $\mu$ is large, it approaches gradient descent with a small step, which is stable. If an update worsens the performance, $\mu$ is multiplied by 10 and the step is retried, and if the performance improves, the update is accepted and $\mu$ is multiplied by 0.1 [13]. The decrease of $\mu$ from 0.001 to $10^{-7}$ in Table 5 means that updates kept succeeding and the algorithm moved toward the Gauss-Newton method.
 
 > **[Machine Learning]** Early stopping is a regularization technique that checks, at every epoch, the error on validation data set aside from the training data and stops training when the validation error fails to decrease a given number of consecutive times. If the validation error starts to rise while the training error keeps falling, overfitting has begun, so the weights from just before that point are used.
 
@@ -720,13 +724,13 @@ In NARMA-L2 control, the first step is also to identify the system to be control
 
 > **Definition:** **Feedback linearization** is a control method that transforms nonlinear system dynamics into linear dynamics by computing, from the measured state or output, an input that cancels the nonlinearities of the plant. It can be used when the plant model has a particular form (the companion form).
 
-The NARMA-L2 approximate model is as follows [10], [11].
+The NARMA-L2 approximate model is as follows [14], [15].
 
 ```math
 \hat{y}(k+d) = f\big[y(k), \ldots, y(k-n+1), u(k-1), \ldots, u(k-m+1)\big] + g\big[y(k), \ldots, y(k-n+1), u(k-1), \ldots, u(k-m+1)\big]\cdot u(k)
 ```
 
-The two functions $f$ and $g$ depend only on past outputs and past inputs and do not contain the next controller input $u(k)$. Since $u(k)$ is not inside the nonlinear functions and is only multiplied by $g$, the output is of first degree in $u(k)$. This is the companion form of NARMA-L2, and NARMA-L2 is one of the approximate models of the NARMA model proposed by Narendra and Mukhopadhyay [11]. In this form, setting $\hat{y}(k+d) = y_r(k+d)$ lets us solve for $u(k)$ directly.
+The two functions $f$ and $g$ depend only on past outputs and past inputs and do not contain the next controller input $u(k)$. Since $u(k)$ is not inside the nonlinear functions and is only multiplied by $g$, the output is of first degree in $u(k)$. This is the companion form of NARMA-L2, and NARMA-L2 is one of the approximate models of the NARMA model proposed by Narendra and Mukhopadhyay [15]. In this form, setting $\hat{y}(k+d) = y_r(k+d)$ lets us solve for $u(k)$ directly.
 
 ```math
 u(k) = \frac{y_r(k+d) - f\big[y(k), \ldots, y(k-n+1), u(k-1), \ldots, u(k-m+1)\big]}{g\big[y(k), \ldots, y(k-n+1), u(k-1), \ldots, u(k-m+1)\big]}
@@ -742,7 +746,7 @@ f = 0.5\sin 1 = 0.4207, \qquad g = 1 + 0.5(1)^2 = 1.5, \qquad u(k) = \frac{0.5 -
 
 and the check gives $y(k+1) = 0.4207 + 1.5 \times 0.0528 = 0.5$.
 
-**A realizable form.** The control law above needs the output $y(k)$ at the same time step to compute $u(k)$, which poses an implementation problem: measurement and computation would have to finish instantaneously. In practice, therefore, the following model with $d \ge 2$ is used, and the input one sample later, $u(k+1)$, is computed [10].
+**A realizable form.** The control law above needs the output $y(k)$ at the same time step to compute $u(k)$, which poses an implementation problem: measurement and computation would have to finish instantaneously. In practice, therefore, the following model with $d \ge 2$ is used, and the input one sample later, $u(k+1)$, is computed [14].
 
 ```math
 y(k+d) = f\big[y(k), \ldots, y(k-n+1), u(k), \ldots, u(k-n+1)\big] + g\big[y(k), \ldots, y(k-n+1), u(k), \ldots, u(k-n+1)\big]\cdot u(k+1)
@@ -791,7 +795,7 @@ flowchart LR
 
 *Figure 20. Structure of the NARMA-L2 controller*
 
-The reference model produces the desired response $y_r$ from the reference signal $r$. Inside the controller, $f$ and $g$ are computed from the past inputs and outputs stored in the TDLs, and $y_r - f$ is divided by $g$ to produce the input $u$. No separate controller network has to be trained, and online only the forward passes of the two subnetworks and one division are needed, so it requires the least computation of the three controllers [6]. However, it can be used only when the plant is in companion form or can be approximated by that form [6].
+The reference model produces the desired response $y_r$ from the reference signal $r$. Inside the controller, $f$ and $g$ are computed from the past inputs and outputs stored in the TDLs, and $y_r - f$ is divided by $g$ to produce the input $u$. No separate controller network has to be trained, and online only the forward passes of the two subnetworks and one division are needed, so it requires the least computation of the three controllers [10]. However, it can be used only when the plant is in companion form or can be approximated by that form [10].
 
 > **Caution:** When $g$ is close to zero, the division makes the input very large, and the estimation error of $g$ is amplified just as much. Practical implementations put upper and lower limits on the input, so the computed input may hit those limits frequently.
 
@@ -810,7 +814,7 @@ The objective of the **magnetic levitation system** is to control the position o
 - $\alpha$: field strength constant (15)
 - $\beta$: viscous friction coefficient (12)
 
-> **Note:** $\alpha$ and $\beta$ are sometimes labeled the other way round, as the viscous friction coefficient and the field strength constant. In the equation of motion, $\alpha$ multiplies the magnetic force term and $\beta$ multiplies the velocity term, so $\alpha$ is the field strength constant determined by the number of turns of wire on the electromagnet and the strength of the magnet, and $\beta$ is the viscous friction coefficient determined by the material in which the magnet moves [10]. The values (15 and 12) are unchanged.
+> **Note:** $\alpha$ and $\beta$ are sometimes labeled the other way round, as the viscous friction coefficient and the field strength constant. In the equation of motion, $\alpha$ multiplies the magnetic force term and $\beta$ multiplies the velocity term, so $\alpha$ is the field strength constant determined by the number of turns of wire on the electromagnet and the strength of the magnet, and $\beta$ is the viscous friction coefficient determined by the material in which the magnet moves [14]. The values (15 and 12) are unchanged.
 
 The three terms on the right side are, per unit mass, gravity pulling downward, the magnetic force that pushes the magnet upward in proportion to the square of the current and in inverse proportion to the distance, and the friction force that opposes the motion in proportion to the velocity. $\mathrm{sgn}[i(t)]$ is the sign of the current, which is 1 here because the current is used only in the positive range 0-4 A.
 
@@ -871,7 +875,7 @@ On the left of Figure 25, the output tracks the reference accurately without sig
 
 ### 3.4 Model Reference Control
 
-**Model reference control** uses two neural networks: a plant model network and a controller network. The plant model is identified first, and then the controller is trained so that the plant output follows the output of the reference model [12]. Unlike NARMA-L2 control, this architecture requires training a separate neural network controller in addition to the neural network plant model.
+**Model reference control** uses two neural networks: a plant model network and a controller network. The plant model is identified first, and then the controller is trained so that the plant output follows the output of the reference model [16]. Unlike NARMA-L2 control, this architecture requires training a separate neural network controller in addition to the neural network plant model.
 
 ```mermaid
 flowchart LR
@@ -890,7 +894,7 @@ flowchart LR
 
 *Figure 26. Architecture of model reference control*
 
-The model error (the difference between the output of the neural network plant model and the plant output) is used to identify the plant model, and the control error (the difference between the plant output and the reference model output) is used to train the controller. The controller is a feedback controller that receives the plant output. The inputs of the two networks are listed in Table 7 [12].
+The model error (the difference between the output of the neural network plant model and the plant output) is used to identify the plant model, and the control error (the difference between the plant output and the reference model output) is used to train the controller. The controller is a feedback controller that receives the plant output. The inputs of the two networks are listed in Table 7 [16].
 
 | Network | Input sets |
 |:-----|:-----|
@@ -911,7 +915,7 @@ In Figure 27, layers 1 and 2 are the neural network controller. Layer 1 adds the
 \frac{dc(k)}{dw} = \sum_{i}\frac{\partial c(k)}{\partial u(k-i)}\frac{du(k-i)}{dw} + \sum_{i}\frac{\partial c(k)}{\partial c(k-i)}\frac{dc(k-i)}{dw}
 ```
 
-which contains the derivatives $du(k-i)/dw$ and $dc(k-i)/dw$ at past time steps, and these derivatives in turn depend on derivatives further in the past in the same way. This method of computing derivatives recursively along time is called **dynamic backpropagation**, and because it is computationally expensive, training the controller is much slower than training the plant model [6], [12].
+which contains the derivatives $du(k-i)/dw$ and $dc(k-i)/dw$ at past time steps, and these derivatives in turn depend on derivatives further in the past in the same way. This method of computing derivatives recursively along time is called **dynamic backpropagation**, and because it is computationally expensive, training the controller is much slower than training the plant model [10], [16].
 
 > **[Deep Learning]** A recurrent neural network (RNN) is a network that takes its own past outputs or hidden states as inputs again, and it is trained by backpropagation through time (BPTT), which unrolls the network along the time axis and backpropagates through it. The more steps are unrolled, the more derivatives are multiplied together, so gradients can explode or vanish. Training the controller in model reference control is the same as regarding the whole closed loop of the controller and the plant model as one recurrent network and computing derivatives in this way.
 
@@ -1003,7 +1007,7 @@ In Figure 31, the network output overlaps the plant output, the error is at the 
 
 *Figure 32. Input and output of the reference model used to train the controller*
 
-The controller network uses two delayed reference inputs, two delayed plant outputs, and one delayed controller output as inputs, and 13 neurons in the hidden layer. That is, the network has 5 inputs, 13 hidden neurons, and 1 output [12]. The sampling interval is 0.05 seconds. The training record is in Table 9.
+The controller network uses two delayed reference inputs, two delayed plant outputs, and one delayed controller output as inputs, and 13 neurons in the hidden layer. That is, the network has 5 inputs, 13 hidden neurons, and 1 output [16]. The sampling interval is 0.05 seconds. The training record is in Table 9.
 
 | Item | Initial value | Stopped value | Target value |
 |:-----|:-----|:-----|:-----|
@@ -1024,7 +1028,7 @@ The data were divided at random (`dividerand`), the training algorithm is `train
 
 In Figure 33, the output of the closed loop with the neural network controller (green) almost overlaps the output of the reference model (blue).
 
-> **Note:** In Table 9, the gradient is very large at $4.49\times10^{10}$, updates did not succeed, and training stopped after a single epoch when $\mu$ exceeded its maximum of $10^{10}$, with no decrease in performance from 0.00307. Gradients can become very large like this in the recursive derivative computation of Section 3.4. The MATLAB example trains the controller on several segments of the training data, a few iterations per segment, and training can be continued with the same or new data if the performance is not adequate [12].
+> **Note:** In Table 9, the gradient is very large at $4.49\times10^{10}$, updates did not succeed, and training stopped after a single epoch when $\mu$ exceeded its maximum of $10^{10}$, with no decrease in performance from 0.00307. Gradients can become very large like this in the recursive derivative computation of Section 3.4. The MATLAB example trains the controller on several segments of the training data, a few iterations per segment, and training can be continued with the same or new data if the performance is not adequate [16].
 
 ![Figure 34. Reference and output, and control action, of the robot arm under model reference control](../../images/Week14_14-3_p25.png)
 
@@ -1047,9 +1051,9 @@ On the left of Figure 34, the arm angle (blue) follows the reference (orange), w
 
 *Table 10. Comparison of the three neural network controllers*
 
-The comparison of computation and range of application is based on the MATLAB documentation [6], and the last row summarizes the results of the applications in Sections 2.6, 3.3, and 3.5. Predictive control suits cases with ample computing resources where the change of the input should be regulated, NARMA-L2 control suits cases with scarce computing resources and a plant close to companion form, and model reference control suits cases with scarce computing resources and a plant that cannot be approximated in companion form.
+The comparison of computation and range of application is based on the MATLAB documentation [10], and the last row summarizes the results of the applications in Sections 2.6, 3.3, and 3.5. Predictive control suits cases with ample computing resources where the change of the input should be regulated, NARMA-L2 control suits cases with scarce computing resources and a plant close to companion form, and model reference control suits cases with scarce computing resources and a plant that cannot be approximated in companion form.
 
-> **Note:** **Learned-model predictive control and reinforcement learning.** Beside the three controllers, which Deep Learning Toolbox R2024a provides as Simulink blocks [6], learning-based control has two other approaches, and a 2019 survey [13] treats both. The first, model predictive control (MPC) with a learned model, keeps the structure of Section 2.5. Replanning at every sample corrects much of the model error [13], and a 2018 study used a deep neural network model this way for simulated robot locomotion [14]. The second is the reinforcement learning of Week 12 Section 3.9. Its model-free methods improve the controller, called the policy, from trial data without a plant model. Policy gradient adjusts the policy parameters directly [13]. In the survey's linear test case, policy gradient needed thousands of times as much data as a design that first fits a model [13].
+> **Note:** **Learned-model predictive control and reinforcement learning.** Beside the three controllers, which Deep Learning Toolbox R2024a provides as Simulink blocks [10], learning-based control has two other approaches, and a 2019 survey [17] treats both. The first, model predictive control (MPC) with a learned model, keeps the structure of Section 2.5. Replanning at every sample corrects much of the model error [17], and a 2018 study used a deep neural network model this way for simulated robot locomotion [18]. The second is the reinforcement learning of Week 12 Section 3.9. Its model-free methods improve the controller, called the policy, from trial data without a plant model. Policy gradient adjusts the policy parameters directly [17]. In the survey's linear test case, policy gradient needed thousands of times as much data as a design that first fits a model [17]. Both approaches are treated in detail in Chapters 15 and 16.
 
 ---
 
@@ -1213,13 +1217,17 @@ The comparison of computation and range of application is based on the MATLAB do
 2. K. S. Narendra and K. Parthasarathy, "Identification and control of dynamical systems using neural networks," *IEEE Transactions on Neural Networks*, vol. 1, no. 1, pp. 4-27, 1990.
 3. K. Hornik, M. Stinchcombe, and H. White, "Multilayer feedforward networks are universal approximators," *Neural Networks*, vol. 2, no. 5, pp. 359-366, 1989.
 4. MathWorks, "feedforwardnet," *Deep Learning Toolbox Documentation*, R2024a. https://www.mathworks.com/help/releases/R2024a/deeplearning/ref/feedforwardnet.html
-5. MathWorks, "Choose Neural Network Input-Output Processing Functions," *Deep Learning Toolbox Documentation*, R2024a. https://www.mathworks.com/help/releases/R2024a/deeplearning/ug/choose-neural-network-input-output-processing-functions.html
-6. MathWorks, "Introduction to Neural Network Control Systems," *Deep Learning Toolbox Documentation*, R2024a. https://www.mathworks.com/help/releases/R2024a/deeplearning/ug/introduction-to-neural-network-control-systems.html
-7. M. T. Hagan, H. B. Demuth, and O. De Jesús, "An introduction to the use of neural networks in control systems," *International Journal of Robust and Nonlinear Control*, vol. 12, no. 11, pp. 959-985, 2002.
-8. MathWorks, "Design Neural Network Predictive Controller in Simulink," *Deep Learning Toolbox Documentation*, R2024a. https://www.mathworks.com/help/releases/R2024a/deeplearning/ug/design-neural-network-predictive-controller-in-simulink.html
-9. MathWorks, "trainlm," *Deep Learning Toolbox Documentation*, R2024a. https://www.mathworks.com/help/releases/R2024a/deeplearning/ref/trainlm.html
-10. MathWorks, "Design NARMA-L2 Neural Controller in Simulink," *Deep Learning Toolbox Documentation*, R2024a. https://www.mathworks.com/help/releases/R2024a/deeplearning/ug/design-narma-l2-neural-controller-in-simulink.html
-11. K. S. Narendra and S. Mukhopadhyay, "Adaptive control using neural networks and approximate models," *IEEE Transactions on Neural Networks*, vol. 8, no. 3, pp. 475-485, 1997.
-12. MathWorks, "Design Model-Reference Neural Controller in Simulink," *Deep Learning Toolbox Documentation*, R2024a. https://www.mathworks.com/help/releases/R2024a/deeplearning/ug/design-model-reference-neural-controller-in-simulink.html
-13. B. Recht, "A tour of reinforcement learning: The view from continuous control," *Annual Review of Control, Robotics, and Autonomous Systems*, vol. 2, pp. 253-279, 2019.
-14. A. Nagabandi, G. Kahn, R. S. Fearing, and S. Levine, "Neural network dynamics for model-based deep reinforcement learning with model-free fine-tuning," in *Proceedings of the 2018 IEEE International Conference on Robotics and Automation (ICRA)*, 2018, pp. 7559-7566.
+5. MathWorks, "Transition legacy neural network code to dlnetwork workflows," *Deep Learning Toolbox Documentation*. https://www.mathworks.com/help/deeplearning/ug/transition-legacy-neural-network-code-to-dlnetwork-workflows.html
+6. MathWorks, "Deep Learning Toolbox release notes: R2026a," *Deep Learning Toolbox Documentation*. https://www.mathworks.com/help/deeplearning/release-notes-R2026a.html
+7. MathWorks, "Choose Neural Network Input-Output Processing Functions," *Deep Learning Toolbox Documentation*, R2024a. https://www.mathworks.com/help/releases/R2024a/deeplearning/ug/choose-neural-network-input-output-processing-functions.html
+8. S. Levine, "CS 285: Deep reinforcement learning," University of California, Berkeley. https://rail.eecs.berkeley.edu/deeprlcourse/
+9. S. Ross, G. Gordon, and D. Bagnell, "A reduction of imitation learning and structured prediction to no-regret online learning," in *Proceedings of the 14th International Conference on Artificial Intelligence and Statistics (AISTATS)*, PMLR, vol. 15, 2011, pp. 627-635.
+10. MathWorks, "Introduction to Neural Network Control Systems," *Deep Learning Toolbox Documentation*, R2024a. https://www.mathworks.com/help/releases/R2024a/deeplearning/ug/introduction-to-neural-network-control-systems.html
+11. M. T. Hagan, H. B. Demuth, and O. De Jesús, "An introduction to the use of neural networks in control systems," *International Journal of Robust and Nonlinear Control*, vol. 12, no. 11, pp. 959-985, 2002.
+12. MathWorks, "Design Neural Network Predictive Controller in Simulink," *Deep Learning Toolbox Documentation*, R2024a. https://www.mathworks.com/help/releases/R2024a/deeplearning/ug/design-neural-network-predictive-controller-in-simulink.html
+13. MathWorks, "trainlm," *Deep Learning Toolbox Documentation*, R2024a. https://www.mathworks.com/help/releases/R2024a/deeplearning/ref/trainlm.html
+14. MathWorks, "Design NARMA-L2 Neural Controller in Simulink," *Deep Learning Toolbox Documentation*, R2024a. https://www.mathworks.com/help/releases/R2024a/deeplearning/ug/design-narma-l2-neural-controller-in-simulink.html
+15. K. S. Narendra and S. Mukhopadhyay, "Adaptive control using neural networks and approximate models," *IEEE Transactions on Neural Networks*, vol. 8, no. 3, pp. 475-485, 1997.
+16. MathWorks, "Design Model-Reference Neural Controller in Simulink," *Deep Learning Toolbox Documentation*, R2024a. https://www.mathworks.com/help/releases/R2024a/deeplearning/ug/design-model-reference-neural-controller-in-simulink.html
+17. B. Recht, "A tour of reinforcement learning: The view from continuous control," *Annual Review of Control, Robotics, and Autonomous Systems*, vol. 2, pp. 253-279, 2019.
+18. A. Nagabandi, G. Kahn, R. S. Fearing, and S. Levine, "Neural network dynamics for model-based deep reinforcement learning with model-free fine-tuning," in *Proceedings of the 2018 IEEE International Conference on Robotics and Automation (ICRA)*, 2018, pp. 7559-7566.

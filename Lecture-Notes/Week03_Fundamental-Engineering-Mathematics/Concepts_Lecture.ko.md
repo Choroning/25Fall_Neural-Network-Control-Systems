@@ -2,14 +2,14 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-27
+> **최종 수정일:** 2026-12-20
 
 > **학습 목표:**
 > 1. Laplace 변환으로 미분방정식을 대수방정식으로 바꾸어 푸는 제어시스템 해석의 흐름을 설명할 수 있다
 > 2. 정의식으로 단위 계단, 임펄스, 지수, 다항, 코사인, 사인 함수의 Laplace 변환을 유도할 수 있다
 > 3. 선형성, 주파수 영역과 시간 영역의 이동, 미분, 적분 성질과 초기값, 최종값 정리를 유도하고 적용 조건과 함께 쓸 수 있다
 > 4. 분모가 단근, 복소근, 중근을 갖는 유리함수를 부분분수로 전개하여 역 Laplace 변환을 구하고, 초기 조건이 있는 미분방정식을 풀 수 있다
-> 5. 행렬의 덧셈, 곱셈, 전치를 계산하고 $2 \times 2$, $3 \times 3$ 행렬의 행렬식과 역행렬을 구할 수 있다
+> 5. 행렬의 덧셈, 곱셈, 전치를 계산하고 $2 \times 2$, $3 \times 3$ 행렬의 행렬식과 $2 \times 2$ 행렬의 역행렬을 구할 수 있다
 > 6. 역행렬을 이용하여 연립일차방정식을 풀 수 있다
 
 ---
@@ -128,7 +128,7 @@ F(s) = \mathcal{L}\lbrace f(t) \rbrace= \int_{0}^{\infty} f(t)\,e^{-st}\,dt
 
 제어 공학에서는 입력을 가하기 시작하는 순간을 $t = 0$으로 잡고, 그 이전($`t < 0`$)에는 모든 신호의 값이 0이라고 가정할 수 있다. 그러면 1.2절의 정의식에서 $-\infty$부터 0까지의 적분은 0이 되므로, 적분 구간을 0부터 $\infty$까지로 줄인 위 식을 쓴다. 이를 **단방향 Laplace 변환(one-sided Laplace transform)** 이라 하며, 제어 공학에서는 주로 이 변환을 쓴다. 이 문서의 이후 내용은 모두 단방향 변환이다.
 
-> **참고:** 1.6절의 임펄스 함수처럼 $t = 0$의 한 순간에 집중된 신호를 빠뜨리지 않으려고, 적분 하한을 0 직전의 순간인 $0^-$로 정의하는 교재가 많다 [2]. 이 경우 미분 성질(2.4절)의 초기값도 $f(0^-)$가 된다. $t = 0$에서 연속인 보통의 함수에서는 두 정의의 결과가 같다.
+1.6절의 임펄스 함수처럼 $t = 0$의 한 순간에 집중된 신호를 빠뜨리지 않으려고, 적분 하한을 0 직전의 순간인 $0^-$로 정의하는 교재가 많다 [2]. 이 경우 미분 성질(2.4절)의 초기값도 $f(0^-)$가 된다. $t = 0$에서 연속인 보통의 함수에서는 두 정의의 결과가 같다.
 
 ### 1.4 미분과 적분 복습
 
@@ -220,7 +220,7 @@ $\delta(t)$는 $t = 0$이 아닌 곳에서 0이므로, 적분 안의 $e^{-st}$�
 \mathcal{L}\lbrace\delta(t) \rbrace= \int_{0^-}^{\infty} \delta(t)\,e^{-st}\,dt = e^{-s \cdot 0}\int_{0^-}^{0^+} \delta(t)\,dt = 1 \times 1 = 1
 ```
 
-> **참고:** 같은 논리로 연속 함수 $g(t)$에 대해 $`\int_{-\infty}^{\infty} g(t)\,\delta(t-a)\,dt = g(a)`$가 성립한다. 임펄스 함수가 곱해진 함수에서 한 점의 값만 골라낸다는 뜻에서 이를 **선별 성질(sifting property)** 이라 한다 [1]. 임펄스 함수의 변환이 1이라는 사실은 5주차의 임펄스 응답에서 다시 쓰인다.
+같은 논리로 연속 함수 $g(t)$에 대해 $`\int_{-\infty}^{\infty} g(t)\,\delta(t-a)\,dt = g(a)`$가 성립한다. 임펄스 함수가 곱해진 함수에서 한 점의 값만 골라낸다는 뜻에서 이를 **선별 성질(sifting property)** 이라 한다 [1]. 임펄스 함수의 변환이 1이라는 사실은 5주차의 임펄스 응답에서 다시 쓰인다.
 
 ### 1.7 지수 함수
 
@@ -280,7 +280,7 @@ $t^2$의 변환도 같은 방법으로 구한다. 이번에는 $g(t) = t^2$, $g'
 
 첫 번째 등호는 선형성(2.1절)이다. 두 번째 등호는 통분이며, 분모는 $(s-j\omega)(s+j\omega) = s^2 - (j\omega)^2 = s^2 + \omega^2$이다.
 
-> **참고:** 1.7절의 유도는 $a$가 복소수여도 그대로 성립하며, 이때 수렴 조건은 $\mathrm{Re}(s) > \mathrm{Re}(a)$이다. $a = \pm j\omega$이면 $\mathrm{Re}(a) = 0$이므로 사인과 코사인의 변환은 $\mathrm{Re}(s) > 0$에서 존재한다.
+1.7절의 유도는 $a$가 복소수여도 그대로 성립하며, 이때 수렴 조건은 $\mathrm{Re}(s) > \mathrm{Re}(a)$이다. $a = \pm j\omega$이면 $\mathrm{Re}(a) = 0$이므로 사인과 코사인의 변환은 $\mathrm{Re}(s) > 0$에서 존재한다.
 
 **예제.** $\omega$에 값을 넣는다. $200\pi t$는 진동수 $f = 100$ Hz인 코사인이다($`\omega = 2\pi f`$).
 
@@ -626,7 +626,7 @@ g(t) = 2t^2e^{-2t} - 4te^{-2t} + e^{-2t} = e^{-2t}\left( 2t^2 - 4t + 1 \right)
 
 검산으로 $g(0) = 1$이고, 초기값 정리로도 $\lim_{s\to\infty} sG(s) = \lim_{s\to\infty} \frac{s^3}{(s+2)^3} = 1$이다.
 
-> **참고:** 이 예처럼 분자가 간단하면 미분 없이 $s = (s+2) - 2$로 바꾸어 전개할 수도 있다. $s^2 = \big( (s+2) - 2 \big)^2 = (s+2)^2 - 4(s+2) + 4$이므로 양변을 $(s+2)^3$으로 나누면 $K_1 = 4$, $K_2 = -4$, $K_3 = 1$이 바로 나온다.
+이 예처럼 분자가 간단하면 미분 없이 $s = (s+2) - 2$로 바꾸어 전개할 수도 있다. $s^2 = \big( (s+2) - 2 \big)^2 = (s+2)^2 - 4(s+2) + 4$이므로 양변을 $(s+2)^3$으로 나누면 $K_1 = 4$, $K_2 = -4$, $K_3 = 1$이 바로 나온다.
 
 ### 2.11 Laplace 변환을 이용한 미분방정식의 풀이
 
@@ -777,22 +777,7 @@ AB = C = [c_{ij}], \qquad c_{ij} = \sum_{k=1}^{n} a_{ik}\,b_{kj} = a_{i1}b_{1j} 
 
 즉 $c_{ij}$는 $A$의 $i$행과 $B$의 $j$열에서 같은 순서의 원소끼리 곱해 모두 더한 값이다. 그래서 $A$의 열의 수와 $B$의 행의 수가 같아야($n$으로 같아야) 곱이 정의된다. 결과의 크기는 바깥쪽 두 수로 정해진다: $(m \times n)(n \times l) \to m \times l$.
 
-**예제.** $2 \times 2$ 행렬과 $2 \times 3$ 행렬의 곱은 $2 \times 3$ 행렬이다.
-
-```math
-\begin{bmatrix} 3 & 4 \\ -5 & 6 \end{bmatrix} \begin{bmatrix} 2 & 3 & 5 \\ -1 & 6 & 2 \end{bmatrix}
-```
-
-| 원소 | 쓰는 행과 열 | 계산 | 값 |
-|:-----|:-----|:-----|:-----|
-| $c_{11}$ | 1행 $`[3\ \ 4]`$, 1열 $`[2\ \ {-1}]^T`$ | $3 \cdot 2 + 4 \cdot (-1) = 6 - 4$ | $2$ |
-| $c_{12}$ | 1행, 2열 $`[3\ \ 6]^T`$ | $3 \cdot 3 + 4 \cdot 6 = 9 + 24$ | $33$ |
-| $c_{13}$ | 1행, 3열 $`[5\ \ 2]^T`$ | $3 \cdot 5 + 4 \cdot 2 = 15 + 8$ | $23$ |
-| $c_{21}$ | 2행 $`[-5\ \ 6]`$, 1열 | $(-5) \cdot 2 + 6 \cdot (-1) = -10 - 6$ | $-16$ |
-| $c_{22}$ | 2행, 2열 | $(-5) \cdot 3 + 6 \cdot 6 = -15 + 36$ | $21$ |
-| $c_{23}$ | 2행, 3열 | $(-5) \cdot 5 + 6 \cdot 2 = -25 + 12$ | $-13$ |
-
-*표 6. 행렬 곱의 원소별 계산*
+**예제.** $2 \times 2$ 행렬과 $2 \times 3$ 행렬의 곱은 $2 \times 3$ 행렬이다. 예를 들어 $c_{11}$은 1행 $`[3\ \ 4]`$와 1열 $`[2\ \ {-1}]^T`$에서 $3 \cdot 2 + 4 \cdot (-1) = 2$이고, $c_{23}$은 2행 $`[-5\ \ 6]`$과 3열 $`[5\ \ 2]^T`$에서 $(-5) \cdot 5 + 6 \cdot 2 = -13$이다.
 
 ```math
 \begin{bmatrix} 3 & 4 \\ -5 & 6 \end{bmatrix} \begin{bmatrix} 2 & 3 & 5 \\ -1 & 6 & 2 \end{bmatrix} = \begin{bmatrix} 2 & 33 & 23 \\ -16 & 21 & -13 \end{bmatrix}
@@ -804,10 +789,6 @@ AB = C = [c_{ij}], \qquad c_{ij} = \sum_{k=1}^{n} a_{ik}\,b_{kj} = a_{i1}b_{1j} 
 
 단위 행렬을 곱하면 행렬이 그대로 남는다. 왼쪽에 곱하는 단위 행렬은 $A$의 행의 수에, 오른쪽에 곱하는 단위 행렬은 $A$의 열의 수에 크기를 맞춘다.
 
-```math
-\begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix} \begin{bmatrix} 2 & 3 & 5 \\ -1 & 6 & 2 \end{bmatrix} = \begin{bmatrix} 1 \cdot 2 + 0 \cdot (-1) & 1 \cdot 3 + 0 \cdot 6 & 1 \cdot 5 + 0 \cdot 2 \\ 0 \cdot 2 + 1 \cdot (-1) & 0 \cdot 3 + 1 \cdot 6 & 0 \cdot 5 + 1 \cdot 2 \end{bmatrix} = \begin{bmatrix} 2 & 3 & 5 \\ -1 & 6 & 2 \end{bmatrix}
-```
-
 덧셈과 곱셈의 전치 행렬에는 다음 성질이 있다. 곱의 전치는 **순서가 뒤바뀐다**는 점에 주의한다.
 
 ```math
@@ -816,21 +797,7 @@ AB = C = [c_{ij}], \qquad c_{ij} = \sum_{k=1}^{n} a_{ik}\,b_{kj} = a_{i1}b_{1j} 
 
 곱의 성질은 원소로 확인할 수 있다. $`\big( (AB)^T \big)_{ij} = (AB)_{ji} = \sum_k a_{jk}b_{ki} = \sum_k (B^T)_{ik}(A^T)_{kj} = (B^TA^T)_{ij}`$이다.
 
-**예제.** $`A = \begin{bmatrix} -1 & 3 \\ 2 & 1 \end{bmatrix}`$, $`B = \begin{bmatrix} 2 & 4 \\ -1 & 2 \end{bmatrix}`$로 두 성질을 확인한다.
-
-```math
-A + B = \begin{bmatrix} 1 & 7 \\ 1 & 3 \end{bmatrix} \Rightarrow (A+B)^T = \begin{bmatrix} 1 & 1 \\ 7 & 3 \end{bmatrix}, \qquad A^T + B^T = \begin{bmatrix} -1 & 2 \\ 3 & 1 \end{bmatrix} + \begin{bmatrix} 2 & -1 \\ 4 & 2 \end{bmatrix} = \begin{bmatrix} 1 & 1 \\ 7 & 3 \end{bmatrix}
-```
-
-```math
-AB = \begin{bmatrix} (-1)(2) + 3(-1) & (-1)(4) + 3(2) \\ 2(2) + 1(-1) & 2(4) + 1(2) \end{bmatrix} = \begin{bmatrix} -5 & 2 \\ 3 & 10 \end{bmatrix} \Rightarrow (AB)^T = \begin{bmatrix} -5 & 3 \\ 2 & 10 \end{bmatrix}
-```
-
-```math
-B^TA^T = \begin{bmatrix} 2 & -1 \\ 4 & 2 \end{bmatrix} \begin{bmatrix} -1 & 2 \\ 3 & 1 \end{bmatrix} = \begin{bmatrix} -2-3 & 4-1 \\ -4+6 & 8+2 \end{bmatrix} = \begin{bmatrix} -5 & 3 \\ 2 & 10 \end{bmatrix}
-```
-
-$B^TA^T$는 $(AB)^T$와 같다. 반면 순서를 바꾸지 않은 $`A^TB^T = \begin{bmatrix} 6 & 5 \\ 10 & -1 \end{bmatrix}`$은 $(AB)^T$와 다르다.
+**예제.** $`A = \begin{bmatrix} -1 & 3 \\ 2 & 1 \end{bmatrix}`$, $`B = \begin{bmatrix} 2 & 4 \\ -1 & 2 \end{bmatrix}`$이면 $`AB = \begin{bmatrix} -5 & 2 \\ 3 & 10 \end{bmatrix}`$이므로 $`(AB)^T = \begin{bmatrix} -5 & 3 \\ 2 & 10 \end{bmatrix}`$이고, $`B^TA^T = \begin{bmatrix} 2 & -1 \\ 4 & 2 \end{bmatrix}\begin{bmatrix} -1 & 2 \\ 3 & 1 \end{bmatrix}`$을 계산해도 같은 행렬이 나온다. 순서를 바꾸지 않은 $`A^TB^T = \begin{bmatrix} 6 & 5 \\ 10 & -1 \end{bmatrix}`$은 $(AB)^T$와 다르다.
 
 ### 3.9 행렬식
 
@@ -870,7 +837,7 @@ $B^TA^T$는 $(AB)^T$와 같다. 반면 순서를 바꾸지 않은 $`A^TB^T = \be
 \lvert A \rvert = -a_{12}\lvert M_{12} \rvert + a_{22}\lvert M_{22} \rvert - a_{32}\lvert M_{32} \rvert = a_{13}\lvert M_{13} \rvert - a_{23}\lvert M_{23} \rvert + a_{33}\lvert M_{33} \rvert = a_{11}\lvert M_{11} \rvert - a_{12}\lvert M_{12} \rvert + a_{13}\lvert M_{13} \rvert
 ```
 
-> **주의:** 둘째 열($`j = 2`$)을 따라 전개할 때는 첫 항의 부호가 $(-1)^{1+2} = -1$이므로 $-, +, -$ 순서가 된다. 첫째 열이나 셋째 열처럼 $+, -, +$로 쓰면 행렬식의 부호가 반대로 나온다. 0이 많은 행이나 열을 골라 전개하면 계산이 줄어든다.
+둘째 열($`j = 2`$)을 따라 전개할 때는 첫 항의 부호가 $(-1)^{1+2} = -1$이므로 $-, +, -$ 순서가 된다. 첫째 열이나 셋째 열처럼 $+, -, +$로 쓰면 행렬식의 부호가 반대로 나온다. 0이 많은 행이나 열을 골라 전개하면 계산이 줄어든다.
 
 **예제.** 첫째 행을 따라 전개한다.
 
@@ -904,25 +871,13 @@ A = \begin{bmatrix} a_{11} & a_{12} \\ a_{21} & a_{22} \end{bmatrix}, \qquad A^{
 A^{-1} = \frac{1}{-7}\begin{bmatrix} 1 & -3 \\ -2 & -1 \end{bmatrix} = \begin{bmatrix} -\frac{1}{7} & \frac{3}{7} \\ \frac{2}{7} & \frac{1}{7} \end{bmatrix}
 ```
 
-검산으로 $AA^{-1}$의 1행 1열은 $(-1)(-\frac{1}{7}) + 3 \cdot \frac{2}{7} = \frac{1}{7} + \frac{6}{7} = 1$, 1행 2열은 $(-1)\frac{3}{7} + 3 \cdot \frac{1}{7} = 0$, 2행 1열은 $2(-\frac{1}{7}) + 1 \cdot \frac{2}{7} = 0$, 2행 2열은 $2 \cdot \frac{3}{7} + 1 \cdot \frac{1}{7} = 1$이므로 $AA^{-1} = I$이다.
-
 **예제 2.**
 
 ```math
 \begin{bmatrix} 1 & 2 \\ 3 & 5 \end{bmatrix}^{-1} = \frac{1}{1 \cdot 5 - 2 \cdot 3}\begin{bmatrix} 5 & -2 \\ -3 & 1 \end{bmatrix} = \frac{1}{-1}\begin{bmatrix} 5 & -2 \\ -3 & 1 \end{bmatrix} = \begin{bmatrix} -5 & 2 \\ 3 & -1 \end{bmatrix}
 ```
 
-**$3 \times 3$ 이상의 행렬의 역행렬**은 여인수로 구할 수 있다. 여인수 $C_{ij}$를 원소로 하는 행렬을 전치한 것을 **수반 행렬(adjugate matrix)** $\mathrm{adj}(A)$라 하며, $A^{-1} = \frac{1}{\lvert A \rvert}\mathrm{adj}(A)$이다 [4]. $2 \times 2$의 공식은 이 식의 특별한 경우이다. 예를 들어 다음 행렬은 첫째 행을 따라 전개하면 $\lvert P \rvert = 1(0-24) - 2(0-20) + 3(0-5) = 1$이다.
-
-```math
-P = \begin{bmatrix} 1 & 2 & 3 \\ 0 & 1 & 4 \\ 5 & 6 & 0 \end{bmatrix}
-```
-
-아홉 개의 여인수는 $C_{11} = -24$, $C_{12} = 20$, $C_{13} = -5$, $C_{21} = 18$, $C_{22} = -15$, $C_{23} = 4$, $C_{31} = 5$, $C_{32} = -4$, $C_{33} = 1$이다. 예를 들어 $`C_{12} = (-1)^{1+2}\begin{vmatrix} 0 & 4 \\ 5 & 0 \end{vmatrix} = -(0 - 20) = 20`$이다. 여인수 행렬을 전치하고 $\lvert P \rvert = 1$로 나누면 역행렬을 얻는다.
-
-```math
-P^{-1} = \frac{1}{1}\begin{bmatrix} C_{11} & C_{21} & C_{31} \\ C_{12} & C_{22} & C_{32} \\ C_{13} & C_{23} & C_{33} \end{bmatrix} = \begin{bmatrix} -24 & 18 & 5 \\ 20 & -15 & -4 \\ -5 & 4 & 1 \end{bmatrix}
-```
+**$3 \times 3$ 이상의 행렬의 역행렬**은 여인수로 구할 수 있다. 여인수 $C_{ij}$를 원소로 하는 행렬을 전치한 것을 **수반 행렬(adjugate matrix)** $\mathrm{adj}(A)$라 하며, $A^{-1} = \frac{1}{\lvert A \rvert}\mathrm{adj}(A)$이다 [4]. $2 \times 2$의 공식은 이 식의 특별한 경우이다.
 
 ### 3.11 행렬식에 관한 관계식
 
@@ -933,8 +888,6 @@ P^{-1} = \frac{1}{1}\begin{bmatrix} C_{11} & C_{21} & C_{31} \\ C_{12} & C_{22} 
 ```
 
 세 번째 식은 두 번째 식에 $B = A^{-1}$을 넣은 것이다. $`\lvert A \rvert\,\lvert A^{-1} \rvert = \lvert AA^{-1} \rvert = \lvert I \rvert = 1`$이기 때문이다. 이 식에서 $\lvert A \rvert = 0$이면 $\lvert A^{-1} \rvert$를 정할 수 없으므로 역행렬이 존재하지 않는다는 것을 알 수 있다.
-
-**예제.** 3.8절과 3.10절의 $A$, $B$로 확인한다. $`\lvert A^T \rvert = \begin{vmatrix} -1 & 2 \\ 3 & 1 \end{vmatrix} = -1 - 6 = -7 = \lvert A \rvert`$이고, $`\lvert AB \rvert = \begin{vmatrix} -5 & 2 \\ 3 & 10 \end{vmatrix} = -50 - 6 = -56 = (-7)(8) = \lvert A \rvert\,\lvert B \rvert`$이며, $\lvert A^{-1} \rvert = (-\frac{1}{7})(\frac{1}{7}) - (\frac{3}{7})(\frac{2}{7}) = -\frac{7}{49} = -\frac{1}{7} = \frac{1}{\lvert A \rvert}$이다.
 
 ### 3.12 행렬을 이용한 연립방정식 풀이
 
@@ -980,7 +933,7 @@ $A^{-1}A = I$이고 $IX = X$이기 때문이다. 행렬의 곱셈은 순서를 �
 | $y' + 2y = 0$, $y(0) = 3$ | 미분 성질로 $(s+2)Y(s) = 3$ | $3e^{-2t}$ |
 | $x_1 - x_2 = 1$, $2x_1 + x_2 = 5$ | 역행렬 ($`\lvert A \rvert = 3`$) | $x_1 = 2$, $x_2 = 1$ |
 
-*표 7. Laplace 변환과 행렬의 적용 예*
+*표 6. Laplace 변환과 행렬의 적용 예*
 
 **T/F 점검:**
 

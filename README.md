@@ -22,7 +22,7 @@ This repository archives lecture notes and coursework for the Neural Network Con
 <br><a name="about-this-repository"></a>
 ## 📝 About This Repository
 
-- `Lecture-Notes/` holds weekly lecture notes (`Week01`, `Week02`, and so on), each covering the three lectures of that week.
+- `Lecture-Notes/` holds weekly lecture notes (`Week01`, `Week02`, and so on), each covering the three lectures of that week. `Ch15` and `Ch16` are supplementary units on state-space control design (state feedback, LQR, model predictive control) and on reinforcement-learning-based control, which the classes did not cover, and the external sources they used are listed in the references of each unit.
 - `Coursework/` holds, for each assignment, a handout that transcribes the problems and an assignment explanation that covers the concepts and the solution steps of every problem.
 - Every lecture note and explanation document comes as an English (`.md`) and Korean (`.ko.md`) pair.
 
@@ -60,7 +60,7 @@ A major elective course on the modeling of engineering systems, including mechan
 
 ```plaintext
 25Fall_Neural-Network-Control-Systems
-├── Lecture-Notes               Weekly lecture notes
+├── Lecture-Notes               Weekly lecture notes and supplementary units
 ├── Coursework                  Assignments and explanations
 ├── images                      Figures for all documents
 ├── Course-Information.ko.md    Course operations

@@ -22,7 +22,7 @@
 <br><a name="about-this-repository"></a>
 ## 📝 레포지토리 소개
 
-- `Lecture-Notes/`에는 주차별(`Week01`, `Week02` 등)로 그 주의 강의 세 편을 정리한 강의 노트가 있습니다.
+- `Lecture-Notes/`에는 주차별(`Week01`, `Week02` 등)로 그 주의 강의 세 편을 정리한 강의 노트가 있습니다. `Ch15`와 `Ch16`은 수업에서 다루지 않은 상태 공간 제어 설계(상태 피드백, LQR, 모델 예측 제어)와 강화 학습 기반 제어를 보충한 단원이며, 참고한 외부 자료는 각 단원의 참고 문헌에 있습니다.
 - `Coursework/`에는 과제마다 문제를 옮긴 과제 안내문과, 문제마다 개념과 풀이 과정을 설명한 과제 해설이 있습니다.
 - 모든 강의 노트와 해설 문서는 영어(`.md`)와 한국어(`.ko.md`) 파일이 짝을 이룹니다.
 
@@ -60,7 +60,7 @@
 
 ```plaintext
 25Fall_Neural-Network-Control-Systems
-├── Lecture-Notes               Weekly lecture notes
+├── Lecture-Notes               Weekly lecture notes and supplementary units
 ├── Coursework                  Assignments and explanations
 ├── images                      Figures for all documents
 ├── Course-Information.ko.md    Course operations

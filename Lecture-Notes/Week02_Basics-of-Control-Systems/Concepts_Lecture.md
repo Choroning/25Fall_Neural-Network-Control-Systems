@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-17
+> **Last Updated:** 2026-12-20
 
 > **Learning Objectives:**
 > 1. Explain systems, plants, and the structure of open-loop and closed-loop control systems, and represent examples of feedback control as block diagrams
@@ -371,24 +371,18 @@ For example, $j^{10}$ is $-1$ because $10 = 4 \times 3 - 2$, and $j^{23}$ is $-j
 - **Cartesian coordinate system:** Represents a position as $(x, y)$ or $(x, y, z)$ with respect to mutually perpendicular axes.
 - **Polar coordinate system:** Represents a position as $(r, \theta)$ by the distance $r$ from a reference point called the **pole** and the angle $\theta$ measured from a reference line through the pole. Circles of constant radius and rays of constant angle are perpendicular at every point where they meet, so the polar coordinate system is also an orthogonal coordinate system.
 
-![Figure 14. The Cartesian and polar coordinate systems](../../images/Week02_Coordinate-Systems.png)
-
-*Figure 14. The Cartesian and polar coordinate systems*
-
-In panel (a) of Figure 14, the point $(2, 3)$ is the position reached by going 2 along the $x$-axis and 3 along the $y$-axis from the origin, and $(-3, 1)$, $(-1.5, -2.5)$, and $(0, 0)$ are read the same way. Panel (b) is a polar coordinate system made of concentric circles (distances) centered at the pole and radial lines (angles) at 30° intervals; the point $(r, \theta)$ is at distance $r$ from the pole and at angle $\theta$ counterclockwise from the reference line ($`\theta = 0`$).
-
 ### 2.4 Cartesian Form and Polar Form
 
 The plane whose horizontal axis is the **real axis** and whose vertical axis is the **imaginary axis** is called the **complex plane**. A complex number $A = a + jb$ appears in the complex plane as the point $(a, b)$, or as an arrow from the origin to that point.
 
-![Figure 15. Cartesian form and polar form in the complex plane](../../images/Week02_Complex-Plane-Forms.png)
+![Figure 14. Cartesian form and polar form in the complex plane](../../images/Week02_Complex-Plane-Forms.png)
 
-*Figure 15. Cartesian form and polar form in the complex plane*
+*Figure 14. Cartesian form and polar form in the complex plane*
 
 - **Cartesian form:** Represents the number by its real and imaginary parts, as in $A = a + jb$.
 - **Polar form:** Represents the number by its distance $r$ from the origin and the angle $\theta$ measured from the real axis, as in $A = r\angle\theta$. $r = \lvert A \rvert$ is called the **magnitude** of the complex number, and $\theta$ its **argument**.
 
-In the right triangle of Figure 15, the hypotenuse is $r$, the base is $a$, and the height is $b$, so by the definitions of the trigonometric functions the polar form can be converted to the Cartesian form.
+In the right triangle of Figure 14, the hypotenuse is $r$, the base is $a$, and the height is $b$, so by the definitions of the trigonometric functions the polar form can be converted to the Cartesian form.
 
 ```math
 a = r\cos\theta, \qquad b = r\sin\theta, \qquad r\angle\theta = (r\cos\theta) + j(r\sin\theta) = a + jb
@@ -422,39 +416,13 @@ r = \sqrt{(\sqrt{3})^2 + 1^2} = \sqrt{3 + 1} = 2, \qquad \theta = \tan^{-1}\left
 
 Therefore $A = 2\angle 30^\circ$.
 
-**Example 2: from polar form (degrees) to Cartesian form.** Express $2\angle 45^\circ$ and $2\angle 135^\circ$ in Cartesian form. Since $\cos 45^\circ = \sin 45^\circ = \sqrt{2}/2$, $\cos 135^\circ = -\sqrt{2}/2$, and $\sin 135^\circ = \sqrt{2}/2$, the results are as follows.
-
-```math
-2\angle 45^\circ = 2\cos 45^\circ + j\,2\sin 45^\circ = 2 \cdot \frac{\sqrt{2}}{2} + j\,2 \cdot \frac{\sqrt{2}}{2} = \sqrt{2} + j\sqrt{2}
-```
-
-```math
-2\angle 135^\circ = 2\cos 135^\circ + j\,2\sin 135^\circ = -\sqrt{2} + j\sqrt{2}
-```
-
-The two complex numbers have the same magnitude and are symmetric about the imaginary axis.
-
-**Example 3: from polar form (radians) to Cartesian form.** Angles are also written in radians. Since $\pi$ rad $= 180^\circ$, we have $\pi/4 = 45^\circ$ and $-\pi/2 = -90^\circ$.
-
-```math
-1\angle(\pi/4) = \cos\frac{\pi}{4} + j\sin\frac{\pi}{4} = \frac{\sqrt{2}}{2} + j\frac{\sqrt{2}}{2} \approx 0.707 + j0.707
-```
-
-```math
-1\angle(-\pi/2) = \cos\left(-\frac{\pi}{2}\right) + j\sin\left(-\frac{\pi}{2}\right) = 0 + j(-1) = -j
-```
-
-**Example 4: a case that requires attention to the quadrant.** Express $-\sqrt{3} + j$ in polar form. The magnitude is $r = \sqrt{3 + 1} = 2$. A calculator gives $\tan^{-1}(1/(-\sqrt{3})) = -30^\circ$, but since $a < 0$ and $b > 0$, this complex number lies in the second quadrant. By Table 5, 180° is added.
+**Example 2: a case that requires attention to the quadrant.** Express $-\sqrt{3} + j$ in polar form. The magnitude is $r = \sqrt{3 + 1} = 2$. A calculator gives $\tan^{-1}(1/(-\sqrt{3})) = -30^\circ$, but since $a < 0$ and $b > 0$, this complex number lies in the second quadrant. By Table 5, 180° is added.
 
 ```math
 \theta = -30^\circ + 180^\circ = 150^\circ \quad \Rightarrow \quad -\sqrt{3} + j = 2\angle 150^\circ
 ```
 
 Checking, $2\cos 150^\circ = 2 \times (-\sqrt{3}/2) = -\sqrt{3}$ and $2\sin 150^\circ = 2 \times 1/2 = 1$, which gives back the original complex number.
-
-![Figure 16. Four conversion examples](../../images/Week02_Conversion-Examples.png)
-
-*Figure 16. Four conversion examples*
 
 ### 2.6 Euler's Formula
 
@@ -486,11 +454,11 @@ Expand the three functions at $a = 0$. The derivatives of $\cos x$ repeat $\cos,
 e^x = 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \frac{x^4}{4!} + \frac{x^5}{5!} + \frac{x^6}{6!} + \frac{x^7}{7!} + \cdots
 ```
 
-![Figure 17. The sine function and its Taylor polynomials of various degrees](../../images/Week02_Taylor-Sine.png)
+![Figure 15. The sine function and its Taylor polynomials of various degrees](../../images/Week02_Taylor-Sine.png)
 
-*Figure 17. The sine function and its Taylor polynomials of various degrees*
+*Figure 15. The sine function and its Taylor polynomials of various degrees*
 
-Figure 17 shows the polynomials obtained by summing the Taylor series of $\sin x$ up to the terms of degree 1, 3, 5, 7, 9, 11, and 13. The higher the degree, the wider the interval over which the polynomial overlaps the original sine curve.
+Figure 15 shows the polynomials obtained by summing the Taylor series of $\sin x$ up to the terms of degree 1, 3, 5, 7, 9, 11, and 13. The higher the degree, the wider the interval over which the polynomial overlaps the original sine curve.
 
 Now substitute $ix$ for $x$ in the series of $e^x$. Since $i^2 = -1$, $i^3 = -i$, and $i^4 = 1$, we have $(ix)^2 = -x^2$, $(ix)^3 = -ix^3$, $(ix)^4 = x^4$, and so on.
 
@@ -542,9 +510,9 @@ In the complex plane, addition gives the diagonal of the parallelogram formed by
 S_1 + S_2 = (2 + 1) + j(1 + 2) = 3 + j3, \qquad S_1 - S_2 = (2 - 1) + j(1 - 2) = 1 - j
 ```
 
-![Figure 18. Addition and subtraction of complex numbers](../../images/Week02_Complex-Addition-Subtraction.png)
+![Figure 16. Addition and subtraction of complex numbers](../../images/Week02_Complex-Addition-Subtraction.png)
 
-*Figure 18. Addition and subtraction of complex numbers*
+*Figure 16. Addition and subtraction of complex numbers*
 
 ### 2.8 Multiplication of Complex Numbers
 
@@ -632,11 +600,11 @@ In polar form the computation is as follows.
 \frac{S_1}{S_2} = \frac{1}{2}\angle(60^\circ - 30^\circ) = 0.5\angle 30^\circ = 0.5\cos 30^\circ + j\,0.5\sin 30^\circ = \frac{\sqrt{3}}{4} + j\frac{1}{4}
 ```
 
-![Figure 19. Multiplication and division of complex numbers](../../images/Week02_Complex-Multiplication-Division.png)
+![Figure 17. Multiplication and division of complex numbers](../../images/Week02_Complex-Multiplication-Division.png)
 
-*Figure 19. Multiplication and division of complex numbers*
+*Figure 17. Multiplication and division of complex numbers*
 
-In Figure 19, the product $S_1S_2$ is an arrow with magnitude $1 \times 2 = 2$ and angle $60^\circ + 30^\circ = 90^\circ$, and the quotient $S_1/S_2$ is an arrow with magnitude $1/2$ and angle $60^\circ - 30^\circ = 30^\circ$.
+In Figure 17, the product $S_1S_2$ is an arrow with magnitude $1 \times 2 = 2$ and angle $60^\circ + 30^\circ = 90^\circ$, and the quotient $S_1/S_2$ is an arrow with magnitude $1/2$ and angle $60^\circ - 30^\circ = 30^\circ$.
 
 ### 2.10 Complex Functions
 
@@ -670,9 +638,9 @@ X^2 - X + Y^2 = 0 \quad \Rightarrow \quad \left(X - \frac{1}{2}\right)^2 + Y^2 =
 
 That is, the points on the imaginary axis are mapped to the circle in the $G(s)$-plane with center $(1/2, 0)$ and radius $1/2$. For $\omega \geq 0$ the imaginary part $-\omega/(1 + \omega^2)$ is at most 0, so the image is the lower half of the circle; as $\omega$ grows from 0, the point starts at $1$ and moves along the lower semicircle toward $0$. The part with $\omega < 0$ is the upper semicircle, symmetric about the real axis.
 
-![Figure 20. Mapping from the s-plane to the G(s)-plane by complex functions](../../images/Week02_Complex-Function-Mapping.png)
+![Figure 18. Mapping from the s-plane to the G(s)-plane by complex functions](../../images/Week02_Complex-Function-Mapping.png)
 
-*Figure 20. Mapping from the s-plane to the G(s)-plane by complex functions*
+*Figure 18. Mapping from the s-plane to the G(s)-plane by complex functions*
 
 > **Note:** The magnitude $\lvert G(j\omega) \rvert = 1/\sqrt{1 + \omega^2}$ and the argument $\angle G(j\omega) = -\tan^{-1}\omega$ of $G(j\omega)$ describe by what factor the amplitude of the output changes and by how much its phase lags when a sinusoid of angular frequency $\omega$ is fed into the system; this is called the **frequency response** [2]. Computing values of complex functions is used throughout the treatment of transfer functions from Week 5 on.
 
@@ -915,15 +883,15 @@ flowchart LR
     U["u"] --> S["ẍ + 3ẋ + 2x = u"] --> X["x"]
 ```
 
-*Figure 21. A system described by a second-order differential equation*
+*Figure 19. A system described by a second-order differential equation*
 
 With the differential equation, the output for a given input can be predicted. For example, if a constant input $u = 1$ is applied to this system starting at rest ($`x(0) = \dot{x}(0) = 0`$), the output is $x = -e^{-t} + 0.5e^{-2t} + 0.5$ as found in Section 3.4, starting at 0 and approaching 0.5.
 
-![Figure 22. Solutions of the differential equations in this section](../../images/Week02_Differential-Equation-Solutions.png)
+![Figure 20. Solutions of the differential equations in this section](../../images/Week02_Differential-Equation-Solutions.png)
 
-*Figure 22. Solutions of the differential equations in this section*
+*Figure 20. Solutions of the differential equations in this section*
 
-Panels (a)-(f) of Figure 22 are the solutions of Sections 3.1, 3.2, 3.3, 3.4, and 3.5 and the solution for the room temperature, respectively. Panel (e) oscillates because of the complex roots while shrinking inside the envelope $\pm 0.5e^{-t}$, and the horizontal axis of panel (f) is time measured in units of the time constant $\tau$.
+Panels (a)-(f) of Figure 20 are the solutions of Sections 3.1, 3.2, 3.3, 3.4, and 3.5 and the solution for the room temperature, respectively. Panel (e) oscillates because of the complex roots while shrinking inside the envelope $\pm 0.5e^{-t}$, and the horizontal axis of panel (f) is time measured in units of the time constant $\tau$.
 
 The relation between differential equations and control systems can be summarized as follows.
 
@@ -936,7 +904,7 @@ flowchart LR
     A["System modeling"] --> B["Deriving the differential equation"] --> C["Solving the differential equation"]
 ```
 
-*Figure 23. The process of analyzing and designing a control system*
+*Figure 21. The process of analyzing and designing a control system*
 
 ---
 

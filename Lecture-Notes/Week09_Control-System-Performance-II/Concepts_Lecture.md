@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-17
+> **Last Updated:** 2026-12-20
 
 > **Learning Objectives:**
 > 1. Explain how the pole locations and the speed of the step response change when the natural frequency and the damping ratio change
@@ -39,10 +39,9 @@
   - [3.3 BIBO Stability](#33-bibo-stability)
   - [3.4 A Necessary Condition from the Signs of the Coefficients](#34-a-necessary-condition-from-the-signs-of-the-coefficients)
   - [3.5 The Routh Array and the Routh-Hurwitz Criterion](#35-the-routh-array-and-the-routh-hurwitz-criterion)
-  - [3.6 Examples 1 and 2](#36-examples-1-and-2)
-  - [3.7 Special Case 1: A Zero in the First Column](#37-special-case-1-a-zero-in-the-first-column)
-  - [3.8 Special Case 2: An Entire Row of Zeros](#38-special-case-2-an-entire-row-of-zeros)
-  - [3.9 Range of Gain for Stability](#39-range-of-gain-for-stability)
+  - [3.6 Example: An Unstable System with All Coefficients Positive](#36-example-an-unstable-system-with-all-coefficients-positive)
+  - [3.7 Special Cases of the Routh Array](#37-special-cases-of-the-routh-array)
+  - [3.8 Range of Gain for Stability](#38-range-of-gain-for-stability)
 - [Concept Applications](#concept-applications)
 - [Summary](#summary)
 - [Self-Check Questions](#self-check-questions)
@@ -503,7 +502,7 @@ flowchart TB
 
 As Figure 15 shows, the polynomials with all roots in the left half-plane are only a part of the polynomials with all positive coefficients. Therefore, if a coefficient of the equation is equal to 0 or less than 0, it cannot be said that all roots lie in the left half-plane, so the system is judged not stable before the Routh-Hurwitz criterion is applied (it is unstable or at best marginally stable). The Routh array is therefore needed to decide stability only when all coefficients are positive, and it can still be used to count the right half-plane roots whatever the signs of the coefficients. For polynomials of degree 2 or less, the condition that all coefficients are positive is also sufficient. The two roots of $s^2 + a_1s + a_0$ have sum $-a_1 < 0$ and product $a_0 > 0$, so they are either both negative real roots or complex conjugates with real part $-a_1/2 < 0$.
 
-> **Caution:** For degree 3 and higher, a system can be unstable even when all coefficients are positive. Examples 1 and 2 of Section 3.6 are such cases. If the leading coefficient is negative, multiply the whole equation by $-1$ to make it positive before judging.
+> **Caution:** For degree 3 and higher, a system can be unstable even when all coefficients are positive. The example of Section 3.6 is such a case. If the leading coefficient is negative, multiply the whole equation by $-1$ to make it positive before judging.
 
 ### 3.5 The Routh Array and the Routh-Hurwitz Criterion
 
@@ -539,9 +538,9 @@ If the leading coefficient of the characteristic equation is 1, as in $s^n + a_{
 
 > **Note:** Multiplying or dividing an entire row by a positive number does not change the signs in the first column, so doing so to simplify the computation gives the same result [1].
 
-### 3.6 Examples 1 and 2
+### 3.6 Example: An Unstable System with All Coefficients Positive
 
-**Example 1.** Find the number of right-half-plane roots of $s^5 + 2s^4 + 3s^3 + 4s^2 + 5s + 2 = 0$.
+**Example.** Find the number of right-half-plane roots of $s^5 + 2s^4 + 3s^3 + 4s^2 + 5s + 2 = 0$.
 
 All coefficients are positive, so the necessary condition holds. The first two rows of the Routh array are $(1, 3, 5)$ and $(2, 4, 2)$; compute the remaining rows in order.
 
@@ -559,33 +558,13 @@ All coefficients are positive, so the necessary condition holds. The first two r
 | $s^1$ | $9/2$ | | |
 | $s^0$ | $2$ | | |
 
-*Table 8. Routh array of Example 1*
+*Table 8. Routh array of the example*
 
 The signs of the leftmost column $1, 2, 1, -4, \frac{9}{2}, 2$ change once at $1 \to -4$ and once at $-4 \to \frac{9}{2}$, twice in total, so the equation has two roots in the right half-plane. The actual roots are $s = 0.3571 \pm j1.3262$, $-1.0627 \pm j0.8194$, and $-0.5888$, including one pair of complex conjugate roots with positive real part. This is an example of an unstable system whose coefficients are all positive.
 
-**Example 2.** Find the number of right-half-plane roots of $2s^4 + s^3 + 3s^2 + 5s + 10 = 0$.
+### 3.7 Special Cases of the Routh Array
 
-The leading coefficient is not 1, so keep $a_n = 2$ and use the general formulas. The first two rows are $(2, 3, 10)$ and $(1, 5, 0)$.
-
-1. $s^2$ row: $\dfrac{1 \cdot 3 - 2 \cdot 5}{1} = -7$, $\dfrac{1 \cdot 10 - 2 \cdot 0}{1} = 10$
-2. $s^1$ row: $\dfrac{(-7) \cdot 5 - 1 \cdot 10}{-7} = \dfrac{-45}{-7} = \dfrac{45}{7}$
-3. $s^0$ row: $\dfrac{\frac{45}{7} \cdot 10 - (-7) \cdot 0}{\frac{45}{7}} = 10$
-
-| Row | Column 1 | Column 2 | Column 3 |
-|:-----|:-----|:-----|:-----|
-| $s^4$ | $2$ | $3$ | $10$ |
-| $s^3$ | $1$ | $5$ | $0$ |
-| $s^2$ | $-7$ | $10$ | |
-| $s^1$ | $45/7$ | | |
-| $s^0$ | $10$ | | |
-
-*Table 9. Routh array of Example 2*
-
-The signs of the first column $2, 1, -7, \frac{45}{7}, 10$ change twice, so there are two roots in the right half-plane. The actual roots are $0.7555 \pm j1.4444$ and $-1.0055 \pm j0.9331$.
-
-### 3.7 Special Case 1: A Zero in the First Column
-
-If an entry in the leftmost column is 0 while another column of the same row has a nonzero entry, the next row would require division by 0, so the array cannot be continued. In this case, put in place of the 0 a positive number $\varepsilon$ assumed to be infinitely small but not 0, continue, and finally let $\varepsilon \to 0^{+}$ to count the signs of the first column [1].
+**A zero in the first column.** If an entry in the leftmost column is 0 while another column of the same row has a nonzero entry, the next row would require division by 0, so the array cannot be continued. In this case, put in place of the 0 a positive number $\varepsilon$ assumed to be infinitely small but not 0, continue, and finally let $\varepsilon \to 0^{+}$ to count the signs of the first column [1].
 
 | Row | Column 1 | Column 2 | Column 3 |
 |:-----|:-----|:-----|:-----|
@@ -594,56 +573,19 @@ If an entry in the leftmost column is 0 while another column of the same row has
 | $s^{n-2}$ | $0 \to \varepsilon$ | $b_2$ | |
 | $s^{n-3}$ | $\vdots$ | | |
 
-*Table 10. Replacing a zero in the first column with ε*
+*Table 9. Replacing a zero in the first column with ε*
 
-**Example 3.** Find the number of right-half-plane roots of $s^5 + 2s^4 + 3s^3 + 6s^2 + 5s + 2 = 0$.
-
-The first two rows are $(1, 3, 5)$ and $(2, 6, 2)$. The first entry of the $s^3$ row is $(2 \cdot 3 - 1 \cdot 6)/2 = 0$ and the second is $(2 \cdot 5 - 1 \cdot 2)/2 = 4$, so replace the 0 with $\varepsilon$.
-
-1. $s^3$ row: $\varepsilon$, $4$
-2. $s^2$ row: $\dfrac{\varepsilon \cdot 6 - 2 \cdot 4}{\varepsilon} = 6 - \dfrac{8}{\varepsilon} \approx -\dfrac{8}{\varepsilon}$, $\dfrac{\varepsilon \cdot 2 - 2 \cdot 0}{\varepsilon} = 2$
-3. $s^1$ row: $\dfrac{\left(6 - \frac{8}{\varepsilon}\right) \cdot 4 - \varepsilon \cdot 2}{6 - \frac{8}{\varepsilon}} = 4 - \dfrac{2\varepsilon^2}{6\varepsilon - 8} \to 4$
-4. $s^0$ row: $2$
-
-| Row | Column 1 | Column 2 | Column 3 |
-|:-----|:-----|:-----|:-----|
-| $s^5$ | $1$ | $3$ | $5$ |
-| $s^4$ | $2$ | $6$ | $2$ |
-| $s^3$ | $\varepsilon$ | $4$ | |
-| $s^2$ | $-8/\varepsilon$ | $2$ | |
-| $s^1$ | $4$ | | |
-| $s^0$ | $2$ | | |
-
-*Table 11. Routh array of Example 3*
-
-If $\varepsilon$ is a small positive number, $-8/\varepsilon$ is a negative number of very large magnitude. The signs of the first column, $+, +, +, -, +, +$, change twice, so there are two roots in the right half-plane. The actual roots are $s = 0.3226 \pm j1.5490$, $-0.5414 \pm j0.4671$, and $-1.5624$.
-
-### 3.8 Special Case 2: An Entire Row of Zeros
-
-Sometimes every entry of a row becomes 0. This happens when the characteristic equation has roots symmetric about the origin, for example pairs of real roots of equal magnitude and opposite sign ($`\pm a`$), pairs of roots on the imaginary axis ($`\pm j\omega`$), or quadruplets of complex roots $\pm\sigma \pm j\omega$. In this case, continue the array as follows [1].
+**An entire row of zeros.** Sometimes every entry of a row becomes 0. This happens when the characteristic equation has roots symmetric about the origin, for example pairs of real roots of equal magnitude and opposite sign ($`\pm a`$), pairs of roots on the imaginary axis ($`\pm j\omega`$), or quadruplets of complex roots $\pm\sigma \pm j\omega$. In this case, continue the array as follows [1].
 
 1. Form the **auxiliary polynomial** $A(s)$ from the row directly above the zero row. If that row is the $s^k$ row, use its entries in order as the coefficients of $s^k, s^{k-2}, s^{k-4}, \ldots$.
 2. Replace the zero row with the coefficients of $dA/ds$, and compute the remaining rows as usual.
 3. The roots of the auxiliary equation $A(s) = 0$ are also roots of the original characteristic equation, so solve it to check the symmetric roots directly.
 
-**Example 4.** Judge $s^3 + 2s^2 + s + 2 = 0$.
-
-The first two rows are $(1, 1)$ and $(2, 2)$, and the $s^1$ row is $(2 \cdot 1 - 1 \cdot 2)/2 = 0$, so the entire row is 0. Form the auxiliary polynomial $A(s) = 2s^2 + 2$ from the $s^2$ row $(2, 2)$ directly above, and replace the $s^1$ row with the coefficient 4 of $dA/ds = 4s$. The $s^0$ row is $(4 \cdot 2 - 2 \cdot 0)/4 = 2$.
-
-| Row | Column 1 | Column 2 |
-|:-----|:-----|:-----|
-| $s^3$ | $1$ | $1$ |
-| $s^2$ | $2$ | $2$ |
-| $s^1$ | $0 \to 4$ | |
-| $s^0$ | $2$ | |
-
-*Table 12. Routh array of Example 4*
-
-The first column $1, 2, 4, 2$ has no sign change, so there is no root in the right half-plane. However, the auxiliary equation $2s^2 + 2 = 0$ yields $s = \pm j$, roots on the imaginary axis. Indeed, $s^3 + 2s^2 + s + 2 = (s + 2)(s^2 + 1)$. This system is therefore marginally stable and not BIBO stable.
+An example of this case appears at $K = 6$ in Section 3.8.
 
 > **Caution:** When an entire row becomes 0, do not conclude that the system is stable just because the first column has no sign change. Always check whether the roots of the auxiliary equation lie on the imaginary axis.
 
-### 3.9 Range of Gain for Stability
+### 3.8 Range of Gain for Stability
 
 The Routh array also works for characteristic equations containing a parameter such as a gain, and so it is used to find the range of the parameter for which the system is stable. For a unity feedback system with plant $G(s) = 1/[s(s+1)(s+2)]$ and a controller of gain $K$, the characteristic equation is obtained by multiplying $1 + KG(s) = 0$ by the denominator.
 
@@ -658,7 +600,7 @@ s(s+1)(s+2) + K = s^3 + 3s^2 + 2s + K = 0
 | $s^1$ | $(6 - K)/3$ | |
 | $s^0$ | $K$ | |
 
-*Table 13. Routh array of a cubic characteristic equation containing the gain K*
+*Table 10. Routh array of a cubic characteristic equation containing the gain K*
 
 The $s^1$ row is $(3 \cdot 2 - 1 \cdot K)/3 = (6 - K)/3$. For the first column to be all positive, $6 - K > 0$ and $K > 0$ must hold, so the range of gain for stability is $0 < K < 6$. At $K = 6$ the entire $s^1$ row becomes 0, and the auxiliary equation $3s^2 + 6 = 0$ gives closed-loop poles $s = \pm j\sqrt{2}$, so the output oscillates steadily at angular frequency $\sqrt{2} \approx 1.41$ rad/s. For $K > 6$, two poles cross into the right half-plane and the system becomes unstable. As noted in Week 7, raising the gain too far makes a higher-order system unstable.
 
@@ -677,7 +619,7 @@ If only the controller gain $K$ of the mass-damper position control system of Se
 | $18$ | $3$ | $0.5$ | $`16.3\%`$ | $1.21$ s | $2.67$ s | $2.69$ s |
 | $72$ | $6$ | $0.25$ | $`44.4\%`$ | $0.54$ s | $2.67$ s | $2.35$ s |
 
-*Table 14. Transient performance measures of the mass-damper position control system for several gains*
+*Table 11. Transient performance measures of the mass-damper position control system for several gains*
 
 Raising the gain moves the poles farther up and down while keeping the real part at $-1.5$. The peak time therefore gets shorter but the maximum overshoot grows, and since the envelope stays the same, the settling time hardly decreases. To keep the maximum overshoot at or below 10%, the formula of Section 1.6 requires $\zeta \ge 0.591$, so $\omega_n \le 1.5/0.591 = 2.54$, that is, $K \le 2\omega_n^2 \approx 12.9$.
 

@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-19
+> **Last Updated:** 2026-12-20
 
 > **Learning Objectives:**
 > 1. Explain the structure of a PID controller and the roles of its proportional, integral, and derivative terms, and give typical applications, advantages, and disadvantages
@@ -594,11 +594,19 @@ my_options = optimset('display','iter','LargeScale','off','TolX',tol, ...
 - `x0 = [100 100 100];` is the initial design $(K_p, K_i, K_d) = (100, 100, 100)$.
 - `vfun=@(x)obj_function(x);` is a function handle pointing to the objective function `obj_function` defined below.
 - `sAlgo='sqp';` selects SQP as the algorithm, and `tol = 1.0e-6;` is the tolerance.
-- `optimset(...)` creates the optimization options. `'display','iter'` prints the progress at each iteration, and `'TolX'`, `'TolFun'`, and `'TolCon'` are the tolerances on the change of the design variables, the change of the objective function, and the constraint violation, respectively; the first two correspond to $\varepsilon_1$ and $\varepsilon_2$ of Section 3.4. `'LargeScale','off'` is an option from earlier versions that turns off the large-scale algorithm.
+- `optimset(...)` creates the optimization options. `'display','iter'` prints the progress at each iteration. `'TolX'` is the tolerance on the change of the design variables and corresponds to $\varepsilon_1$ of Section 3.4, and `'TolCon'` is the tolerance on the constraint violation. The meaning of `'TolFun'` depends on the algorithm: some algorithms use it, like $\varepsilon_2$ of Section 3.4, as the tolerance on the change of the objective function value, but SQP uses it as the tolerance on how well the first-order optimality conditions are satisfied [5]. `'LargeScale','off'` is an option that turned off the large-scale algorithm in earlier versions; it is not in the current `fmincon` option list, and the algorithm is chosen with `'Algorithm'` [5].
 - `fmincon(fun, x0, A, b, Aeq, beq, lb, ub, nonlcon, options)` minimizes `fun` subject to the linear inequalities $A\mathbf{x} \le b$, the linear equalities $A_{eq}\mathbf{x} = b_{eq}$, the bounds $lb \le \mathbf{x} \le ub$, and the nonlinear constraints `nonlcon`. There are no linear constraints, so empty matrices `[]` fill those four places, and the nonlinear constraints are given by the function `nonlcon` below.
 - Among the outputs, `opt_var_new` is the optimal design, `fval` the objective function value there, `exitflag` the reason for termination, `output` information about the iterations, `lambda` the Lagrange multipliers, and `grad` and `hessian` the gradient and Hessian matrix at the optimum.
 
 > **Note:** The script above does not define the bounds `lb` and `ub` passed to `fmincon`. To run it, `lb=[1 1 1];` and `ub=[500 500 500];` must be placed before the call, as in the multi-start code of Section 3.8.
+
+The current MATLAB documentation recommends `optimoptions` instead of `optimset` for setting options of Optimization Toolbox solvers [6], and in `optimoptions` the three tolerances used by SQP are renamed `StepTolerance`, `OptimalityTolerance`, and `ConstraintTolerance` [5], [7]. Written with `optimoptions`, the same options are as follows.
+
+```matlab
+my_options = optimoptions('fmincon','Display','iter', ...
+    'Algorithm',sAlgo,'StepTolerance',tol, ...
+    'OptimalityTolerance',tol,'ConstraintTolerance',tol);
+```
 
 The objective function takes the gains and returns the rise time of the closed-loop step response.
 
@@ -708,7 +716,7 @@ end
 
 - `for loop = 1:1000` repeats the optimization 1000 times.
 - `x0 = randi(500,1,3);` draws three random integers between 1 and 500 to form a 1-by-3 initial design.
-- `lb` and `ub` are the lower bound 1 and upper bound 500 of the three gains. The rest is the same as in Section 3.7.
+- `lb` and `ub` are the lower bound 1 and upper bound 500 of the three gains. The rest is the same as in Section 3.7, and the options can be rewritten with `optimoptions` as in Section 3.7.
 
 > **Note:** The loop above overwrites the same variables with every result, so to actually keep the best design, a line is needed in each iteration that compares `fval` with the smallest value so far and, if it is smaller, stores `opt_var_new` separately.
 
@@ -867,3 +875,5 @@ Gains obtained by optimization are optimal only for the problem as defined. The 
 3. J. S. Arora, *Introduction to Optimum Design*, 4th ed. London, U.K.: Academic Press, 2017.
 4. J. Nocedal and S. J. Wright, *Numerical Optimization*, 2nd ed. New York, NY, USA: Springer, 2006.
 5. MathWorks, "fmincon: Find minimum of constrained nonlinear multivariable function," *Optimization Toolbox Documentation*. https://www.mathworks.com/help/optim/ug/fmincon.html
+6. MathWorks, "optimset: Create or modify optimization options structure," *MATLAB Documentation*. https://www.mathworks.com/help/matlab/ref/optimset.html
+7. MathWorks, "Current and legacy option names," *Optimization Toolbox Documentation*. https://www.mathworks.com/help/optim/ug/current-and-legacy-option-name-tables.html

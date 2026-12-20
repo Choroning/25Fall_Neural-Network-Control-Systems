@@ -2,7 +2,7 @@
 
 [Repository Guide](README.md) | [English](Course-Information.md) | [한국어](Course-Information.ko.md)
 
-> **Last Updated:** 2026-12-08
+> **Last Updated:** 2026-12-20
 
 ## Table of Contents
 
@@ -90,6 +90,8 @@
 | W14 | 12/2, 12/3 | Neural Network Control System | 14-1. 인공신경망 제어 개요<br>14-2. 인공신경망 제어기 I<br>14-3. 인공신경망 제어기 II |
 | W15 | 12/9, 12/10 | Final exam | - |
 
+`Ch15` and `Ch16` are supplementary units on state-space control design (state feedback, LQR, model predictive control) and on reinforcement-learning-based control, which the classes did not cover, so they correspond to no week in the progress table above.
+
 ---
 
 <br>
@@ -102,3 +104,4 @@
 | Lecture Materials | Weekly lecture videos and slides provided by the instructor (lecture materials of the DSC shared university) |
 | Reference Book | 임동진, *제어 시스템 공학*, 개정판. 파주: 생능출판사, 2019. (source of some figures and examples in the Week 7, 9, and 10 slides) |
 | Reference Documents | The MathWorks Deep Learning Toolbox documentation on designing neural network predictive controllers and model reference controllers (cited in the Week 14 slides) |
+| Supplementary-Unit Reference | Chapter 15: K. J. Åström and R. M. Murray, *Feedback Systems: An Introduction for Scientists and Engineers*, 2nd ed. Princeton, NJ, USA: Princeton University Press, 2021. J. B. Rawlings, D. Q. Mayne, and M. M. Diehl, *Model Predictive Control: Theory, Computation, and Design*, 2nd ed. Santa Barbara, CA, USA: Nob Hill Publishing, 2017. Massachusetts Institute of Technology, "6.310: Dynamic system modeling and control design," Fall 2025. https://introcontrol.mit.edu/fall25 M. Pavone and D. Gammelli, "AA 203: Optimal and learning-based control," Stanford University, Spring 2025. https://stanfordasl.github.io/aa203/sp2425<br>Chapter 16: R. S. Sutton and A. G. Barto, *Reinforcement Learning: An Introduction*, 2nd ed. Cambridge, MA, USA: MIT Press, 2018. S. Levine, "CS 285: Deep reinforcement learning," University of California, Berkeley. https://rail.eecs.berkeley.edu/deeprlcourse/ B. Recht, "A tour of reinforcement learning: The view from continuous control," *Annual Review of Control, Robotics, and Autonomous Systems*, vol. 2, pp. 253-279, 2019. |

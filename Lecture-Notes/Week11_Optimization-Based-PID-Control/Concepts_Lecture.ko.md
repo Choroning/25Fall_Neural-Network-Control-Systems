@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-27
+> **최종 수정일:** 2026-12-20
 
 > **학습 목표:**
 > 1. PID 제어기의 구조와 비례, 적분, 미분 항의 역할을 설명하고 대표적인 사용 사례와 장단점을 들 수 있다
@@ -594,11 +594,19 @@ my_options = optimset('display','iter','LargeScale','off','TolX',tol, ...
 - `x0 = [100 100 100];`는 초기 설계 $(K_p, K_i, K_d) = (100, 100, 100)$이다.
 - `vfun=@(x)obj_function(x);`는 아래에 정의한 목적 함수 `obj_function`을 가리키는 함수 핸들이다.
 - `sAlgo='sqp';`는 알고리즘으로 SQP를 고르고, `tol = 1.0e-6;`은 허용 오차이다.
-- `optimset(...)`은 최적화 옵션을 만든다. `'display','iter'`는 반복마다 진행 상황을 출력하고, `'TolX'`, `'TolFun'`, `'TolCon'`은 각각 설계 변수의 변화, 목적 함수의 변화, 제한조건 위반에 대한 허용 오차이며, 앞의 둘은 3.4절의 $\varepsilon_1$, $\varepsilon_2$에 해당한다. `'LargeScale','off'`는 이전 버전의 옵션으로 대규모 알고리즘을 쓰지 않게 한다.
+- `optimset(...)`은 최적화 옵션을 만든다. `'display','iter'`는 반복마다 진행 상황을 출력한다. `'TolX'`는 설계 변수의 변화에 대한 허용 오차로 3.4절의 $\varepsilon_1$에 해당하고, `'TolCon'`은 제한조건 위반에 대한 허용 오차이다. `'TolFun'`은 알고리즘에 따라 뜻이 달라, 3.4절의 $\varepsilon_2$처럼 목적 함수 값의 변화에 대한 허용 오차로 쓰는 알고리즘도 있지만 SQP에서는 1차 최적성 조건을 얼마나 만족하는지에 대한 허용 오차로 쓰인다 [5]. `'LargeScale','off'`는 이전 버전에서 대규모 알고리즘을 쓰지 않게 하던 옵션으로, 현재의 `fmincon` 옵션 목록에는 없고 알고리즘은 `'Algorithm'`으로 고른다 [5].
 - `fmincon(fun, x0, A, b, Aeq, beq, lb, ub, nonlcon, options)`은 선형 부등식 $A\mathbf{x} \le b$, 선형 등식 $A_{eq}\mathbf{x} = b_{eq}$, 범위 $lb \le \mathbf{x} \le ub$, 비선형 제한조건 `nonlcon`을 만족하면서 `fun`을 최소화한다. 선형 제한조건이 없으므로 네 자리에 빈 행렬 `[]`를 넣고, 비선형 제한조건은 아래의 함수 `nonlcon`으로 준다.
 - 출력 `opt_var_new`는 최적 설계, `fval`은 그때의 목적 함수 값, `exitflag`는 종료 이유, `output`은 반복 정보, `lambda`는 Lagrange 승수, `grad`와 `hessian`은 최적점에서의 기울기와 Hessian 행렬이다.
 
 > **참고:** 위 스크립트는 `fmincon`에 넘기는 범위 `lb`와 `ub`를 정의하지 않는다. 실행하려면 호출 전에 3.8절의 다중 시작 코드처럼 `lb=[1 1 1];`과 `ub=[500 500 500];`을 두어야 한다.
+
+현재 MATLAB 문서는 Optimization Toolbox의 풀이 함수에 옵션을 줄 때 `optimset` 대신 `optimoptions`를 쓰도록 권장하며 [6], `optimoptions`에서는 SQP에 쓰는 세 허용 오차의 이름이 `StepTolerance`, `OptimalityTolerance`, `ConstraintTolerance`로 바뀌었다 [5], [7]. 같은 옵션을 `optimoptions`로 쓰면 다음과 같다.
+
+```matlab
+my_options = optimoptions('fmincon','Display','iter', ...
+    'Algorithm',sAlgo,'StepTolerance',tol, ...
+    'OptimalityTolerance',tol,'ConstraintTolerance',tol);
+```
 
 목적 함수는 이득을 받아 폐루프 계단 응답의 상승 시간을 돌려준다.
 
@@ -708,7 +716,7 @@ end
 
 - `for loop = 1:1000`은 최적화를 1000번 반복한다.
 - `x0 = randi(500,1,3);`은 1부터 500 사이의 정수 세 개를 무작위로 뽑아 1행 3열의 초기 설계를 만든다.
-- `lb`와 `ub`는 세 이득의 하한 1과 상한 500이다. 나머지는 3.7절과 같다.
+- `lb`와 `ub`는 세 이득의 하한 1과 상한 500이다. 나머지는 3.7절과 같으며, 옵션은 3.7절처럼 `optimoptions`로 바꿔 쓸 수 있다.
 
 > **참고:** 위 반복문은 매번 결과를 같은 변수에 덮어쓰므로, 실제로 가장 좋은 설계를 남기려면 반복마다 `fval`을 지금까지의 최솟값과 비교하여 더 작으면 `opt_var_new`를 따로 저장하는 줄이 필요하다.
 
@@ -867,3 +875,5 @@ end
 3. J. S. Arora, *Introduction to Optimum Design*, 4th ed. London, U.K.: Academic Press, 2017.
 4. J. Nocedal and S. J. Wright, *Numerical Optimization*, 2nd ed. New York, NY, USA: Springer, 2006.
 5. MathWorks, "fmincon: Find minimum of constrained nonlinear multivariable function," *Optimization Toolbox Documentation*. https://www.mathworks.com/help/optim/ug/fmincon.html
+6. MathWorks, "optimset: Create or modify optimization options structure," *MATLAB Documentation*. https://www.mathworks.com/help/matlab/ref/optimset.html
+7. MathWorks, "Current and legacy option names," *Optimization Toolbox Documentation*. https://www.mathworks.com/help/optim/ug/current-and-legacy-option-name-tables.html

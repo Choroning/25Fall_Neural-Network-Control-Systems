@@ -2,7 +2,7 @@
 
 [레포지토리 안내](README.ko.md) | [English](Course-Information.md) | [한국어](Course-Information.ko.md)
 
-> **최종 수정일:** 2026-12-08
+> **최종 수정일:** 2026-12-20
 
 ## 목차
 
@@ -90,6 +90,8 @@
 | 14주차 | 12/2, 12/3 | 인공신경망 제어 시스템 | 14-1. 인공신경망 제어 개요<br>14-2. 인공신경망 제어기 I<br>14-3. 인공신경망 제어기 II |
 | 15주차 | 12/9, 12/10 | 기말고사 | - |
 
+`Ch15`와 `Ch16`은 수업에서 다루지 않은 상태 공간 제어 설계(상태 피드백, LQR, 모델 예측 제어)와 강화 학습 기반 제어를 보충한 단원이므로, 위 진도 표의 어느 주차에도 대응하지 않습니다.
+
 ---
 
 <br>
@@ -102,3 +104,4 @@
 | 강의자료 | 교수자가 제공한 주차별 강의 영상과 슬라이드 (DSC 공유대학 강의자료) |
 | 참고 도서 | 임동진, *제어 시스템 공학*, 개정판. 파주: 생능출판사, 2019. (7주차, 9주차, 10주차 강의자료의 일부 그림과 예제의 출처) |
 | 참고 문서 | MathWorks Deep Learning Toolbox 문서의 신경망 예측 제어기와 모델 기준 제어기 설계 안내 (14주차 강의자료가 인용) |
+| 보충 단원 참고 자료 | 15장: K. J. Åström and R. M. Murray, *Feedback Systems: An Introduction for Scientists and Engineers*, 2nd ed. Princeton, NJ, USA: Princeton University Press, 2021. J. B. Rawlings, D. Q. Mayne, and M. M. Diehl, *Model Predictive Control: Theory, Computation, and Design*, 2nd ed. Santa Barbara, CA, USA: Nob Hill Publishing, 2017. Massachusetts Institute of Technology, "6.310: Dynamic system modeling and control design," Fall 2025. https://introcontrol.mit.edu/fall25 M. Pavone and D. Gammelli, "AA 203: Optimal and learning-based control," Stanford University, Spring 2025. https://stanfordasl.github.io/aa203/sp2425<br>16장: R. S. Sutton and A. G. Barto, *Reinforcement Learning: An Introduction*, 2nd ed. Cambridge, MA, USA: MIT Press, 2018. S. Levine, "CS 285: Deep reinforcement learning," University of California, Berkeley. https://rail.eecs.berkeley.edu/deeprlcourse/ B. Recht, "A tour of reinforcement learning: The view from continuous control," *Annual Review of Control, Robotics, and Autonomous Systems*, vol. 2, pp. 253-279, 2019. |

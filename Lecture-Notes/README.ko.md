@@ -2,7 +2,9 @@
 
 [레포지토리 안내](../README.ko.md) | [English](README.md) | [한국어](README.ko.md)
 
-> **최종 수정일:** 2026-11-27
+> **최종 수정일:** 2026-12-20
+
+## 강의 단원
 
 | 단원 | 주제 | 문서 |
 |:-----|:-----|:-----|
@@ -18,4 +20,13 @@
 | [11주차 최적화 기반 PID 제어](Week11_Optimization-Based-PID-Control/) | PID 제어의 개요, P, PD, PI, PID 제어기의 특성, 경사 기반 최적화를 이용한 PID 이득 조정 | [강의 노트](Week11_Optimization-Based-PID-Control/Concepts_Lecture.ko.md) |
 | [12주차 인공지능 개론](Week12_Introduction-to-Artificial-Intelligence/) | 인공지능의 역사, 지도 학습과 비지도 학습, 학습, 검증, 시험 데이터의 분할, R 값과 RMSE, 교차 검증, 강화 학습 | [강의 노트](Week12_Introduction-to-Artificial-Intelligence/Concepts_Lecture.ko.md) |
 | [13주차 인공신경망 개론](Week13_Introduction-to-Artificial-Neural-Networks/) | 인공뉴런과 퍼셉트론, 활성화 함수, 손실 함수와 기울기, 역전파와 경사 하강법, 과적합과 정규화 | [강의 노트](Week13_Introduction-to-Artificial-Neural-Networks/Concepts_Lecture.ko.md) |
-| [14주차 인공신경망 기반 제어시스템](Week14_Neural-Network-Based-Control-Systems/) | 인공신경망 제어의 간접 방식과 직접 방식, 역동역학 제어, 신경망 예측 제어, NARMA-L2 제어, 모델 기준 제어 | [강의 노트](Week14_Neural-Network-Based-Control-Systems/Concepts_Lecture.ko.md) |
+| [14주차 인공신경망 기반 제어시스템](Week14_Neural-Network-Based-Control-Systems/) | 인공신경망 제어의 간접 방식과 직접 방식, 행동 복제와 분포 이동, 역동역학 제어, 신경망 예측 제어, NARMA-L2 제어, 모델 기준 제어 | [강의 노트](Week14_Neural-Network-Based-Control-Systems/Concepts_Lecture.ko.md) |
+
+## 보충 단원
+
+수업에서 다루지 않은 상태 공간 제어 설계(상태 피드백, LQR, 모델 예측 제어)와 강화 학습 기반 제어를 보충한 단원입니다.
+
+| 단원 | 주제 | 문서 |
+|:-----|:-----|:-----|
+| [15장 상태 피드백, LQR, 모델 예측 제어](Ch15_State-Feedback-LQR-and-Model-Predictive-Control/) | 상태 피드백과 도달 가능성, 극점 배치와 앞먹임 이득, 영차 유지 이산화와 이산 시간 안정성, 이산 시간 LQR과 Riccati 방정식, 가중치의 선택, 모델 예측 제어의 이동 구간 원리와 제약 처리, 학습한 모델을 쓰는 모델 예측 제어 | [강의 노트](Ch15_State-Feedback-LQR-and-Model-Predictive-Control/Concepts_Lecture.ko.md) |
+| [16장 강화 학습 기반 제어](Ch16_Reinforcement-Learning-for-Control/) | 마르코프 결정 과정, 가치 함수와 Bellman 최적 방정식, 가치 반복과 정책 반복, Q-학습과 탐색, 심층 Q-네트워크, 정책 경사와 REINFORCE, 행위자-비평자, PPO, 모델 기반 방법과 모델 없는 방법의 비교, 인공신경망 제어와의 관계 | [강의 노트](Ch16_Reinforcement-Learning-for-Control/Concepts_Lecture.ko.md) |

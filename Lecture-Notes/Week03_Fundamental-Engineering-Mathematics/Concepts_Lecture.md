@@ -2,14 +2,14 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-17
+> **Last Updated:** 2026-12-20
 
 > **Learning Objectives:**
 > 1. Explain the workflow of control system analysis that turns a differential equation into an algebraic equation with the Laplace transform
 > 2. Derive from the definition the Laplace transforms of the unit step, impulse, exponential, polynomial, cosine, and sine functions
 > 3. Derive linearity, the shifts in the frequency and time domains, the differentiation and integration properties, and the initial and final value theorems, and use them together with their conditions
 > 4. Find inverse Laplace transforms of rational functions whose denominators have simple, complex, or multiple roots by partial fraction expansion, and solve differential equations with initial conditions
-> 5. Compute sums, products, and transposes of matrices, and find determinants and inverses of $2 \times 2$ and $3 \times 3$ matrices
+> 5. Compute sums, products, and transposes of matrices, and find determinants of $2 \times 2$ and $3 \times 3$ matrices and inverses of $2 \times 2$ matrices
 > 6. Solve systems of linear equations with the inverse matrix
 
 ---
@@ -128,7 +128,7 @@ F(s) = \mathcal{L}\lbrace f(t) \rbrace= \int_{0}^{\infty} f(t)\,e^{-st}\,dt
 
 In control engineering, the instant at which the input starts is taken as $t = 0$, and every signal can be assumed to be 0 before that ($`t < 0`$). The integral from $-\infty$ to 0 in the definition of Section 1.2 then vanishes, and the equation above, whose interval runs from 0 to $\infty$, is used instead. This is the **one-sided Laplace transform**, and it is the transform mainly used in control engineering. Everything after this point in this document uses the one-sided transform.
 
-> **Note:** To avoid missing a signal concentrated at the single instant $t = 0$, such as the impulse function of Section 1.6, many textbooks define the lower limit of integration as $0^-$, the instant just before 0 [2]. The initial value in the differentiation property (Section 2.4) then becomes $f(0^-)$. For ordinary functions that are continuous at $t = 0$, the two definitions give the same result.
+To avoid missing a signal concentrated at the single instant $t = 0$, such as the impulse function of Section 1.6, many textbooks define the lower limit of integration as $0^-$, the instant just before 0 [2]. The initial value in the differentiation property (Section 2.4) then becomes $f(0^-)$. For ordinary functions that are continuous at $t = 0$, the two definitions give the same result.
 
 ### 1.4 Review of Differentiation and Integration
 
@@ -220,7 +220,7 @@ Since $\delta(t)$ is 0 everywhere except at $t = 0$, replacing $e^{-st}$ inside 
 \mathcal{L}\lbrace\delta(t) \rbrace= \int_{0^-}^{\infty} \delta(t)\,e^{-st}\,dt = e^{-s \cdot 0}\int_{0^-}^{0^+} \delta(t)\,dt = 1 \times 1 = 1
 ```
 
-> **Note:** By the same reasoning, $`\int_{-\infty}^{\infty} g(t)\,\delta(t-a)\,dt = g(a)`$ holds for a continuous function $g(t)$. Because the impulse picks out the value of the function it multiplies at a single point, this is called the **sifting property** [1]. The fact that the impulse function transforms to 1 is used again for the impulse response in Week 5.
+By the same reasoning, $`\int_{-\infty}^{\infty} g(t)\,\delta(t-a)\,dt = g(a)`$ holds for a continuous function $g(t)$. Because the impulse picks out the value of the function it multiplies at a single point, this is called the **sifting property** [1]. The fact that the impulse function transforms to 1 is used again for the impulse response in Week 5.
 
 ### 1.7 The Exponential Function
 
@@ -280,7 +280,7 @@ The transforms of trigonometric functions use Euler's formula $e^{j\theta} = \co
 
 The first equality is linearity (Section 2.1). The second puts the fractions over a common denominator, which is $(s-j\omega)(s+j\omega) = s^2 - (j\omega)^2 = s^2 + \omega^2$.
 
-> **Note:** The derivation of Section 1.7 holds unchanged when $a$ is complex, and the convergence condition becomes $\mathrm{Re}(s) > \mathrm{Re}(a)$. For $a = \pm j\omega$ we have $\mathrm{Re}(a) = 0$, so the transforms of sine and cosine exist for $\mathrm{Re}(s) > 0$.
+The derivation of Section 1.7 holds unchanged when $a$ is complex, and the convergence condition becomes $\mathrm{Re}(s) > \mathrm{Re}(a)$. For $a = \pm j\omega$ we have $\mathrm{Re}(a) = 0$, so the transforms of sine and cosine exist for $\mathrm{Re}(s) > 0$.
 
 **Example.** Substitute values of $\omega$. $200\pi t$ is a cosine of frequency $f = 100$ Hz ($`\omega = 2\pi f`$).
 
@@ -626,7 +626,7 @@ g(t) = 2t^2e^{-2t} - 4te^{-2t} + e^{-2t} = e^{-2t}\left( 2t^2 - 4t + 1 \right)
 
 As a check, $g(0) = 1$, and the initial value theorem also gives $\lim_{s\to\infty} sG(s) = \lim_{s\to\infty} \frac{s^3}{(s+2)^3} = 1$.
 
-> **Note:** When the numerator is simple, as in this example, the expansion can also be done without differentiation by writing $s = (s+2) - 2$. Since $s^2 = \big( (s+2) - 2 \big)^2 = (s+2)^2 - 4(s+2) + 4$, dividing both sides by $(s+2)^3$ gives $K_1 = 4$, $K_2 = -4$, and $K_3 = 1$ at once.
+When the numerator is simple, as in this example, the expansion can also be done without differentiation by writing $s = (s+2) - 2$. Since $s^2 = \big( (s+2) - 2 \big)^2 = (s+2)^2 - 4(s+2) + 4$, dividing both sides by $(s+2)^3$ gives $K_1 = 4$, $K_2 = -4$, and $K_3 = 1$ at once.
 
 ### 2.11 Solving Differential Equations with the Laplace Transform
 
@@ -777,22 +777,7 @@ AB = C = [c_{ij}], \qquad c_{ij} = \sum_{k=1}^{n} a_{ik}\,b_{kj} = a_{i1}b_{1j} 
 
 That is, $c_{ij}$ is obtained by multiplying the elements of row $i$ of $A$ and column $j$ of $B$ in matching order and adding all the products. The product is therefore defined only when the number of columns of $A$ equals the number of rows of $B$ (both $`n`$). The size of the result is set by the two outer numbers: $(m \times n)(n \times l) \to m \times l$.
 
-**Example.** The product of a $2 \times 2$ matrix and a $2 \times 3$ matrix is a $2 \times 3$ matrix.
-
-```math
-\begin{bmatrix} 3 & 4 \\ -5 & 6 \end{bmatrix} \begin{bmatrix} 2 & 3 & 5 \\ -1 & 6 & 2 \end{bmatrix}
-```
-
-| Element | Row and column used | Computation | Value |
-|:-----|:-----|:-----|:-----|
-| $c_{11}$ | Row 1 $`[3\ \ 4]`$, column 1 $`[2\ \ {-1}]^T`$ | $3 \cdot 2 + 4 \cdot (-1) = 6 - 4$ | $2$ |
-| $c_{12}$ | Row 1, column 2 $`[3\ \ 6]^T`$ | $3 \cdot 3 + 4 \cdot 6 = 9 + 24$ | $33$ |
-| $c_{13}$ | Row 1, column 3 $`[5\ \ 2]^T`$ | $3 \cdot 5 + 4 \cdot 2 = 15 + 8$ | $23$ |
-| $c_{21}$ | Row 2 $`[-5\ \ 6]`$, column 1 | $(-5) \cdot 2 + 6 \cdot (-1) = -10 - 6$ | $-16$ |
-| $c_{22}$ | Row 2, column 2 | $(-5) \cdot 3 + 6 \cdot 6 = -15 + 36$ | $21$ |
-| $c_{23}$ | Row 2, column 3 | $(-5) \cdot 5 + 6 \cdot 2 = -25 + 12$ | $-13$ |
-
-*Table 6. Element-by-element computation of a matrix product*
+**Example.** The product of a $2 \times 2$ matrix and a $2 \times 3$ matrix is a $2 \times 3$ matrix. For example, $c_{11}$ comes from row 1 $`[3\ \ 4]`$ and column 1 $`[2\ \ {-1}]^T`$ as $3 \cdot 2 + 4 \cdot (-1) = 2$, and $c_{23}$ comes from row 2 $`[-5\ \ 6]`$ and column 3 $`[5\ \ 2]^T`$ as $(-5) \cdot 5 + 6 \cdot 2 = -13$.
 
 ```math
 \begin{bmatrix} 3 & 4 \\ -5 & 6 \end{bmatrix} \begin{bmatrix} 2 & 3 & 5 \\ -1 & 6 & 2 \end{bmatrix} = \begin{bmatrix} 2 & 33 & 23 \\ -16 & 21 & -13 \end{bmatrix}
@@ -804,10 +789,6 @@ That is, $c_{ij}$ is obtained by multiplying the elements of row $i$ of $A$ and 
 
 Multiplying by the identity matrix leaves a matrix unchanged. An identity matrix multiplied on the left matches the number of rows of $A$, and one multiplied on the right matches the number of columns of $A$.
 
-```math
-\begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix} \begin{bmatrix} 2 & 3 & 5 \\ -1 & 6 & 2 \end{bmatrix} = \begin{bmatrix} 1 \cdot 2 + 0 \cdot (-1) & 1 \cdot 3 + 0 \cdot 6 & 1 \cdot 5 + 0 \cdot 2 \\ 0 \cdot 2 + 1 \cdot (-1) & 0 \cdot 3 + 1 \cdot 6 & 0 \cdot 5 + 1 \cdot 2 \end{bmatrix} = \begin{bmatrix} 2 & 3 & 5 \\ -1 & 6 & 2 \end{bmatrix}
-```
-
 The transposes of sums and products have the following properties. Note that the transpose of a product **reverses the order**.
 
 ```math
@@ -816,21 +797,7 @@ The transposes of sums and products have the following properties. Note that the
 
 The product property can be checked element by element: $`\big( (AB)^T \big)_{ij} = (AB)_{ji} = \sum_k a_{jk}b_{ki} = \sum_k (B^T)_{ik}(A^T)_{kj} = (B^TA^T)_{ij}`$.
 
-**Example.** Check both properties with $`A = \begin{bmatrix} -1 & 3 \\ 2 & 1 \end{bmatrix}`$ and $`B = \begin{bmatrix} 2 & 4 \\ -1 & 2 \end{bmatrix}`$.
-
-```math
-A + B = \begin{bmatrix} 1 & 7 \\ 1 & 3 \end{bmatrix} \Rightarrow (A+B)^T = \begin{bmatrix} 1 & 1 \\ 7 & 3 \end{bmatrix}, \qquad A^T + B^T = \begin{bmatrix} -1 & 2 \\ 3 & 1 \end{bmatrix} + \begin{bmatrix} 2 & -1 \\ 4 & 2 \end{bmatrix} = \begin{bmatrix} 1 & 1 \\ 7 & 3 \end{bmatrix}
-```
-
-```math
-AB = \begin{bmatrix} (-1)(2) + 3(-1) & (-1)(4) + 3(2) \\ 2(2) + 1(-1) & 2(4) + 1(2) \end{bmatrix} = \begin{bmatrix} -5 & 2 \\ 3 & 10 \end{bmatrix} \Rightarrow (AB)^T = \begin{bmatrix} -5 & 3 \\ 2 & 10 \end{bmatrix}
-```
-
-```math
-B^TA^T = \begin{bmatrix} 2 & -1 \\ 4 & 2 \end{bmatrix} \begin{bmatrix} -1 & 2 \\ 3 & 1 \end{bmatrix} = \begin{bmatrix} -2-3 & 4-1 \\ -4+6 & 8+2 \end{bmatrix} = \begin{bmatrix} -5 & 3 \\ 2 & 10 \end{bmatrix}
-```
-
-$B^TA^T$ equals $(AB)^T$. By contrast, $`A^TB^T = \begin{bmatrix} 6 & 5 \\ 10 & -1 \end{bmatrix}`$, taken without reversing the order, differs from $(AB)^T$.
+**Example.** For $`A = \begin{bmatrix} -1 & 3 \\ 2 & 1 \end{bmatrix}`$ and $`B = \begin{bmatrix} 2 & 4 \\ -1 & 2 \end{bmatrix}`$, $`AB = \begin{bmatrix} -5 & 2 \\ 3 & 10 \end{bmatrix}`$, so $`(AB)^T = \begin{bmatrix} -5 & 3 \\ 2 & 10 \end{bmatrix}`$, and computing $`B^TA^T = \begin{bmatrix} 2 & -1 \\ 4 & 2 \end{bmatrix}\begin{bmatrix} -1 & 2 \\ 3 & 1 \end{bmatrix}`$ gives the same matrix. $`A^TB^T = \begin{bmatrix} 6 & 5 \\ 10 & -1 \end{bmatrix}`$, taken without reversing the order, differs from $(AB)^T$.
 
 ### 3.9 Determinants
 
@@ -870,7 +837,7 @@ Expanding along any row or any column gives the same result. Expanding along the
 \lvert A \rvert = -a_{12}\lvert M_{12} \rvert + a_{22}\lvert M_{22} \rvert - a_{32}\lvert M_{32} \rvert = a_{13}\lvert M_{13} \rvert - a_{23}\lvert M_{23} \rvert + a_{33}\lvert M_{33} \rvert = a_{11}\lvert M_{11} \rvert - a_{12}\lvert M_{12} \rvert + a_{13}\lvert M_{13} \rvert
 ```
 
-> **Caution:** When expanding along the second column ($`j = 2`$), the sign of the first term is $(-1)^{1+2} = -1$, so the signs run $-, +, -$. Writing them as $+, -, +$, as for the first or third column, flips the sign of the determinant. Choosing a row or column with many zeros reduces the work.
+When expanding along the second column ($`j = 2`$), the sign of the first term is $(-1)^{1+2} = -1$, so the signs run $-, +, -$. Writing them as $+, -, +$, as for the first or third column, flips the sign of the determinant. Choosing a row or column with many zeros reduces the work.
 
 **Example.** Expand along the first row.
 
@@ -904,25 +871,13 @@ Direct multiplication shows why the formula works: $`\begin{bmatrix} a_{11} & a_
 A^{-1} = \frac{1}{-7}\begin{bmatrix} 1 & -3 \\ -2 & -1 \end{bmatrix} = \begin{bmatrix} -\frac{1}{7} & \frac{3}{7} \\ \frac{2}{7} & \frac{1}{7} \end{bmatrix}
 ```
 
-As a check, in $AA^{-1}$ the entry in row 1, column 1 is $(-1)(-\frac{1}{7}) + 3 \cdot \frac{2}{7} = \frac{1}{7} + \frac{6}{7} = 1$, row 1, column 2 is $(-1)\frac{3}{7} + 3 \cdot \frac{1}{7} = 0$, row 2, column 1 is $2(-\frac{1}{7}) + 1 \cdot \frac{2}{7} = 0$, and row 2, column 2 is $2 \cdot \frac{3}{7} + 1 \cdot \frac{1}{7} = 1$, so $AA^{-1} = I$.
-
 **Example 2.**
 
 ```math
 \begin{bmatrix} 1 & 2 \\ 3 & 5 \end{bmatrix}^{-1} = \frac{1}{1 \cdot 5 - 2 \cdot 3}\begin{bmatrix} 5 & -2 \\ -3 & 1 \end{bmatrix} = \frac{1}{-1}\begin{bmatrix} 5 & -2 \\ -3 & 1 \end{bmatrix} = \begin{bmatrix} -5 & 2 \\ 3 & -1 \end{bmatrix}
 ```
 
-**The inverse of a $3 \times 3$ or larger matrix** can be found with cofactors. The transpose of the matrix whose elements are the cofactors $C_{ij}$ is called the **adjugate matrix** $\mathrm{adj}(A)$, and $A^{-1} = \frac{1}{\lvert A \rvert}\mathrm{adj}(A)$ [4]. The $2 \times 2$ formula is a special case of this equation. For example, expanding the following matrix along the first row gives $\lvert P \rvert = 1(0-24) - 2(0-20) + 3(0-5) = 1$.
-
-```math
-P = \begin{bmatrix} 1 & 2 & 3 \\ 0 & 1 & 4 \\ 5 & 6 & 0 \end{bmatrix}
-```
-
-The nine cofactors are $C_{11} = -24$, $C_{12} = 20$, $C_{13} = -5$, $C_{21} = 18$, $C_{22} = -15$, $C_{23} = 4$, $C_{31} = 5$, $C_{32} = -4$, and $C_{33} = 1$. For example, $`C_{12} = (-1)^{1+2}\begin{vmatrix} 0 & 4 \\ 5 & 0 \end{vmatrix} = -(0 - 20) = 20`$. Transposing the cofactor matrix and dividing by $\lvert P \rvert = 1$ gives the inverse.
-
-```math
-P^{-1} = \frac{1}{1}\begin{bmatrix} C_{11} & C_{21} & C_{31} \\ C_{12} & C_{22} & C_{32} \\ C_{13} & C_{23} & C_{33} \end{bmatrix} = \begin{bmatrix} -24 & 18 & 5 \\ 20 & -15 & -4 \\ -5 & 4 & 1 \end{bmatrix}
-```
+**The inverse of a $3 \times 3$ or larger matrix** can be found with cofactors. The transpose of the matrix whose elements are the cofactors $C_{ij}$ is called the **adjugate matrix** $\mathrm{adj}(A)$, and $A^{-1} = \frac{1}{\lvert A \rvert}\mathrm{adj}(A)$ [4]. The $2 \times 2$ formula is a special case of this equation.
 
 ### 3.11 Relations for Determinants
 
@@ -933,8 +888,6 @@ The determinants of square matrices satisfy the following relations.
 ```
 
 The third relation is the second with $B = A^{-1}$, because $`\lvert A \rvert\,\lvert A^{-1} \rvert = \lvert AA^{-1} \rvert = \lvert I \rvert = 1`$. It also shows that when $\lvert A \rvert = 0$, $\lvert A^{-1} \rvert$ cannot be defined, so no inverse matrix exists.
-
-**Example.** Check with $A$ and $B$ from Sections 3.8 and 3.10. $`\lvert A^T \rvert = \begin{vmatrix} -1 & 2 \\ 3 & 1 \end{vmatrix} = -1 - 6 = -7 = \lvert A \rvert`$, $`\lvert AB \rvert = \begin{vmatrix} -5 & 2 \\ 3 & 10 \end{vmatrix} = -50 - 6 = -56 = (-7)(8) = \lvert A \rvert\,\lvert B \rvert`$, and $\lvert A^{-1} \rvert = (-\frac{1}{7})(\frac{1}{7}) - (\frac{3}{7})(\frac{2}{7}) = -\frac{7}{49} = -\frac{1}{7} = \frac{1}{\lvert A \rvert}$.
 
 ### 3.12 Solving Systems of Equations with Matrices
 
@@ -980,7 +933,7 @@ For each problem below, the tool to use and the result are listed.
 | $y' + 2y = 0$, $y(0) = 3$ | Differentiation property gives $(s+2)Y(s) = 3$ | $3e^{-2t}$ |
 | $x_1 - x_2 = 1$, $2x_1 + x_2 = 5$ | Inverse matrix ($`\lvert A \rvert = 3`$) | $x_1 = 2$, $x_2 = 1$ |
 
-*Table 7. Examples of applying the Laplace transform and matrices*
+*Table 6. Examples of applying the Laplace transform and matrices*
 
 **True/False Check:**
 

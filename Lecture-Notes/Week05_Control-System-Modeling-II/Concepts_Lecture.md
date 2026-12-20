@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-12-16
+> **Last Updated:** 2026-12-20
 
 > **Learning Objectives:**
 > 1. Define the transfer function and derive it from a linear differential equation with all initial conditions set to zero
@@ -39,8 +39,7 @@
   - [3.3 Parallel Connection](#33-parallel-connection)
   - [3.4 Feedback Connection](#34-feedback-connection)
   - [3.5 Moving Summing Points and Takeoff Points](#35-moving-summing-points-and-takeoff-points)
-  - [3.6 Example 1: A Block Diagram with Nested Loops](#36-example-1-a-block-diagram-with-nested-loops)
-  - [3.7 Example 2: A Block Diagram That Requires Moving a Takeoff Point](#37-example-2-a-block-diagram-that-requires-moving-a-takeoff-point)
+  - [3.6 Example: A Block Diagram That Requires Moving a Takeoff Point](#36-example-a-block-diagram-that-requires-moving-a-takeoff-point)
 - [Concept Applications](#concept-applications)
 - [Summary](#summary)
 - [Self-Check Questions](#self-check-questions)
@@ -685,107 +684,7 @@ This ratio is called the **closed-loop transfer function**, and the product of a
 
 ### 3.5 Moving Summing Points and Takeoff Points
 
-In a block diagram whose loops are intertwined, the rules of Sections 3.2-3.4 sometimes cannot be applied directly. The structure is then simplified by moving summing points or takeoff points ahead of or behind blocks; these manipulations are called block diagram operations. There is one principle for every move. **Every output signal must have the same value before and after the move.** The following four rules follow from this principle.
-
-**Rule 1: moving a summing point behind a block.** Before the move, $Y_1 = G_1(U_1 + U_2) = G_1U_1 + G_1U_2$. After the summing point is moved behind $G_1$, $U_1$ still passes through $G_1$ but $U_2$ does not, so $G_1$ must be inserted in the $U_2$ branch to obtain the same output (Figure 13).
-
-```mermaid
-flowchart LR
-  subgraph B1["Before"]
-    direction LR
-    a1["U1(s)"] -->|"#43;"| as(("Σ"))
-    a2["U2(s)"] -->|"#43;"| as
-    as --> ag["G1(s)"]
-    ag --> ay["Y1(s)"]
-  end
-  subgraph A1["After"]
-    direction LR
-    b1["U1(s)"] --> bg["G1(s)"]
-    bg -->|"#43;"| bs(("Σ"))
-    b2["U2(s)"] --> bh["G1(s)"]
-    bh -->|"#43;"| bs
-    bs --> by["Y1(s)"]
-  end
-  B1 ~~~ A1
-  classDef sig fill:none,stroke:none;
-  class a1,a2,ay,b1,b2,by sig;
-```
-
-*Figure 13. Rule for moving a summing point behind a block*
-
-**Rule 2: moving a summing point ahead of a block.** Before the move, $Y_1 = G_1U_1 + U_2$. After the summing point is moved ahead of $G_1$, $U_2$ also passes through $G_1$, so $1/G_1$ is inserted in the $U_2$ branch to obtain $G_1(U_1 + U_2/G_1) = G_1U_1 + U_2$ (Figure 14).
-
-```mermaid
-flowchart LR
-  subgraph B2["Before"]
-    direction LR
-    a1["U1(s)"] --> ag["G1(s)"]
-    ag -->|"#43;"| as(("Σ"))
-    a2["U2(s)"] -->|"#43;"| as
-    as --> ay["Y1(s)"]
-  end
-  subgraph A2["After"]
-    direction LR
-    b1["U1(s)"] -->|"#43;"| bs(("Σ"))
-    b2["U2(s)"] --> bh["1/G1(s)"]
-    bh -->|"#43;"| bs
-    bs --> bg["G1(s)"]
-    bg --> by["Y1(s)"]
-  end
-  B2 ~~~ A2
-  classDef sig fill:none,stroke:none;
-  class a1,a2,ay,b1,b2,by sig;
-```
-
-*Figure 14. Rule for moving a summing point ahead of a block*
-
-**Rule 3: moving a takeoff point behind a block.** Before the move, the takeoff point is ahead of $G_1$, so $Y_2 = U_1$. After it is moved behind $G_1$, the signal taken off becomes $Y_1 = G_1U_1$, so $1/G_1$ is inserted in the branch to keep $Y_2 = Y_1/G_1 = U_1$ (Figure 15).
-
-```mermaid
-flowchart LR
-  subgraph B3["Before"]
-    direction LR
-    a1["U1(s)"] --> ag["G1(s)"]
-    ag --> ay["Y1(s)"]
-    a1 --> a2["Y2(s)"]
-  end
-  subgraph A3["After"]
-    direction LR
-    b1["U1(s)"] --> bg["G1(s)"]
-    bg --> by["Y1(s)"]
-    bg --> bh["1/G1(s)"]
-    bh --> b2["Y2(s)"]
-  end
-  B3 ~~~ A3
-  classDef sig fill:none,stroke:none;
-  class a1,a2,ay,b1,b2,by sig;
-```
-
-*Figure 15. Rule for moving a takeoff point behind a block*
-
-**Rule 4: moving a takeoff point ahead of a block.** Before the move, the takeoff point is behind $G_1$, so $Y_2 = Y_1 = G_1U_1$. After it is moved ahead of $G_1$, the signal taken off becomes $U_1$, so $G_1$ is inserted in the branch to keep $Y_2 = G_1U_1$ (Figure 16).
-
-```mermaid
-flowchart LR
-  subgraph B4["Before"]
-    direction LR
-    a1["U1(s)"] --> ag["G1(s)"]
-    ag --> ay["Y1(s)"]
-    ag --> a2["Y2(s)"]
-  end
-  subgraph A4["After"]
-    direction LR
-    b1["U1(s)"] --> bg["G1(s)"]
-    bg --> by["Y1(s)"]
-    b1 --> bh["G1(s)"]
-    bh --> b2["Y2(s)"]
-  end
-  B4 ~~~ A4
-  classDef sig fill:none,stroke:none;
-  class a1,a2,ay,b1,b2,by sig;
-```
-
-*Figure 16. Rule for moving a takeoff point ahead of a block*
+In a block diagram whose loops are intertwined, the rules of Sections 3.2-3.4 sometimes cannot be applied directly. The structure is then simplified by moving summing points or takeoff points ahead of or behind blocks; these manipulations are called block diagram operations. There is one principle for every move. **Every output signal must have the same value before and after the move.** The four rules of Table 2 follow from this principle. For example, when a summing point is moved behind a block $G_1$, the input $U_2$ used to pass through $G_1$ and appear at the output as $G_1U_2$, so $G_1$ must be inserted in the moved branch of $U_2$. When a takeoff point is moved behind $G_1$, the signal taken off changes from $U_1$ to $G_1U_1$, so $1/G_1$ is inserted in the branch to restore it. In Table 2, $U_1$ is the input of the block $G_1$, $Y_1 = G_1U_1$ is its output, and $U_2$ is the other signal added at the summing point.
 
 | Move | Block to insert in the moved branch | Check |
 |:-----|:-----|:-----|
@@ -798,96 +697,9 @@ flowchart LR
 
 > **Caution:** For a move in the same direction, summing points and takeoff points need opposite blocks. When moving behind a block, insert $G_1$ in a summing-point branch and $1/G_1$ in a takeoff-point branch; when moving ahead of a block, do the opposite. Because the two cases are easily confused, it is safer to write the signal equations after the move and check that they match the original than to memorize the rules.
 
-> **Note:** Some materials draw the rule for moving a takeoff point ahead of a block with $1/G_1$ in the moved branch, but the signal taken off before the move is $G_1U_1$, so taking it off at $U_1$ ahead of the block requires multiplying by $G_1$ to obtain the same signal (Table 2). Inserting $1/G_1$ would take off $U_1/G_1$, which differs from the original signal.
+### 3.6 Example: A Block Diagram That Requires Moving a Takeoff Point
 
-### 3.6 Example 1: A Block Diagram with Nested Loops
-
-Find the transfer function $Y(s)/R(s)$ of the block diagram in Figure 17. The diagram has three summing points. In the inner loop the output of $G_1$ returns through $G_2$ to the second summing point, and in the outer loop the output of $G_4$ returns through $G_3$ to the first summing point. The output of $G_4$ also splits into $G_5$ and $G_6$, whose outputs are added at the third summing point to form the output $Y$.
-
-```mermaid
-flowchart LR
-  R["R(s)"] -->|"#43;"| S1(("Σ"))
-  S1 -->|"#43;"| S2(("Σ"))
-  S2 --> G1["G1(s)"]
-  G1 --> G4["G4(s)"]
-  G1 --> G2["G2(s)"]
-  G2 -->|"#45;"| S2
-  G4 --> G5["G5(s)"]
-  G4 --> G6["G6(s)"]
-  G4 --> G3["G3(s)"]
-  G3 -->|"#45;"| S1
-  G5 -->|"#43;"| S3(("Σ"))
-  G6 -->|"#43;"| S3
-  S3 --> Y["Y(s)"]
-  classDef sig fill:none,stroke:none;
-  class R,Y sig;
-```
-
-*Figure 17. Block diagram of Example 1*
-
-**Step 1: inner loop.** No other signal enters or leaves between the second summing point and the takeoff point behind $G_1$, so the inner loop is a self-contained feedback connection. Replace it by a single block using the result of Section 3.4.
-
-```math
-G_A = \frac{G_1}{1 + G_1G_2}
-```
-
-**Step 2: series connection.** $G_A$ and $G_4$ are in series, so multiply them. The result is the block diagram of Figure 18.
-
-```math
-G_AG_4 = \frac{G_1G_4}{1 + G_1G_2}
-```
-
-```mermaid
-flowchart LR
-  R["R(s)"] -->|"#43;"| S1(("Σ"))
-  S1 --> GA["G1G4 / (1 + G1G2)"]
-  GA --> G5["G5(s)"]
-  GA --> G6["G6(s)"]
-  GA --> G3["G3(s)"]
-  G3 -->|"#45;"| S1
-  G5 -->|"#43;"| S3(("Σ"))
-  G6 -->|"#43;"| S3
-  S3 --> Y["Y(s)"]
-  classDef sig fill:none,stroke:none;
-  class R,Y sig;
-```
-
-*Figure 18. Block diagram of Example 1 after reducing the inner loop and the series blocks*
-
-**Step 3: outer loop.** This is a feedback connection with forward path $G_AG_4$ and feedback path $G_3$. Substitute into the result of Section 3.4, then multiply the numerator and denominator by $1 + G_1G_2$ to clear the compound fraction.
-
-```math
-\frac{G_AG_4}{1 + G_AG_4G_3}
-= \frac{\dfrac{G_1G_4}{1 + G_1G_2}}{1 + \dfrac{G_1G_3G_4}{1 + G_1G_2}}
-= \frac{G_1G_4}{1 + G_1G_2 + G_1G_3G_4}
-```
-
-**Step 4: parallel connection.** $G_5$ and $G_6$ receive the same signal and are added, giving $G_5 + G_6$.
-
-**Step 5: series connection.** The results of Steps 3 and 4 are in series, so multiply them (Figure 19).
-
-```math
-\frac{Y(s)}{R(s)} = \frac{G_1G_4(G_5 + G_6)}{1 + G_1G_2 + G_1G_3G_4}
-```
-
-```mermaid
-flowchart LR
-  R["R(s)"] --> T["G1G4 / (1 + G1G2 + G1G3G4)"]
-  T --> P["G5 + G6"]
-  P --> Y["Y(s)"]
-  classDef sig fill:none,stroke:none;
-  class R,Y sig;
-```
-
-*Figure 19. Fully reduced block diagram of Example 1*
-
-As a check, writing an equation for each signal and solving them simultaneously gives the same result. Let $E_1$ and $E_2$ be the outputs of the first and second summing points and $X_1$ and $X_4$ the outputs of $G_1$ and $G_4$; then $E_1 = R - G_3X_4$, $E_2 = E_1 - G_2X_1$, $X_1 = G_1E_2$, $X_4 = G_4X_1$, and $Y = (G_5 + G_6)X_4$, and solving these five equations yields the transfer function above. Mason's gain formula of Week 6 also gives the same result.
-
-> **Note:** **Block diagram calculation in software.** Control software computes the overall transfer function from the connections between blocks. MATLAB provides `series`, `parallel`, `feedback`, and `connect` [4], and the Python package python-control provides the first three and `interconnect` [5]. `feedback(G1, G2)` returns the negative feedback result $G_1/(1 + G_1G_2)$. These functions work on transfer functions with numeric coefficients, so let $G_1 = 1/(s+1)$, $G_2 = 2$, $G_3 = 1$, $G_4 = G_5 = 1/s$, and $G_6 = 3$ in Figure 17. In python-control 0.10.2, after `from control import *` and `s = tf('s')` define the blocks, `series(feedback(series(feedback(G1, G2), G4), G3), parallel(G5, G6))`, which follows Steps 1-5, returns $(3s+1)/(s^3+3s^2+s)$, the same as the hand result with these values substituted. Software computes only the connections it is given, so reading which blocks are in series, in parallel, or in feedback, and whether a takeoff point lies inside a loop, is learned through hand reduction.
-
-### 3.7 Example 2: A Block Diagram That Requires Moving a Takeoff Point
-
-Find the transfer function $Y(s)/R(s)$ of the block diagram in Figure 20. The output of $G_1$ splits into $G_2$ and $G_5$, and the output of $G_2$ splits into $G_4$ and $G_3$. The output of $G_3$ returns to the first summing point, and the outputs of $G_4$ and $G_5$ are added at the second summing point to form the output $Y$.
+Find the transfer function $Y(s)/R(s)$ of the block diagram in Figure 13. The output of $G_1$ splits into $G_2$ and $G_5$, and the output of $G_2$ splits into $G_4$ and $G_3$. The output of $G_3$ returns to the first summing point, and the outputs of $G_4$ and $G_5$ are added at the second summing point to form the output $Y$.
 
 ```mermaid
 flowchart LR
@@ -905,11 +717,11 @@ flowchart LR
   class R,Y sig;
 ```
 
-*Figure 20. Block diagram of Example 2*
+*Figure 13. Block diagram of the example*
 
 **The difficulty.** The takeoff point feeding $G_5$ lies inside the feedback loop (between $G_1$ and $`G_2`$), but the output of $G_5$ is added outside the loop. A signal leaves from inside the loop, so the loop cannot be replaced by a single block with Section 3.4 directly.
 
-**Step 1: moving the takeoff point behind a block.** Move the takeoff point feeding $G_5$ behind $G_2$. By Rule 3, inserting $1/G_2$ in the branch turns the $G_5$ branch into $G_5/G_2$. As a check, after the move the output of the $G_5$ branch is $(G_2X_1)\cdot G_5/G_2 = G_5X_1$, the same as before the move ($X_1$ is the output of $`G_1`$). Both takeoff points now lie behind $G_2$, as shown in Figure 21.
+**Step 1: moving the takeoff point behind a block.** Move the takeoff point feeding $G_5$ behind $G_2$. By the third rule of Table 2, inserting $1/G_2$ in the branch turns the $G_5$ branch into $G_5/G_2$. As a check, after the move the output of the $G_5$ branch is $(G_2X_1)\cdot G_5/G_2 = G_5X_1$, the same as before the move ($X_1$ is the output of $`G_1`$). Both takeoff points now lie behind $G_2$, as shown in Figure 14.
 
 ```mermaid
 flowchart LR
@@ -927,13 +739,13 @@ flowchart LR
   class R,Y sig;
 ```
 
-*Figure 21. Block diagram of Example 2 with the takeoff point moved behind G₂*
+*Figure 14. Block diagram of the example with the takeoff point moved behind G₂*
 
 **Step 2: feedback loop.** The forward path is $G_1G_2$ and the feedback path is $G_3$, giving $\dfrac{G_1G_2}{1 + G_1G_2G_3}$.
 
 **Step 3: parallel connection.** $G_4$ and $G_5/G_2$ are in parallel, giving $G_4 + \dfrac{G_5}{G_2}$.
 
-**Step 4: series connection.** Multiply the two results, distribute, and cancel $G_2$ (Figure 22).
+**Step 4: series connection.** Multiply the two results, distribute, and cancel $G_2$ (Figure 15).
 
 ```math
 \frac{Y(s)}{R(s)} = \frac{G_1G_2}{1 + G_1G_2G_3}\left(G_4 + \frac{G_5}{G_2}\right) = \frac{G_1G_2G_4 + G_1G_5}{1 + G_1G_2G_3}
@@ -948,9 +760,11 @@ flowchart LR
   class R,Y sig;
 ```
 
-*Figure 22. Fully reduced block diagram of Example 2*
+*Figure 15. Fully reduced block diagram of the example*
 
-Only the loop gain $G_1G_2G_3$ appears in the denominator of the result, and the numerator is the sum of the products along the two paths from input to output, $G_1G_2G_4$ and $G_1G_5$. The $G_5$ path leaves the loop, so it is not fed back and is only added to the output.
+Only the loop gain $G_1G_2G_3$ appears in the denominator of the result, and the numerator is the sum of the products along the two paths from input to output, $G_1G_2G_4$ and $G_1G_5$. The $G_5$ path leaves the loop, so it is not fed back and is only added to the output. Mason's gain formula of Week 6 gives the same result.
+
+> **Note:** **Block diagram calculation in software.** Control software computes the overall transfer function from the connections between blocks. MATLAB provides `series`, `parallel`, `feedback`, and `connect` [4], and the Python package python-control provides the first three and `interconnect` [5]. `feedback(G1, G2)` returns the negative feedback result $G_1/(1 + G_1G_2)$. These functions work on transfer functions with numeric coefficients, so let $G_1 = 1/(s+1)$, $G_2 = 2$, $G_3 = 1$, $G_4 = 1/s$, and $G_5 = 3$ in Figure 13. In python-control 0.10.2, after `from control import *` and `s = tf('s')` define the blocks, `series(feedback(series(G1, G2), G3), parallel(G4, G5/G2))`, which follows Steps 1-4, returns $(6s+4)/(2s^2+6s)$; dividing the numerator and denominator by 2 gives $(3s+2)/(s^2+3s)$, the same as the hand result with these values substituted. Software computes only the connections it is given, so reading which blocks are in series, in parallel, or in feedback, and whether a takeoff point lies inside a loop, is learned through hand reduction.
 
 ---
 

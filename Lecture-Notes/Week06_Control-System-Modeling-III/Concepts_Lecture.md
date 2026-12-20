@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-12-16
+> **Last Updated:** 2026-12-20
 
 > **Learning Objectives:**
 > 1. Explain the nodes, branches, and gains of a signal flow graph, and convert a block diagram into a signal flow graph
@@ -19,12 +19,10 @@
 - [1. Signal Flow Graphs](#1-signal-flow-graphs)
   - [1.1 Concept and Elements of a Signal Flow Graph](#11-concept-and-elements-of-a-signal-flow-graph)
   - [1.2 Signal Flow Graphs of the Basic Connections](#12-signal-flow-graphs-of-the-basic-connections)
-  - [1.3 Examples 1 and 2: Converting Block Diagrams to Signal Flow Graphs](#13-examples-1-and-2-converting-block-diagrams-to-signal-flow-graphs)
+  - [1.3 Example: Converting a Block Diagram to a Signal Flow Graph](#13-example-converting-a-block-diagram-to-a-signal-flow-graph)
   - [1.4 Terms for Paths and Loops](#14-terms-for-paths-and-loops)
   - [1.5 Mason's Gain Formula](#15-masons-gain-formula)
-  - [1.6 Example 3: Applying Mason's Gain Formula](#16-example-3-applying-masons-gain-formula)
-  - [1.7 Example 4: The Signal at a Summing-Point Node](#17-example-4-the-signal-at-a-summing-point-node)
-  - [1.8 Example 5: A Signal Flow Graph with Non-Touching Loops](#18-example-5-a-signal-flow-graph-with-non-touching-loops)
+  - [1.6 Example: Applying Mason's Gain Formula](#16-example-applying-masons-gain-formula)
 - [2. First-Order and Second-Order State Variable Equations](#2-first-order-and-second-order-state-variable-equations)
   - [2.1 Limitations of the Transfer Function](#21-limitations-of-the-transfer-function)
   - [2.2 A First-Order and a Second-Order System with the Same Transfer Function](#22-a-first-order-and-a-second-order-system-with-the-same-transfer-function)
@@ -108,7 +106,7 @@ flowchart LR
 
 *Figure 3. Signal flow graph of feedback blocks*
 
-### 1.3 Examples 1 and 2: Converting Block Diagrams to Signal Flow Graphs
+### 1.3 Example: Converting a Block Diagram to a Signal Flow Graph
 
 A block diagram is converted into a signal flow graph in the following order.
 
@@ -117,22 +115,7 @@ A block diagram is converted into a signal flow graph in the following order.
 3. Draw a branch for each signal entering a summing point, attaching $-$ to the gain of a signal that enters with the sign $-$.
 4. If a branch would enter the input node, insert a branch of gain 1 between the input node and that node.
 
-**Example 1.** Converting the block diagram of Week 5 Section 3.6 (Week 5 Figure 17) gives Figure 4. The output of the first summing point, $E_1 = R - G_3X_4$, goes straight into the second summing point and gives $E_2 = E_1 - G_2X_1 = R - G_3X_4 - G_2X_1$, so the two summing points can be merged into the single node $N_1$. Node $N_2$ is the output of $G_1$, and $N_3$ is the output of $G_4$.
-
-```mermaid
-flowchart LR
-  R(("R(s)")) -->|"1"| N1(("N1"))
-  N1 -->|"G1(s)"| N2(("N2"))
-  N2 -->|"−G2(s)"| N1
-  N2 -->|"G4(s)"| N3(("N3"))
-  N3 -->|"−G3(s)"| N1
-  N3 -->|"G5(s)"| Y(("Y(s)"))
-  N3 -->|"G6(s)"| Y
-```
-
-*Figure 4. Signal flow graph of Example 1*
-
-**Example 2.** Converting the block diagram of Week 5 Section 3.7 (Week 5 Figure 20) gives Figure 5. Node $N_1$ is the output of the summing point, $N_2$ is the output of $G_1$, and $N_3$ is the output of $G_2$. In the block diagram the takeoff point feeding $G_5$ had to be moved, but in the signal flow graph one more branch simply leaves node $N_2$.
+**Example.** Converting the block diagram of Week 5 Section 3.6 (Week 5 Figure 13) gives Figure 4. Node $N_1$ is the output of the summing point, $N_2$ is the output of $G_1$, and $N_3$ is the output of $G_2$. In the block diagram the takeoff point feeding $G_5$ had to be moved, but in the signal flow graph one more branch simply leaves node $N_2$.
 
 ```mermaid
 flowchart LR
@@ -144,7 +127,7 @@ flowchart LR
   N2 -->|"G5(s)"| Y
 ```
 
-*Figure 5. Signal flow graph of Example 2*
+*Figure 4. Signal flow graph of the example*
 
 ### 1.4 Terms for Paths and Loops
 
@@ -159,13 +142,13 @@ Mason's gain formula requires the following terms.
 > - **Loop gain:** The product of the gains of all branches forming a loop.
 > - **Non-touching:** Two different paths or loops are non-touching if they share no node.
 
-Applied to Figure 5 (Example 2), these terms give the following.
+Applied to Figure 4 (the example of Section 1.3), these terms give the following.
 
 - **Forward paths:** There are two, $R \to N_1 \to N_2 \to N_3 \to Y$ and $R \to N_1 \to N_2 \to Y$, with path gains $1 \cdot G_1 \cdot G_2 \cdot G_4 = G_1G_2G_4$ and $1 \cdot G_1 \cdot G_5 = G_1G_5$.
 - **Loops:** There is one, $N_1 \to N_2 \to N_3 \to N_1$, with loop gain $G_1 \cdot G_2 \cdot (-G_3) = -G_1G_2G_3$.
 - **Touching:** Both forward paths share nodes $N_1$ and $N_2$ with the loop, so both touch the loop.
 
-As an example of non-touching loops, consider the signal flow graph of Figure 6. It has four loops: loop 1 is $N_1 \to N_2 \to N_1$, loop 2 is $N_3 \to N_4 \to N_3$, loop 3 is $N_5 \to N_6 \to N_5$, and loop 4 is $N_1 \to N_2 \to N_3 \to N_4 \to N_1$. Loops 1, 2, and 3 share no nodes and are mutually non-touching, and loop 4 does not touch loop 3 but shares nodes with loops 1 and 2 and so touches them. The transfer function of this signal flow graph is found in Section 1.8.
+As an example of non-touching loops, consider the signal flow graph of Figure 5. It has four loops: loop 1 is $N_1 \to N_2 \to N_1$, loop 2 is $N_3 \to N_4 \to N_3$, loop 3 is $N_5 \to N_6 \to N_5$, and loop 4 is $N_1 \to N_2 \to N_3 \to N_4 \to N_1$. Loops 1, 2, and 3 share no nodes and are mutually non-touching, and loop 4 does not touch loop 3 but shares nodes with loops 1 and 2 and so touches them.
 
 ```mermaid
 flowchart LR
@@ -183,7 +166,7 @@ flowchart LR
   N1 -->|"G11"| Y
 ```
 
-*Figure 6. Signal flow graph with non-touching loops*
+*Figure 5. Signal flow graph with non-touching loops*
 
 ### 1.5 Mason's Gain Formula
 
@@ -225,26 +208,28 @@ This agrees with the feedback connection of Week 5 Section 3.4.
 
 > **Caution:** The loop gain in a signal flow graph already contains the sign of the summing point. A negative feedback loop has a negative loop gain such as $-G_1G_2$, and inserting it into $\Delta = 1 - L_1$ gives $1 + G_1G_2$. The result is the same as in Week 5 Section 3.4, where the loop gain of the block diagram was taken without sign as $G_1G_2$ and the denominator was written $1 + G_1G_2$, but do not confuse the two conventions: in a signal flow graph the sign is part of the branch gain.
 
-### 1.6 Example 3: Applying Mason's Gain Formula
-
-Apply Mason's gain formula to Figure 4 (the signal flow graph of Example 1).
-
-- **There are 2 forward paths:** both pass through $R \to N_1 \to N_2 \to N_3 \to Y$ and differ only in the last branch, $G_5$ or $G_6$.
+**When there are non-touching loops.** In Figure 5, let $l_i$ be the gain of loop $i$: $l_1 = -G_1G_7$, $l_2 = -G_3G_8$, $l_3 = -G_5G_9$, and $l_4 = -G_1G_2G_3G_{10}$. The mutually non-touching pairs are (1, 2), (1, 3), (2, 3), and (3, 4), and the only set of three mutually non-touching loops is (1, 2, 3), so $L_2 = l_1l_2 + l_1l_3 + l_2l_3 + l_3l_4$ and $L_3 = l_1l_2l_3$. Loop 3 does not touch any other loop, so $\Delta$ has the factor $(1 + G_5G_9)$.
 
 ```math
-M_1 = G_1G_4G_5, \qquad M_2 = G_1G_4G_6
+\Delta = 1 - L_1 + L_2 - L_3 = (1 + G_5G_9)(1 + G_1G_7 + G_3G_8 + G_1G_2G_3G_{10} + G_1G_3G_7G_8)
 ```
 
-- **There are 2 loops:** $N_1 \to N_2 \to N_1$ and $N_1 \to N_2 \to N_3 \to N_1$.
+The forward paths are $M_1 = G_1G_2G_3G_4G_5G_6$, which passes through every node from $N_1$ to $N_6$, and $M_2 = G_{11}$ along $R \to N_1 \to Y$. $M_1$ touches every loop, so $\Delta_1 = 1$. $M_2$ passes only through node $N_1$, so it does not touch loops 2 and 3, and since these two loops do not touch each other, $\Delta_2 = 1 - (l_2 + l_3) + l_2l_3 = (1 + G_3G_8)(1 + G_5G_9)$. Hence $M = \left[G_1G_2G_3G_4G_5G_6 + G_{11}(1 + G_3G_8)(1 + G_5G_9)\right]/\Delta$.
+
+### 1.6 Example: Applying Mason's Gain Formula
+
+Apply Mason's gain formula to Figure 4 (the example of Section 1.3).
+
+- **There are 2 forward paths:** $R \to N_1 \to N_2 \to N_3 \to Y$ and $R \to N_1 \to N_2 \to Y$.
 
 ```math
-L_1 = (-G_1G_2) + (-G_1G_4G_3) = -G_1G_2 - G_1G_3G_4
+M_1 = G_1G_2G_4, \qquad M_2 = G_1G_5
 ```
 
-- **There are no non-touching loops, so $L_2$ and the later terms vanish:** the two loops share nodes $N_1$ and $N_2$. Hence the following.
+- **There is 1 loop:** $N_1 \to N_2 \to N_3 \to N_1$, and since there is only one loop, $L_2$ and the later terms vanish.
 
 ```math
-\Delta = 1 - L_1 = 1 + G_1G_2 + G_1G_3G_4
+\Delta = 1 - L_1 = 1 - (-G_1G_2G_3) = 1 + G_1G_2G_3
 ```
 
 - **No loop is non-touching with the 2 forward paths**, so $\Delta_1 = \Delta_2 = 1$, because both paths pass through $N_1$ and $N_2$.
@@ -252,164 +237,12 @@ L_1 = (-G_1G_2) + (-G_1G_4G_3) = -G_1G_2 - G_1G_3G_4
 Substituting into the formula gives the following.
 
 ```math
-M = \frac{M_1\Delta_1 + M_2\Delta_2}{\Delta} = \frac{G_1G_4G_5 + G_1G_4G_6}{1 + G_1G_2 + G_1G_3G_4} = \frac{G_1G_4(G_5 + G_6)}{1 + G_1G_2 + G_1G_3G_4}
+M = \frac{M_1\Delta_1 + M_2\Delta_2}{\Delta} = \frac{G_1G_2G_4 + G_1G_5}{1 + G_1G_2G_3}
 ```
 
-This equals the result of the five-step block diagram reduction in Week 5 Section 3.6. Applying the same method to Figure 5 (Example 2), Section 1.4 found $M_1 = G_1G_2G_4$, $M_2 = G_1G_5$, and $L_1 = -G_1G_2G_3$, and both paths touch the loop, so $\Delta_1 = \Delta_2 = 1$. Hence $M = (G_1G_2G_4 + G_1G_5)/(1 + G_1G_2G_3)$, the result of Week 5 Section 3.7 obtained without moving any takeoff point. The Note box in Week 5 Section 3.6 shows how to check a hand result by computing the block diagram with numeric values in software.
+This agrees with the result of Week 5 Section 3.6, where the block diagram was reduced by moving a takeoff point. In the signal flow graph, no takeoff point needs to be moved; only the paths and loops are read off. A way to check a hand calculation by computing a block diagram with numeric values in software is given in the note box of Week 5 Section 3.6.
 
-### 1.7 Example 4: The Signal at a Summing-Point Node
-
-Note that the signal at a node corresponding to a summing point is the summed value of that summing point. The signal flow graph and the result change depending on whether a branch leaves before or after the summing point; two block diagrams compare the cases.
-
-**(a) A branch leaving after the summing point.** In the block diagram of Figure 7, $G_4$ takes the output $E$ of the summing point as its input.
-
-```mermaid
-flowchart LR
-  R["R(s)"] -->|"#43;"| S1(("Σ"))
-  S1 -->|"E"| G1["G1(s)"]
-  S1 -->|"E"| G4["G4(s)"]
-  G1 --> G2["G2(s)"]
-  G1 --> G3["G3(s)"]
-  G3 -->|"#45;"| S1
-  G2 -->|"#43;"| S2(("Σ"))
-  G4 -->|"#43;"| S2
-  S2 --> Y["Y(s)"]
-  classDef sig fill:none,stroke:none;
-  class R,Y sig;
-```
-
-*Figure 7. Block diagram with a branch leaving after the summing point*
-
-In the signal flow graph the summing point becomes node $E$, and the branch of $G_4$ leaves node $E$ (Figure 8). Node $X$ is the output of $G_1$, and node $N$ is the output of the second summing point.
-
-```mermaid
-flowchart LR
-  R(("R")) -->|"1"| E(("E"))
-  E -->|"G1"| X(("X"))
-  X -->|"−G3"| E
-  X -->|"G2"| N(("N"))
-  E -->|"G4"| N
-  N -->|"1"| Y(("Y"))
-```
-
-*Figure 8. Signal flow graph of Figure 7*
-
-- Forward paths: $M_1 = G_1G_2$ ($`R \to E \to X \to N \to Y`$) and $M_2 = G_4$ ($`R \to E \to N \to Y`$)
-- Loops: there is one, $E \to X \to E$, with $L_1 = -G_1G_3$, so $\Delta = 1 + G_1G_3$.
-- Both forward paths pass through node $E$ and touch the loop, so $\Delta_1 = \Delta_2 = 1$.
-
-```math
-M = \frac{G_1G_2 + G_4}{1 + G_1G_3}
-```
-
-As an algebraic check, $E = R - G_3G_1E$ gives $E = R/(1 + G_1G_3)$ and $Y = G_2G_1E + G_4E = (G_1G_2 + G_4)E$, which yields the same result. The input $E$ of $G_4$ contains the feedback signal, so the $G_4$ term is also divided by $1 + G_1G_3$.
-
-**(b) A branch leaving before the summing point.** In the block diagram of Figure 9, $G_4$ takes the input $R$ before it enters the summing point. This block diagram and its signal flow graph differ from the previous case.
-
-```mermaid
-flowchart LR
-  R["R(s)"] -->|"#43;"| S1(("Σ"))
-  R --> G4["G4(s)"]
-  S1 -->|"E"| G1["G1(s)"]
-  G1 --> G2["G2(s)"]
-  G1 --> G3["G3(s)"]
-  G3 -->|"#45;"| S1
-  G2 -->|"#43;"| S2(("Σ"))
-  G4 -->|"#43;"| S2
-  S2 --> Y["Y(s)"]
-  classDef sig fill:none,stroke:none;
-  class R,Y sig;
-```
-
-*Figure 9. Block diagram with a branch leaving before the summing point*
-
-In the signal flow graph a node $A$ exists before the summing point; from $A$ a branch of gain 1 goes to the summing-point node $E$ and a branch of gain $G_4$ goes to node $N$ (Figure 10). The value of node $A$ is simply $R$.
-
-```mermaid
-flowchart LR
-  R(("R")) -->|"1"| A(("A"))
-  A -->|"1"| E(("E"))
-  A -->|"G4"| N(("N"))
-  E -->|"G1"| X(("X"))
-  X -->|"−G3"| E
-  X -->|"G2"| N
-  N -->|"1"| Y(("Y"))
-```
-
-*Figure 10. Signal flow graph of Figure 9*
-
-- Forward paths: $M_1 = G_1G_2$ ($`R \to A \to E \to X \to N \to Y`$) and $M_2 = G_4$ ($`R \to A \to N \to Y`$)
-- Loops: there is one, $E \to X \to E$, and $\Delta = 1 + G_1G_3$.
-- $M_1$ touches the loop, so $\Delta_1 = 1$. $M_2$ passes only through nodes $R$, $A$, $N$, $Y$ and shares none of the loop nodes $E$, $X$, so it is non-touching and $\Delta_2 = 1 - (-G_1G_3) = 1 + G_1G_3$.
-
-```math
-M = \frac{G_1G_2 \cdot 1 + G_4(1 + G_1G_3)}{1 + G_1G_3} = \frac{G_1G_2}{1 + G_1G_3} + G_4
-```
-
-$G_4$ adds the input directly to the output without passing through the feedback loop, so $G_4$ is added unchanged to the closed-loop transfer function $G_1G_2/(1 + G_1G_3)$. The only difference between (a) and (b) is $\Delta_2$, which arises from whether the branch of $G_4$ leaves the loop node $E$ or not.
-
-### 1.8 Example 5: A Signal Flow Graph with Non-Touching Loops
-
-Apply Mason's gain formula to the signal flow graph of Figure 6 in Section 1.4.
-
-**There are 2 forward paths.**
-
-```math
-M_1 = G_1G_2G_3G_4G_5G_6, \qquad M_2 = G_{11}
-```
-
-**Add the gains of all 4 loops.** The loop gains are listed in Table 2.
-
-| Loop | Nodes passed | Loop gain |
-|:-----|:-----|:-----|
-| 1 | $N_1$, $N_2$ | $l_1 = -G_1G_7$ |
-| 2 | $N_3$, $N_4$ | $l_2 = -G_3G_8$ |
-| 3 | $N_5$, $N_6$ | $l_3 = -G_5G_9$ |
-| 4 | $N_1$, $N_2$, $N_3$, $N_4$ | $l_4 = -G_1G_2G_3G_{10}$ |
-
-*Table 2. Loops and loop gains of Example 5*
-
-```math
-L_1 = l_1 + l_2 + l_3 + l_4 = -\left(G_1G_7 + G_3G_8 + G_5G_9 + G_1G_2G_3G_{10}\right)
-```
-
-**Pick every pair of mutually non-touching loops among the 4 loops, multiply their loop gains, and add all these values.** Comparing the nodes in Table 2, the non-touching pairs are (1, 2), (1, 3), (2, 3), and (3, 4). The pair (1, 4) shares $N_1$, $N_2$ and the pair (2, 4) shares $N_3$, $N_4$, so they touch. The product of two negative numbers is positive.
-
-```math
-L_2 = l_1l_2 + l_1l_3 + l_2l_3 + l_3l_4 = G_1G_3G_7G_8 + G_1G_5G_7G_9 + G_3G_5G_8G_9 + G_1G_2G_3G_5G_9G_{10}
-```
-
-**Multiply the gains of 3 mutually non-touching loops among the 4 loops.** All three loops must be pairwise non-touching, so only (1, 2, 3) qualifies. Any set containing loop 4 includes loop 1 or 2, which touches it.
-
-```math
-L_3 = l_1l_2l_3 = -G_1G_3G_5G_7G_8G_9
-```
-
-There is no set of 4 mutually non-touching loops, so $L_4 = 0$. Hence the following.
-
-```math
-\begin{aligned}
-\Delta &= 1 - L_1 + L_2 - L_3 \\
-&= 1 + G_1G_7 + G_3G_8 + G_5G_9 + G_1G_2G_3G_{10} \\
-&\quad + G_1G_3G_7G_8 + G_1G_5G_7G_9 + G_3G_5G_8G_9 + G_1G_2G_3G_5G_9G_{10} + G_1G_3G_5G_7G_8G_9
-\end{aligned}
-```
-
-**No loop is non-touching with the forward path of gain $M_1$.** This path passes through every node from $N_1$ to $N_6$, so $\Delta_1 = 1$.
-
-**The loops non-touching with the path of gain $M_2$ are loops 2 and 3.** This path is $R \to N_1 \to Y$ and shares only node $N_1$, so loops 1 and 4, which pass through $N_1$, are excluded. Loops 2 and 3 are mutually non-touching, so their product is also included.
-
-```math
-\Delta_2 = 1 - (l_2 + l_3) + l_2l_3 = 1 + G_3G_8 + G_5G_9 + G_3G_5G_8G_9 = (1 + G_3G_8)(1 + G_5G_9)
-```
-
-Substituting into the formula gives the transfer function.
-
-```math
-M = \frac{M_1\Delta_1 + M_2\Delta_2}{\Delta} = \frac{G_1G_2G_3G_4G_5G_6 + G_{11}\left(1 + G_3G_8 + G_5G_9 + G_3G_5G_8G_9\right)}{\Delta}
-```
-
-> **Note:** Loop 3 does not touch any other loop, so $\Delta$ has the factor $(1 + G_5G_9)$. Indeed $\Delta = (1 + G_5G_9)(1 + G_1G_7 + G_3G_8 + G_1G_2G_3G_{10} + G_1G_3G_7G_8)$, which expands to the ten terms above. In general, the $\Delta$ of mutually non-touching subgraphs is the product of the $\Delta$ of each part. $\Delta_2 = (1 + G_3G_8)(1 + G_5G_9)$ factors for the same reason.
+> **Caution:** The value of a node that corresponds to a summing point is the value after summing. A branch that leaves the output of a summing point is drawn from that node, but a branch that leaves the signal before it enters the summing point must be drawn from a separate node placed ahead of it. For example, take a loop made of the forward block $G_1$ and the feedback block $G_3$, followed by $G_2$, where the signal on the input side also splits into $G_4$ and is added to the output. If the branch of $G_4$ leaves after the summing point, its path touches the loop and $M = (G_1G_2 + G_4)/(1 + G_1G_3)$. If it leaves before the summing point, it does not touch the loop, so $\Delta_2 = 1 + G_1G_3$ and $M = G_1G_2/(1 + G_1G_3) + G_4$.
 
 ---
 
@@ -429,7 +262,7 @@ This section confirms these limitations with an example and introduces state var
 
 ### 2.2 A First-Order and a Second-Order System with the Same Transfer Function
 
-Different systems cannot be told apart by their transfer function if the transfer functions are the same. The two systems of Figures 11 and 12 are a first-order and a second-order system and are different, yet their transfer functions are the same. The $1/s$ blocks in both figures are **integrators**. Since $`\mathcal{L}\left\lbrace\int_0^t x(\tau)\,d\tau \right\rbrace= X(s)/s`$, with zero initial conditions, when $\dot{x}$ enters a $1/s$ block, $x$ comes out.
+Different systems cannot be told apart by their transfer function if the transfer functions are the same. The two systems of Figures 6 and 7 are a first-order and a second-order system and are different, yet their transfer functions are the same. The $1/s$ blocks in both figures are **integrators**. Since $`\mathcal{L}\left\lbrace\int_0^t x(\tau)\,d\tau \right\rbrace= X(s)/s`$, with zero initial conditions, when $\dot{x}$ enters a $1/s$ block, $x$ comes out.
 
 ```mermaid
 flowchart LR
@@ -443,7 +276,7 @@ flowchart LR
   class U,Y sig;
 ```
 
-*Figure 11. First-order system with transfer function 2/(s+3)*
+*Figure 6. First-order system with transfer function 2/(s+3)*
 
 **First-order system.** The integrator input is $`\dot{x}_1 = u - 3x_1`$, and the output equation is $y = 2x_1$. The Laplace transform gives $sX_1 = U - 3X_1$, hence $X_1 = U/(s + 3)$, and since $Y = 2X_1$ the result is the following.
 
@@ -470,7 +303,7 @@ flowchart LR
   class U,Y sig;
 ```
 
-*Figure 12. Second-order system with transfer function 2/(s+3)*
+*Figure 7. Second-order system with transfer function 2/(s+3)*
 
 **Second-order system.** Two integrators are in series, so the output $x_2$ of the first integrator is the input $`\dot{x}_1`$ of the second. The input of the first integrator is $u$ minus $4x_2 + 3x_1$, and the output is the sum of $2x_1$ and $2x_2$.
 
@@ -534,13 +367,13 @@ One second-order differential equation has become two first-order differential e
 
 In a block diagram built from integrators, **choose the output of each integrator as a state variable.** The input of each integrator is then the derivative of that state variable, so writing each integrator input in terms of the state variables and the input gives the state variable equations.
 
-**Example 1: first-order system.** Taking the integrator output of Figure 11 as $x_1$ gives the following.
+**Example 1: first-order system.** Taking the integrator output of Figure 6 as $x_1$ gives the following.
 
 ```math
 \dot{x}_1 = -3x_1 + u, \qquad y = 2x_1
 ```
 
-**Example 2: second-order system.** Taking the two integrator outputs of Figure 12 as $x_2$ and $x_1$, the equations of Section 2.2 can be written with matrices.
+**Example 2: second-order system.** Taking the two integrator outputs of Figure 7 as $x_2$ and $x_1$, the equations of Section 2.2 can be written with matrices.
 
 ```math
 \begin{bmatrix} \dot{x}_1 \\ \dot{x}_2 \end{bmatrix}
@@ -584,7 +417,7 @@ In a linear time-invariant system, $f$ and $g$ are linear combinations of the st
 \dot{x}(t) = Ax(t) + Bu(t), \qquad y(t) = Cx(t) + Du(t)
 ```
 
-For a single-input single-output system, the sizes and names of the variables and matrices are given in Table 3. $A$ is called the **system matrix**, $B$ the **input matrix**, $C$ the **output matrix**, and $D$ the **feedthrough matrix**.
+For a single-input single-output system, the sizes and names of the variables and matrices are given in Table 2. $A$ is called the **system matrix**, $B$ the **input matrix**, $C$ the **output matrix**, and $D$ the **feedthrough matrix**.
 
 | Symbol | Size | Name and role |
 |:-----|:-----|:-----|
@@ -596,7 +429,7 @@ For a single-input single-output system, the sizes and names of the variables an
 | $C$ | $1 \times n$ | Output matrix: how the output is formed from the state variables |
 | $D$ | $1 \times 1$ | Feedthrough matrix: how the input affects the output directly, without passing through the state |
 
-*Table 3. Sizes in the state variable equations of a single-input single-output linear time-invariant system*
+*Table 2. Sizes in the state variable equations of a single-input single-output linear time-invariant system*
 
 The example of Section 2.3 is the case $`A = \begin{bmatrix} 0 & 1 \\ -2 & -3 \end{bmatrix}`$, $`B = \begin{bmatrix} 0 \\ 1 \end{bmatrix}`$, $`C = \begin{bmatrix} 1 & 0 \end{bmatrix}`$, $D = 0$. Checking the sizes of the matrix products, $Ax$ is $(n \times n)(n \times 1) = n \times 1$ and $Bu$ is $(n \times 1)(1 \times 1) = n \times 1$, the same size as $\dot{x}$, and $Cx$ is $(1 \times n)(n \times 1) = 1 \times 1$, the same size as $y$. In a multi-input multi-output system with $p$ inputs and $q$ outputs, $B$ becomes $n \times p$, $C$ becomes $q \times n$, and $D$ becomes $q \times p$.
 
@@ -731,11 +564,11 @@ The following rules can be read from the shape of the matrices.
 - $B$ is the vector whose only nonzero entry is the last one, 1. The input enters only $`\dot{x}_n`$.
 - $C$ lists the numerator coefficients of the transfer function from the lowest order, $b_0, b_1, \ldots, b_{n-1}$, and $D = 0$.
 
-Figure 13 draws these state variable equations as a block diagram. A chain of $n$ integrators integrates $`\dot{x}_n`$ successively into $x_n$, $x_{n-1}, \ldots$, $x_1$. Each integrator output $x_{i+1}$ returns through a gain $a_i$ to the summing point on the input side, where it is subtracted from $u$, and at the same time passes through a gain $b_i$ to the summing point on the output side, where the terms add up to $Y$. State variable equations of this form are called the **controllable canonical form**, and since the state variables are $z$ and its derivatives, the form is also called the phase-variable form [3], [4].
+Figure 8 draws these state variable equations as a block diagram. A chain of $n$ integrators integrates $`\dot{x}_n`$ successively into $x_n$, $x_{n-1}, \ldots$, $x_1$. Each integrator output $x_{i+1}$ returns through a gain $a_i$ to the summing point on the input side, where it is subtracted from $u$, and at the same time passes through a gain $b_i$ to the summing point on the output side, where the terms add up to $Y$. State variable equations of this form are called the **controllable canonical form**, and since the state variables are $z$ and its derivatives, the form is also called the phase-variable form [3], [4].
 
-![Figure 13. Block diagram of the state variable equations of an nth-order transfer function](../../images/Week06_6-3_p11.png)
+![Figure 8. Block diagram of the state variable equations of an nth-order transfer function](../../images/Week06_6-3_p11.png)
 
-*Figure 13. Block diagram of the state variable equations of an nth-order transfer function*
+*Figure 8. Block diagram of the state variable equations of an nth-order transfer function*
 
 > **Note:** A transfer function whose numerator and denominator have the same degree ($`m = n`$) is first split by polynomial division into $G(s) = D + (\text{strictly proper transfer function})$. The strictly proper part gives $A$, $B$, $C$ by the method above, and the constant quotient becomes the feedthrough matrix $D$. For example, $G(s) = \dfrac{s + 3}{s + 1} = 1 + \dfrac{2}{s + 1}$ gives $A = -1$, $B = 1$, $C = 2$, $D = 1$.
 
@@ -765,7 +598,7 @@ y = \begin{bmatrix} 1 & 0 & 0 \end{bmatrix}
 \begin{bmatrix} x_1 \\ x_2 \\ x_3 \end{bmatrix}
 ```
 
-The block diagram is Figure 14. Three integrators are chained as $`\dot{x}_3 \to x_3 \to x_2 \to x_1`$; $x_3$, $x_2$, and $x_1$ return through gains 2, 3, and 1 to the summing point on the input side; and the output is $x_1$ multiplied by the gain 1.
+The block diagram is Figure 9. Three integrators are chained as $`\dot{x}_3 \to x_3 \to x_2 \to x_1`$; $x_3$, $x_2$, and $x_1$ return through gains 2, 3, and 1 to the summing point on the input side; and the output is $x_1$ multiplied by the gain 1.
 
 ```mermaid
 flowchart LR
@@ -786,7 +619,7 @@ flowchart LR
   class U,Y sig;
 ```
 
-*Figure 14. State variable block diagram of Example 1*
+*Figure 9. State variable block diagram of Example 1*
 
 ### 3.5 Example 2: A Transfer Function with a Polynomial Numerator
 
@@ -814,7 +647,7 @@ y = \begin{bmatrix} 4 & 5 & 0 \end{bmatrix}
 \begin{bmatrix} x_1 \\ x_2 \\ x_3 \end{bmatrix}
 ```
 
-The block diagram is Figure 15. Compared with Figure 14, the feedback part is the same, and only the output side differs, where $x_1$ is multiplied by 4 and $x_2$ by 5 before being added. The denominator determines $A$, and the numerator determines only $C$.
+The block diagram is Figure 10. Compared with Figure 9, the feedback part is the same, and only the output side differs, where $x_1$ is multiplied by 4 and $x_2$ by 5 before being added. The denominator determines $A$, and the numerator determines only $C$.
 
 ```mermaid
 flowchart LR
@@ -838,7 +671,7 @@ flowchart LR
   class U,Y sig;
 ```
 
-*Figure 15. State variable block diagram of Example 2*
+*Figure 10. State variable block diagram of Example 2*
 
 ### 3.6 Obtaining the Transfer Function from State Variable Equations
 
@@ -935,16 +768,16 @@ This equals the transfer function of the original differential equation $\ddot{y
 
    </details>
 
-3. **Meaning of the cofactor:** Using Example 4 of Section 1.7, explain why the loops that touch the $`k`$th forward path are removed from $\Delta_k$ in Mason's gain formula.
+3. **Meaning of the cofactor:** Using the two cases in the caution box of Section 1.6, explain why the loops that touch the $`k`$th forward path are removed from $\Delta_k$ in Mason's gain formula.
 
    <details>
    <summary>Answer</summary>
 
-   If a forward path passes through a node of a loop, the effect of the loop on that path's signal is already accounted for by the division by $\Delta$. In (a) the path of $G_4$ passes through the loop node $E$, so $\Delta_2 = 1$ and the $G_4$ term is also divided by $1 + G_1G_3$. In (b) the path of $G_4$ does not pass through the loop and should not be affected by it, and $\Delta_2 = 1 + G_1G_3$ cancels the $\Delta$ in the denominator, so $G_4$ is added unchanged.
+   If a forward path passes through a node of a loop, the effect of the loop on that path's signal is already accounted for by the division by $\Delta$. If the branch leaves after the summing point, the path of $G_4$ passes through the loop node $E$, so $\Delta_2 = 1$ and the $G_4$ term is also divided by $1 + G_1G_3$. If it leaves before the summing point, the path of $G_4$ does not pass through the loop and should not be affected by it, and $\Delta_2 = 1 + G_1G_3$ cancels the $\Delta$ in the denominator, so $G_4$ is added unchanged.
 
    </details>
 
-4. **Touching relations in Example 5:** In Example 5 of Section 1.8, explain why loops 1 and 4 are not non-touching, and why (1, 2, 3) is the only set of 3 non-touching loops.
+4. **Sets of non-touching loops:** In Figure 5 of Section 1.4, explain why loops 1 and 4 are not non-touching, and why (1, 2, 3) is the only set of 3 non-touching loops.
 
    <details>
    <summary>Answer</summary>
